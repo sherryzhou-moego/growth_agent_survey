@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Agent 问卷 · Liberty Dog Spa</title>
+<!-- index.html (English) is the master; index.zh.html is its Chinese twin.
+     All wording is in CONTENT. The code after it is identical in both files. Ids must match between the two. -->
+<style>
+:root{--brand:#F96B18;--brand-d:#B8480A;--brand-50:#FEF5F0;--brand-line:#FBC9AC;--violet:#644BBD;--violet-50:#FBF6FF;--green:#0A7435;--green-50:#EDFDF5;--slate:#46586F;--slate-50:#EDF1F6;
+--n0:#fff;--warm:#FAF9F7;--n100:#F7F7F7;--n200:#F2F3F5;--n300:#E8EAED;--n400:#C8CBD2;--n600:#6B6F78;--n700:#56575B;--n800:#333;--n900:#1D2124;
+--font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/23px var(--font);color:var(--n800);background:var(--warm);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+header{position:sticky;top:0;z-index:5;background:var(--n0);border-bottom:1px solid var(--n300)}
+.bar{max-width:820px;margin:auto;padding:12px 24px;display:flex;gap:20px;align-items:center}
+.brand{font-weight:800;color:var(--n900);white-space:nowrap}
+.parts{display:flex;gap:6px;flex:1}
+.parts li{flex:1;font-size:12px;line-height:16px;color:var(--n600);border-top:3px solid var(--n300);padding-top:5px;white-space:nowrap}
+.parts li.done{border-color:var(--brand-line)}.parts li.now{border-color:var(--brand);color:var(--n900);font-weight:700}
+main{max-width:820px;margin:auto;padding:40px 24px 130px}
+h1{font-size:30px;line-height:38px;font-weight:800;color:var(--n900);letter-spacing:-.4px;text-wrap:balance}
+.sub{color:var(--n600);font-size:13px;margin-bottom:6px;font-weight:600}
+.lede{margin-top:10px;color:var(--n700);max-width:62ch}
+.q{margin-top:36px}.q h2{font-size:18px;line-height:26px;font-weight:700;color:var(--n900)}
+.hint{color:var(--n600);font-size:13.5px;line-height:20px;margin-top:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:11px 14px;width:100%}
+.opt:hover{border-color:var(--n400)}
+.opt[aria-checked=true]{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.mark{flex:none;width:18px;height:18px;margin-top:2px;border:1.5px solid var(--n400);border-radius:5px;background:var(--n0)}
+.opt[role=radio] .mark{border-radius:50%}
+[aria-checked=true] .mark{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3.5px var(--n0)}
+.opt b{font-weight:600;color:var(--n900)}.opt small{display:block;font-size:13px;line-height:19px;color:var(--n600);margin-top:2px}
+.det{margin:0 0 8px 22px;padding-left:16px;border-left:2px solid var(--brand-line)}.det p{font-size:13.5px;font-weight:600;color:var(--n700);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips .opt{width:auto;gap:7px;padding:5px 11px 5px 9px;font-size:13.5px;line-height:20px}.chips .opt b{font-weight:500}.chips .mark{width:15px;height:15px;border-radius:4px}
+.group{margin:18px 0 -2px;font-size:13px;font-weight:700;color:var(--n700)}
+textarea,input[type=text]{width:100%;background:var(--n0);border:1px solid var(--n400);border-radius:10px;padding:10px 13px;margin-top:8px}
+textarea{min-height:74px;resize:vertical;display:block}
+label.f{display:block;margin-top:14px;font-weight:600;color:var(--n900)}label.f textarea,label.f input{font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:10px;font-weight:700;border:1px solid var(--n300);background:var(--n0)}
+.btn:hover{background:var(--n100)}.btn.pri{background:var(--brand-d);border-color:var(--brand-d);color:#fff}.btn.pri:hover{background:#9C3B06}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}.btn:disabled{opacity:.35;cursor:not-allowed}
+.link{color:var(--brand-d);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--n0);border-top:1px solid var(--n300)}
+footer>div{max-width:820px;margin:auto;padding:13px 24px;display:flex;align-items:center;gap:14px}
+footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align:center}
+.box{background:var(--n0);border:1px solid var(--n300);border-radius:14px;padding:20px 22px;margin-top:14px}
+.box.today{border-color:var(--green);background:var(--green-50)}
+.box h2{font-size:18px;line-height:26px;font-weight:800;color:var(--n900)}.box>p{color:var(--n700);margin-top:3px}
+.box li{margin-top:11px}.box li b{color:var(--n900);font-weight:700}.box li span{display:block;color:var(--n700);font-size:14px;line-height:21px}
+.box .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.row{display:flex;align-items:center;gap:10px;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:9px 12px;margin-top:8px}
+.row .t{flex:1;font-weight:600;color:var(--n900)}.row .n{width:26px;height:26px;border-radius:50%;background:var(--brand-d);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.row[draggable=true]{cursor:grab;border-color:var(--brand-line)}.row.over{box-shadow:0 -3px 0 var(--brand)}.row.over.dn{box-shadow:0 3px 0 var(--brand)}
+.empty{border:1.5px dashed var(--n400);border-radius:10px;padding:16px;margin-top:8px;color:var(--n600);text-align:center}
+.btn.more{width:100%;margin-top:8px;border:1.5px dashed var(--n400);color:var(--brand-d)}.own{margin-top:8px}
+.add{display:flex;gap:8px;margin-top:8px}.add input{margin:0}.add .btn{flex:none}
+.ins h2{font-size:17px}.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:8px;background:var(--slate-50);color:var(--slate)}
+.tag.ex{background:var(--violet-50);color:var(--violet)}
+.ins dl{margin:8px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.ins dt{color:var(--n600);font-size:13.5px}.ins dd{margin:0}
+.rate{display:flex;gap:8px}.rate .btn[aria-checked=true]{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand);color:var(--n900)}
+.sum dt{margin-top:13px;font-size:13.5px;color:var(--n600)}.sum dd{margin:1px 0 0;color:var(--n900);white-space:pre-line;overflow-wrap:anywhere}.sum dd.no{color:var(--n600);font-style:italic}
+.sumh{display:flex;justify-content:space-between;align-items:baseline}
+.acts{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:640px){.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">Growth Agent</div><ol class="parts" id="parts"></ol></div></header>
+<main id="main" tabindex="-1" style="outline:none"></main>
+<footer id="foot"></footer>
+<script>
+const CONTENT = {
+  ui: {
+    other: '其他', otherPh: '写在这里', unsure: '还没想好', colon: '：', sep: '、', paren: '（{x}）', many: '可以多选。', upTo: '最多选 {n} 个。',
+    up: '上移', down: '下移', add: '加入', remove: '移除', na: '不适用', putBack: '放回去', unranked: '没有排序',
+    back: '返回', next: '下一步', start: '开始填写', resume: '继续填写', finish: '查看我的回答',
+    time: '大约 10 分钟，任何题都可以跳过。', saved: '已保存在这个浏览器里，任何题都可以跳过。', noSave: '这个浏览器无法保存进度，请一次填完。', notSent: '回答只存在这个浏览器里，没有发送给任何人。',
+    real: '来自你店里的数据，截至 2026 年 12 月 14 日', example: '虚构的例子', saw: '它发现', suggest: '它建议', comment: '备注（选填）', note: '备注', more: '关于这一项还有什么想说的？（选填）',
+    rates: [['need', '需要'], ['nice', '有更好'], ['no', '不需要']],
+    copy: '复制回答', download: '下载', copied: '已复制。', copyFail: '复制没有成功，请用“下载”。', downloaded: '已开始下载。',
+    change: '修改', blank: '未回答', restart: '清空并重新开始', sure: '这会删除你的所有回答。', yesWipe: '删除', keep: '保留'
+  },
+  parts: ['目标', '困难', 'Workflow', '数据', '洞察', '完成'],
+
+  intro: {
+    title: 'Nick，来看看你的 Growth Agent 能做什么',
+    lede: '它帮你找到店里可以增长的地方，替你联系客户，并把它了解到的情况告诉你。它还在开发中，目前没有在你店里启用。',
+    boxes: [
+      { h: '它运行 workflow，带来新客，也请老客户回来', cols: true, li: [
+        ['新客跟进', '持续跟进新客，直到他们约好第一次到店。'],
+        ['到期再预约', '按每只狗自己的到期日，邀请它回来。'],
+        ['固定排期邀请', '邀请常客定下固定的预约时间。'],
+        ['流失客户召回', '联系不再来的客户。'],
+        ['到店后评价', '评价邀请没有回音时，由它跟进。'],
+        ['自建 workflow', '由你决定针对谁、有哪些步骤和消息。']] },
+      { h: '它和你的客户沟通', cols: true, li: [
+        ['短信、电话和邮件', '到了该联系的那一步，它会自己联系客户。'],
+        ['因人而异', '每条消息都会根据客户实时调整。例如，它会按客户平时多久来一次，邀请对方定下合适的固定排期。'],
+        ['回答问题并预约', '它回复客户的问题，并完成预约。'],
+        ['转给前台', '遇到它处理不了的事，或客户想找真人时。']] },
+      { h: '一切由你掌控', cols: true, li: [
+        ['你看过，再开启', '你先确认 workflow 针对谁、有哪些步骤、怎么说。开启后，它就自己运行。'],
+        ['你教它怎么说', 'Workflow 的每一步都可以教。'],
+        ['它会记住', '记住你的规则、决定和理由。']] },
+      { h: '它把看到的告诉你', cols: true, li: [
+        ['增长建议', '它在你的数据里看到了什么、可能带来什么，由你决定。'],
+        ['预测未来六个月', '根据你过去一年的情况，预测到店次数。'],
+        ['客户分组', '把客户分成几组，并给出每组的下一步。'],
+        ['周一小结', '上周做了什么、结果如何、有什么需要你决定。']] }
+    ],
+    end: '接下来，请告诉我们你需要它做什么。答案没有对错。如果有什么对你没用，直接告诉我们，帮助最大。'
+  },
+
+  goals: {
+    title: '你的目标', lede: '先看大方向，不用考虑任何工具。',
+    qs: [
+      { id: 'focus', q: '未来一年，你希望增长主要来自哪里？', multi: true, max: 3, unsure: true, opts: [
+        ['new', '更多新客户'], ['often', '现有客户来得更勤'], ['keep', '少流失客户'], ['back', '以前的客户回来'], ['value', '每次到店的收入更高'], ['days', '把较空的日子填满'], ['expand', '扩大接待能力：人手、营业时间或场地'], ['steady', '不求增长，保持稳定就好']] },
+      { id: 'goals', q: '未来 3 个月，你在努力实现什么？', multi: true, max: 3, none: '目前没有具体目标', opts: [
+        ['revenue', '提高每月营业额'], ['firsts', '带来更多首次到店'], ['rebook', '让更多客户提前约好下一次'], ['full', '让日程保持排满'], ['late', '减少临时取消和爽约'], ['desk', '减轻前台的工作'], ['me', '减少我自己花在管店上的时间'], ['quality', '提升评价和客户体验']] },
+      { id: 'room', q: '现在你还有多少余量接待更多的狗？', unsure: true, opts: [
+        ['lots', '大多数日子都很充足'], ['some', '某些日子有一些'], ['little', '很少'], ['none', '没有，已经满了']] }
+    ],
+    good: '一年以后，看到什么你会觉得这一年做得不错？（选填）'
+  },
+
+  rank: {
+    title: '什么在妨碍增长？', lede: '把符合你情况的加进来，最大的困难放最前面。可以用“上移”“下移”或拖动来调整顺序。其余的可以跳过，或标为不适用。',
+    yours: '你的排序，最大的在最前', empty: '这里还是空的，请从下面的列表里加入。', left: '从这些里选', other: '其他妨碍增长的事',
+    tried: '关于“{x}”：现在是什么情况？你试过哪些办法？（选填）',
+    items: [['found', '知道我们的新客不够多'], ['leads', '新客来问了，但没有预约'], ['late', '常客两次到店之间隔得太久'], ['stop', '客户不再来了，我们发现得太晚'], ['time', '客户找不到合适的时间'], ['cancel', '临时取消和爽约留下空档'], ['staff', '美容师或场地不够'], ['desk', '前台没有时间跟进']]
+  },
+
+  flows: {
+    id: 'flows', title: '你需要哪些 workflow？', lede: 'Workflow 是 Agent 会持续替你做的一项工作，在 demo 里叫 Autopilot。你选中的每个 workflow，我们都会接着问一些细节。',
+    q: '下面哪些你会用？', multi: true, wide: true, adds: true, none: '都不需要',
+    opts: [
+      ['lead', '新客跟进', '有新客联系了店里但还没预约。它会持续跟进，直到对方预约或拒绝。'],
+      ['rebook', '到期再预约', '有只狗该来了，但没有预约。它会带上空位邀请客户回来。'],
+      ['recurring', '固定排期邀请', '有位常客每次只约一次。它会邀请对方定下固定的预约时间。'],
+      ['winback', '流失客户召回', '有位客户比平时久得多没来了。它会单独联系对方。'],
+      ['cancel', '补上临时取消的空位', '有客户临时取消。它会把空位提供给可以提前来的客户。'],
+      ['quiet', '填满较空的日子', '接下来有一天空位很多。它会邀请那几天差不多该来的客户。'],
+      ['after', '到店后跟进和评价', '有位客户刚来过。它会问问这次感受如何，并邀请对方留下评价。'],
+      ['addon', '加项推荐', '有位客户快要到店了。它会推荐适合这只狗的加项。']],
+    ownAdd: '+ 新增一个 workflow', ownTitle: '你新增的 workflow {n}', ownKept: '你新增的 workflow 还保留着，取消勾选“都不需要”就会恢复。',
+    own: [['what', '你希望它替你做什么？', '例如：发节日问候、提醒疫苗快到期、祝狗狗生日快乐'], ['when', '它应该在什么时候启动？你现在是怎么处理的？（选填）', '']],
+    subOne: 'Workflow 设置，第 {i} 个，共 {n} 个', subAll: 'Workflow 设置'
+  },
+
+  // 每个 workflow 页面的第一题（新客跟进是第二题，见 nowAt）。各自的问法（和可能的额外选项）在 settings.*.now。
+  now: {
+    opts: [['nothing', '通常什么都不做'], ['some', '团队有空时会处理'], ['always', '团队每次都会处理']], unsure: '还不确定',
+    extra: { auto: '只有 MoeGo 的自动消息', bulk: '只有群发短信或邮件' },
+    last: '想想最近一次，你们做了什么？卡在哪里？（选填）'
+  },
+
+  settings: {
+    lead: { title: '新客跟进', lede: '先说说现在是怎么做的，再说说 Agent 应该怎么对待新客。',
+      now: ['现在，有新客来问但没有预约时，店里会怎么做？', 'auto'], nowAt: 1, qs: [
+      { id: 'lead.from', q: '新客第一次联系店里并留下信息，目前是通过哪些渠道？', hint: '可以多选。选中后，再说说每个渠道一般能拿到哪些信息。', multi: true, wide: true,
+        opts: [['form', '网站 intake form'], ['social', '社交媒体'], ['direct', '直接打电话、发短信或发邮件，系统里没有记录'], ['walkin', '直接到店']],
+        kinds: { social: { q: '有哪些？', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: '有哪些？', multi: true, opts: [['call', '电话'], ['text', '短信'], ['email', '邮件']] } },
+        info: { q: '一般能拿到哪些信息？', multi: true, none: '基本没有信息', opts: [['name', '客户名称'], ['phone', '电话'], ['email', '邮箱'], ['address', '地址'], ['dog', '狗的名字'], ['breed', '品种']] } },
+      { id: 'lead.when', q: '第一条消息什么时候发？', unsure: true, opts: [['now', '立刻发，但只在可联系时段内'], ['any', '立刻发，晚上也发'], ['hours', '几小时之内'], ['after', '只在我的团队还没回复时才发']] },
+      { id: 'lead.how', q: '第一次用什么方式联系？', unsure: true, opts: [['text', '短信'], ['call', 'AI 电话'], ['email', '邮件'], ['team', '不联系，告诉我的团队']] },
+      { id: 'lead.book', q: '对方准备预约时，应该怎么做？', unsure: true, opts: [['book', '由它完成预约'], ['team', '先问我的团队'], ['link', '发线上预约链接']] },
+      { id: 'lead.offer', q: '首次到店要给优惠吗？', unsure: true, opts: [['no', '不给'], ['disc', '折扣'], ['addon', '免费加项'], ['late', '只在对方起初没回复时才给']] }] },
+    rebook: { title: '到期再预约', lede: '它应该怎么邀请现有客户回来？',
+      now: ['现在，狗该来美容了却没有预约时，店里会怎么做？', 'auto'], qs: [
+      { id: 'rebook.due', q: '怎么判断一只狗该来了？', unsure: true, opts: [['own', '看这只狗自己过去的到店记录'], ['fixed', '所有狗用同样的间隔'], ['type', '按品种或服务类型'], ['groomer', '听美容师的建议']] },
+      { id: 'rebook.when', q: '什么时候联系？', unsure: true, opts: [['early', '到期日前几天'], ['due', '到期日当天'], ['after', '过了到期日才联系']] }] },
+    recurring: { title: '固定排期邀请', lede: '它应该怎么邀请客户定下固定预约？',
+      now: ['现在，遇到适合固定预约的常客时，店里会怎么做？'], qs: [
+      { id: 'recurring.who', q: '应该邀请谁？', unsure: true, opts: [['clock', '到店节奏本来就稳定的客户'], ['reg', '所有常客'], ['pick', '只邀请我的团队挑选的客户']] },
+      { id: 'recurring.when', q: '什么时候问？', unsure: true, opts: [['visit', '到店后几天'], ['checkout', '结账时，由前台问'], ['next', '客户预约下一次时']] },
+      { id: 'recurring.gap', q: '应该提供什么样的排期？', unsure: true, opts: [['own', '按客户自己平时的间隔'], ['fixed', '按我定的标准间隔'], ['choice', '给几个选项，让客户选']] },
+      { id: 'recurring.offer', q: '你愿意给加入的客户什么？', multi: true, none: '不额外给', opts: [['spot', '固定的日子和时间'], ['groomer', '固定的美容师'], ['price', '更好的价格'], ['addon', '免费加项']] }] },
+    winback: { title: '流失客户召回', lede: '它应该怎么联系不再来的人？',
+      now: ['现在，常客不再来时，店里会怎么做？', 'bulk'], qs: [
+      { id: 'winback.def', q: '怎样算流失客户？', unsure: true, opts: [['own', '离开的时间远超自己平时的间隔'], ['fixed', '离开超过固定时长，所有人都一样'], ['team', '由我的团队判断']] },
+      { id: 'winback.far', q: '应该往回找多久？', unsure: true, opts: [['half', '离开 6 个月以内'], ['year', '离开一年以内'], ['more', '离开 18 个月以内'], ['all', '所有人，不管多久']] },
+      { id: 'winback.first', q: '先联系谁？', unsure: true, opts: [['often', '以前来得最勤的'], ['spend', '以前花费最多的'], ['recent', '最近才不来的'], ['long', '离开最久的']] },
+      { id: 'winback.how', q: '第一次用什么方式联系？', unsure: true, opts: [['text', '短信'], ['call', 'AI 电话'], ['email', '邮件'], ['team', '给我的团队一份电话名单']] },
+      { id: 'winback.offer', q: '要用优惠请他们回来吗？', unsure: true, opts: [['no', '不给'], ['disc', '折扣'], ['addon', '免费加项'], ['late', '只在对方起初没回复时才给']] },
+      { id: 'winback.pace', q: '按什么速度联系名单上的人？', unsure: true, opts: [['few', '每天几个人'], ['room', '日程能接多少就联系多少'], ['all', '越快越好']] }] },
+    cancel: { title: '补上临时取消的空位', now: ['现在，有人临时取消时，店里会怎么做？'], qs: [] },
+    quiet: { title: '填满较空的日子', now: ['现在，接下来某天预约偏少时，店里会怎么做？', 'bulk'], qs: [] },
+    after: { title: '到店后跟进和评价', now: ['现在，客户到店之后，店里会怎么做？', 'auto'], qs: [] },
+    addon: { title: '加项推荐', now: ['现在，某只狗适合做加项时，店里会怎么做？'], qs: [] }
+  },
+
+  rules: {
+    title: '所有 workflow 通用的规则', lede: '只需设置一次，Agent 每次联系客户时都适用。', teach: '和客户沟通时，有什么是它一定要说或绝对不能说的？（选填）',
+    qs: [
+      { id: 'r.review', q: '由谁来确认并开启 workflow？', unsure: true, opts: [['me', '我'], ['desk', '前台'], ['mgr', '经理']] },
+      { id: 'r.hand', q: '哪些对话应该转给前台？', hint: '遇到它处理不了的事，或客户想找真人时，它一定会转给前台。请选择其他情况。', multi: true, none: '没有其他情况', unsure: true, opts: [['complaint', '投诉'], ['health', '关于狗的健康或行为的问题'], ['price', '关于价格的问题'], ['change', '更改或取消预约'], ['first', '预约第一次到店']] },
+      { id: 'r.times', q: '联系客户的时间有什么要求？', hint: '分三小部分，按你的情况选。', multi: true, unsure: true, groups: [
+        ['它主动联系客户时，每天的时段（选一个）', [['open', '只在营业时间联系'], ['day', '白天和傍晚联系，夜里不联系'], ['any', '早晚都可以联系']], true],
+        ['哪些时候不要联系？（可以多选）', [['weekend', '周末不联系'], ['holiday', '节假日不联系'], ['busy', '店里最忙的时候不联系']]],
+        ['客户先发来消息时（选一个）', [['reply', '随时回复客户的消息'], ['wait', '客户的消息也只在联系时段内回复']], true]] },
+      { id: 'r.skip', q: '哪些人不要打扰？', hint: '已退订的客户，以及宠物已经去世的客户，始终不会联系。请选择其他不要联系的人。', multi: true, none: '没有其他人', opts: [['complaint', '有投诉还没处理完的客户'], ['noshow', '经常爽约的客户'], ['hard', '不好打理的狗'], ['mass', '刚收到群发短信的客户'], ['list', '我自己维护的一份名单']] }
+    ]
+  },
+
+  monitor: {
+    title: '你希望持续关注的数据', lede: '你希望 Agent 一直替你盯着什么？',
+    watch: { id: 'watch', q: '你希望它关注哪些？', multi: true, none: '都不需要', groups: [
+      ['收入', [['sales', '营业额'], ['avg', '平均每次到店的收入'], ['lost', '取消和爽约造成的收入损失']]],
+      ['日程', [['visits', '到店次数'], ['full', '接下来几天有多满'], ['cancel', '取消和爽约'], ['ahead', '离店时已约好下一次的比例']]],
+      ['客户', [['new', '新客数量，以及有多少预约了'], ['speed', '新客多久得到回复'], ['due', '该来没来的常客'], ['lapsed', '不再来的客户'], ['online', '进入线上预约但没约成的人'], ['reviews', '评分和评价']]],
+      ['Agent 和同类店铺', [['result', 'Agent 带来的预约'], ['opt', '退订消息的客户'], ['peers', '和同类店铺相比如何']]]] },
+    top: { id: 'top', q: '其中哪三个最重要？', multi: true, max: 3, other: false },
+    qs: [
+      { id: 'often', q: '你希望多久收到一次更新？', unsure: true, opts: [['day', '每天'], ['week', '每周一次'], ['month', '每月一次'], ['only', '有变化时才告诉我']] },
+      { id: 'where', q: '你希望在哪里收到？', multi: true, opts: [['text', '短信'], ['email', '邮件'], ['moego', '在 MoeGo 里'], ['desk', '由前台或经理转告']] },
+      { id: 'alert', q: '如果发现异常，应该什么时候告诉你？', unsure: true, opts: [['now', '立刻'], ['end', '当天结束时'], ['next', '下一次定期更新时']] }
+    ]
+  },
+
+  short: {
+    title: '短期洞察', lede: '未来几天到几周内可以采取行动的事。请为每一类洞察打分：你想收到这样的提醒吗？',
+    more: '还有什么短期提醒是你想要的？（选填）',
+    items: [
+      { id: 's1', real: true, t: '现在该来没来的常客', saw: '有 123 位常客超过了平时的到店间隔，而且没有预约。其中 56 位可以收到短信或邮件。', does: '这周联系这 56 位，并附上几个空位。其余的列成名单交给前台。' },
+      { id: 's2', real: true, t: '结账时询问短信许可', saw: '1,161 位常客里有 559 位收不到营销短信或邮件，所以 Agent 无法用这些方式邀请他们回来。', does: '每天早上给前台一份简短名单，列出当天到店、但还收不到消息的客户。由前台询问，由客户决定。' },
+      { id: 's3', real: false, t: '补上临时取消的空档', saw: '有位客户取消了明天上午 10 点的预约。有两只这周该来的狗适合这个时间。', does: '现在就把这个时间同时发给两位客户，谁先答应就给谁。' },
+      { id: 's4', real: true, t: '节日前后提早联系客户', saw: '有 61 位常客在 12 月 22 日至 28 日到期，但没有预约。日程显示 12 月 24 日和 25 日不营业。', does: '比平时早几天联系他们，并提供节日前后营业日的空位。' }
+    ]
+  },
+  long: {
+    title: '长期洞察', lede: '几个月到一年的规律。请为每一类洞察打分：你想收到这样的分析吗？',
+    more: '还有什么长期问题是你想弄清楚的？（选填）',
+    items: [
+      { id: 'l1', real: true, t: '留住了谁，流失了谁', saw: '去年的常客里有 260 位不再来了。同时新增了 335 位常客，所以总数从 1,174 变为 1,161。', does: '看看离开的客户有什么共同点，并每月检查流失是否在减少。' },
+      { id: 'l2', real: true, t: '离店前约好下一次', saw: '你店里有 6.8% 的到店在离开时已约好下一次。在伊利诺伊州 32 家年到店 3,000 次以上的店铺里，处于中间的那家是 9.7%。', does: '试三个月在结账时主动约下一次，然后再比较。' },
+      { id: 'l3', real: false, t: '找出新客变少的原因', saw: '首次到店的人数连续六个月下降，减少的主要是通过线上搜索找到店里的人。', does: '检查线上商家信息有什么变化，下个季度再比较各个来源。' },
+      { id: 'l4', real: false, t: '什么时候快接待不下了', saw: '周六已经连续三个月几乎排满，而有两个工作日仍有空位。', does: '先把工作日提供给时间灵活的客户。如果你在考虑延长营业时间或增加美容师，它会把数据给你，由你决定。' }
+    ]
+  },
+
+  last: { title: '最后两个问题', lede: '写几个字就够了。', qs: [['one', '如果下个月 Agent 只能替你做一件事，应该是什么？'], ['worry', '什么情况会让你把它关掉？']] },
+  summary: { title: '你的回答', lede: '谢谢你，Nick。请在这里检查，想改哪里都可以。这些回答没有发送给我们。可以用“复制回答”或“下载”来保存或分享。', file: 'Growth Agent 问卷：Liberty Dog Spa', fileName: 'growth-agent-survey-answers.zh.txt' }
+};
+</script>
+<script>
+(() => {
+  const C = CONTENT, U = C.ui, KEY = 'nick-growth-survey-v1-' + document.documentElement.lang;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, own: [] });   // a = choices · t = typed text · own = ids of the workflows he added
+  let S = blank(), canSave = true, msg = '', asking = false;
+  try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.a && x.rank) S = { ...blank(), ...x }; } catch (e) {}
+  // Older drafts had one "other" workflow. It becomes the first added one.
+  if ((S.a.flows || []).includes('other')) {
+    S.a.flows = S.a.flows.filter(x => x !== 'other'); S.own = [1];
+    ['what', 'when'].forEach(k => { S.t['own.1.' + k] = S.t['own.' + k] || ''; delete S.t['own.' + k]; });
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
+  const got = id => S.a[id] || [];
+  const txt = id => (S.t[id] || '').trim();
+
+  // Screens. Settings screens exist only for the workflows he picked.
+  const picked = () => C.flows.opts.map(o => o[0]).filter(id => got('flows').includes(id) && C.settings[id]);
+  // Workflows he added. "None of these" hides them but keeps the text; empty ones don't count.
+  const ownOn = () => got('flows').includes('none') ? [] : S.own;
+  const ownHas = n => txt(`own.${n}.what`) || txt(`own.${n}.when`);
+  const ownFilled = () => ownOn().filter(ownHas);
+  const ownName = n => C.flows.ownTitle.replace('{n}', S.own.indexOf(n) + 1);
+  const steps = () => ['intro', 'goals', 'rank', 'flows', ...picked(), ...(got('flows').some(id => !lone(id)) || ownFilled().length ? ['rules'] : []), 'monitor', 'short', 'long', 'last', 'summary'];
+  const partOf = id => ({ intro: -1, goals: 0, rank: 1, flows: 2, rules: 2, monitor: 3, short: 4, long: 4, last: 5, summary: 5 }[id] ?? 2);
+  const go = id => { S.at = id; asking = false; msg = ''; save(); draw(); scrollTo(0, 0); $('#main').focus({ preventScroll: true }); };
+  const move = d => { const s = steps(); go(s[Math.max(0, Math.min(s.length - 1, s.indexOf(S.at) + d))]); };
+
+  // Every choice question offers "Other" with a text box, unless it says other: false or has its own add button.
+  const hasOther = q => q.other !== false && !q.adds;
+  const optsOf = q => [...(q.opts || q.groups.flatMap(g => g[1])), ...(q.none ? [['none', q.none]] : []), ...(q.unsure ? [['unsure', q.unsure === true ? U.unsure : q.unsure]] : []), ...(hasOther(q) ? [['other', U.other]] : [])];
+  // In a group marked `true`, only one option can be picked at a time.
+  const solo = (q, id) => ((q.groups || []).find(g => g[2] && g[1].some(o => o[0] === id)) || [])[1];
+  const lone = id => id === 'none' || id === 'unsure';
+  const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${U.other}${U.colon}${txt(q.id + '.other')}` : U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
+  // The "top three" question lists only what he ticked.
+  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]) });
+
+  const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
+  const optBtn = (q, o) => {
+    const on = got(q.id).includes(o[0]), full = q.max && !on && !lone(o[0]) && got(q.id).length >= q.max;
+    return `<button type="button" class="opt" role="${q.multi && !solo(q, o[0]) ? 'checkbox' : 'radio'}" aria-checked="${on}" data-q="${q.id}" data-o="${o[0]}" ${full ? 'disabled' : ''}><span class="mark"></span><span><b>${esc(o[1])}</b>${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`;
+  };
+  const ownView = () => ownOn().map(n => `<div class="box own" role="group" aria-label="${esc(ownName(n))}"><div class="sumh"><b>${esc(ownName(n))}</b><button type="button" class="link" data-w="out" data-id="${n}" aria-label="${esc(U.remove + U.colon + ownName(n))}">${esc(U.remove)}</button></div>${C.flows.own.map(o => area(`own.${n}.${o[0]}`, o[1], o[2])).join('')}</div>`).join('')
+    + `<button type="button" class="btn more" data-w="add">${esc(C.flows.ownAdd)}</button>` + (!ownOn().length && S.own.some(ownHas) ? `<p class="hint">${esc(C.flows.ownKept)}</p>` : '');
+  // A question with `info` opens follow-ups under each channel he picks. Unpicking hides them but keeps the answers.
+  const subs = (q, ch) => [...(q.kinds[ch] ? [{ ...q.kinds[ch], id: `${q.id}.${ch}.kind` }] : []), { ...q.info, id: `${q.id}.${ch}.info` }];
+  const otherBox = q => got(q.id).includes('other') ? `<input type="text" data-t="${q.id}.other" aria-label="${esc(U.otherPh)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t[q.id + '.other'])}">` : '';
+  const channel = (q, o) => optBtn(q, o) + (got(q.id).includes(o[0]) ? `<div class="det">${o[0] === 'other' ? otherBox(q) : ''}${subs(q, o[0]).map(s => `<p>${esc(s.q)}</p><div class="chips" role="group" aria-label="${esc(o[1] + U.colon + s.q)}">${optsOf(s).map(x => optBtn(s, x)).join('')}</div>${otherBox(s)}`).join('')}</div>` : '');
+  const ask = q => {
+    const wrap = list => `<div class="opts ${q.wide ? 'one' : ''}" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.q)}">${list.map(o => q.info ? channel(q, o) : optBtn(q, o)).join('')}</div>`;
+    const all = optsOf(q), tail = all.slice((q.opts || q.groups.flatMap(g => g[1])).length);
+    const hint = q.hint || (q.max ? U.upTo.replace('{n}', q.max) : q.multi ? U.many : '');
+    return `<section class="q"><h2>${esc(q.q)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
+      ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
+      ${hasOther(q) && !q.info ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
+  };
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], unsure: C.now.unsure, last: true,
+    opts: [C.now.opts[0], ...(s.now[1] ? [[s.now[1], C.now.extra[s.now[1]]]] : []), ...C.now.opts.slice(1)] }));
+  const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
+  [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs].forEach(reg);
+
+  const head = (s, sub) => `${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<h1>${esc(s.title)}</h1>${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ''}`;
+  const rankName = id => (C.rank.items.find(x => x[0] === id) || S.rank.own.find(x => x[0] === id) || [])[1];
+  const rankAll = () => [...C.rank.items, ...S.rank.own].map(x => x[0]);
+
+  const VIEW = {
+    intro: () => `${head(C.intro)}${C.intro.boxes.map(b => `<section class="box ${b.cls || ''}"><h2>${esc(b.h)}</h2>${b.p ? `<p>${esc(b.p)}</p>` : ''}<ul class="${b.cols ? 'cols' : ''}">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul></section>`).join('')}<p class="lede">${esc(C.intro.end)}</p>`,
+    goals: () => head(C.goals) + C.goals.qs.map(ask).join('') + `<section class="q">${area('good', C.goals.good)}</section>`,
+    rank: () => {
+      const R = S.rank, left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id)), b = (act, id, label, dis) => `<button type="button" class="btn sm" data-r="${act}" data-id="${id}" aria-label="${esc(label + U.colon + rankName(id))}" ${dis ? 'disabled' : ''}>${esc(label)}</button>`;
+      return `${head(C.rank)}
+        <section class="q"><h2>${esc(C.rank.yours)}</h2>${R.order.length ? `<ol>${R.order.map((id, i) => `<li class="row" draggable="true" data-d="${id}"><span class="n">${i + 1}</span><span class="t">${esc(rankName(id))}</span>${b('up', id, U.up, !i)}${b('down', id, U.down, i === R.order.length - 1)}${b('out', id, U.remove)}</li>`).join('')}</ol>` : `<p class="empty">${esc(C.rank.empty)}</p>`}</section>
+        ${left.length ? `<section class="q"><h2>${esc(C.rank.left)}</h2><ul>${left.map(id => `<li class="row"><span class="t">${esc(rankName(id))}</span>${b('add', id, U.add)}${b('na', id, U.na)}</li>`).join('')}</ul></section>` : ''}
+        <section class="q"><h2>${esc(C.rank.other)}</h2><div class="add"><input type="text" data-t="rankNew" aria-label="${esc(C.rank.other)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t.rankNew)}"><button type="button" class="btn" data-r="own">${esc(U.add)}</button></div></section>
+        ${R.na.length ? `<section class="q"><h2>${esc(U.na)}</h2><ul>${R.na.map(id => `<li class="row"><span class="t">${esc(rankName(id))}</span>${b('back', id, U.putBack)}</li>`).join('')}</ul></section>` : ''}
+        ${R.order.length ? `<section class="q">${area('tried', C.rank.tried.replace('{x}', rankName(R.order[0])))}</section>` : ''}`;
+    },
+    flows: () => head(C.flows) + ask(C.flows),
+    rules: () => head(C.rules, C.flows.subAll) + C.rules.qs.map(ask).join('') + `<section class="q">${area('teach', C.rules.teach)}</section>`,
+    monitor: () => head(C.monitor) + ask(C.monitor.watch) + (topQ().opts.length > 1 ? ask(topQ()) : '') + C.monitor.qs.map(ask).join(''),
+    short: () => insights('short'), long: () => insights('long'),
+    last: () => head(C.last) + `<section class="q">${C.last.qs.map(q => area(q[0], q[1])).join('')}</section>`,
+    summary: () => `${head(C.summary)}<div class="acts"><button type="button" class="btn pri" data-x="copy">${esc(U.copy)}</button><button type="button" class="btn" data-x="save">${esc(U.download)}</button><span role="status">${esc(msg)}</span></div>
+      ${report().map(s => `<section class="box sum"><div class="sumh"><h2>${esc(s.title)}</h2><button type="button" class="link" data-go="${s.at}" aria-label="${esc(U.change + U.colon + s.title)}">${esc(U.change)}</button></div><dl>${s.rows.map(r => `<dt>${esc(r[0])}</dt><dd class="${r[1] ? '' : 'no'}">${esc(r[1] || U.blank)}</dd>`).join('')}</dl></section>`).join('')}
+      <div class="acts">${asking ? `<span>${esc(U.sure)}</span><button type="button" class="btn sm" data-x="wipe">${esc(U.yesWipe)}</button><button type="button" class="btn sm" data-x="keep">${esc(U.keep)}</button>` : `<button type="button" class="link" data-x="ask">${esc(U.restart)}</button>`}</div>`
+  };
+  const insights = k => `${head(C[k])}${C[k].items.map(x => `<section class="box ins"><span class="tag ${x.real ? '' : 'ex'}">${esc(x.real ? U.real : U.example)}</span><h2>${esc(x.t)}</h2>
+      <dl><dt>${esc(U.saw)}</dt><dd>${esc(x.saw)}</dd><dt>${esc(U.suggest)}</dt><dd>${esc(x.does)}</dd></dl>
+      <div class="rate" role="radiogroup" aria-label="${esc(x.t)}">${U.rates.map(r => `<button type="button" class="btn sm" role="radio" aria-checked="${got('i.' + x.id).includes(r[0])}" data-i="${x.id}" data-o="${r[0]}">${esc(r[1])}</button>`).join('')}</div>
+      <input type="text" data-t="c.${x.id}" aria-label="${esc(U.comment)}" placeholder="${esc(U.comment)}" value="${esc(S.t['c.' + x.id])}"></section>`).join('')}<section class="q">${area(k + 'More', C[k].more)}</section>`;
+  const settingsView = id => head(C.settings[id], C.flows.subOne.replace('{i}', picked().indexOf(id) + 1).replace('{n}', picked().length)) + C.settings[id].qs.map(ask).join('') + `<section class="q">${area('n.' + id, U.more)}</section>`;
+
+  // One source for the summary on screen, the copied text and the file.
+  function report() {
+    // One line per channel: "Social media (Instagram, TikTok): Client name, Phone"
+    const names = q => optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => o[0] === 'other' && txt(q.id + '.other') || o[1]);
+    const line = (q, o) => { const s = subs(q, o[0]), kinds = s[1] ? names(s[0]).join(U.sep) : ''; return (o[0] === 'other' && txt(q.id + '.other') || o[1]) + (kinds && U.paren.replace('{x}', () => kinds)) + U.colon + (names(s.at(-1)).join(U.sep) || U.blank); };
+    const row = q => q.info ? [q.q, optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => line(q, o)).join('\n')] : [q.q, got(q.id).map(id => labelOf(q, id)).filter(Boolean).join('\n')];
+    const R = S.rank, out = [];
+    out.push({ at: 'goals', title: C.goals.title, rows: [...C.goals.qs.map(row), [C.goals.good, txt('good')]] });
+    const left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id));
+    out.push({ at: 'rank', title: C.rank.title, rows: [[C.rank.yours, R.order.map((id, i) => `${i + 1}. ${rankName(id)}`).join('\n')],
+      ...(R.na.length ? [[U.na, R.na.map(rankName).join('\n')]] : []), ...(left.length && R.order.length ? [[U.unranked, left.map(rankName).join('\n')]] : []),
+      ...(R.order.length ? [[C.rank.tried.replace('{x}', rankName(R.order[0])), txt('tried')]] : [])] });
+    out.push({ at: 'flows', title: C.flows.title, rows: [...(got('flows').length || !ownFilled().length ? [row(C.flows)] : []),
+      ...ownFilled().flatMap(n => [[ownName(n), txt(`own.${n}.what`)], ...(txt(`own.${n}.when`) ? [[C.flows.own[1][1], txt(`own.${n}.when`)]] : [])])] });
+    picked().forEach(id => out.push({ at: id, title: C.settings[id].title, rows: [...C.settings[id].qs.flatMap(q => [row(q), ...(q.last ? [[C.now.last, txt(q.id + '.last')]] : [])]), [U.more, txt('n.' + id)]] }));
+    if (steps().includes('rules')) out.push({ at: 'rules', title: C.rules.title, rows: [...C.rules.qs.map(row), [C.rules.teach, txt('teach')]] });
+    out.push({ at: 'monitor', title: C.monitor.title, rows: [row(C.monitor.watch), ...(topQ().opts.length > 1 ? [row(topQ())] : []), ...C.monitor.qs.map(row)] });
+    ['short', 'long'].forEach(k => out.push({ at: k, title: C[k].title, rows: [...C[k].items.map(x => [x.t, [(U.rates.find(r => got('i.' + x.id).includes(r[0])) || [])[1], txt('c.' + x.id) && U.note + U.colon + txt('c.' + x.id)].filter(Boolean).join('\n')]), [C[k].more, txt(k + 'More')]] }));
+    out.push({ at: 'last', title: C.last.title, rows: C.last.qs.map(q => [q[1], txt(q[0])]) });
+    return out;
+  }
+  const asText = () => `${C.summary.file}\n${new Date().toLocaleDateString(document.documentElement.lang)}\n\n` + report().map(s => `== ${s.title} ==\n\n` + s.rows.map(r => `${r[0]}\n${(r[1] || U.blank).split('\n').map(l => '  ' + l).join('\n')}`).join('\n\n')).join('\n\n\n') + '\n';
+
+  function draw() {
+    if (!steps().includes(S.at)) S.at = 'flows';
+    const at = S.at, p = partOf(at), f = document.activeElement, sel = f && ['q', 'o', 'r', 'w', 'id', 'i', 'x'].filter(k => f.dataset && f.dataset[k]).map(k => `[data-${k}="${f.dataset[k]}"]`).join('');
+    $('#parts').innerHTML = p < 0 ? '' : C.parts.map((n, i) => `<li class="${i < p ? 'done' : i === p ? 'now' : ''}" ${i === p ? 'aria-current="step"' : ''}>${esc(n)}</li>`).join('');
+    $('#main').innerHTML = VIEW[at] ? VIEW[at]() : settingsView(at);
+    const begun = Object.keys(S.a).length || S.rank.order.length || S.own.length;
+    $('#foot').innerHTML = `<div>${at === 'intro' ? '' : `<button type="button" class="btn" data-x="back">${esc(U.back)}</button>`}<span class="note">${esc(!canSave ? U.noSave : at === 'intro' ? U.time : at === 'summary' ? U.notSent : U.saved)}</span>${at === 'summary' ? '' : `<button type="button" class="btn pri" data-x="next">${esc(at === 'intro' ? (begun ? U.resume : U.start) : at === 'last' ? U.finish : U.next)}</button>`}</div>`;
+    if (sel) { const el = $(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  }
+
+  function choose(q, id) {
+    let v = got(q.id);
+    if (!q.multi) v = v.includes(id) ? [] : [id];
+    else if (v.includes(id)) v = v.filter(x => x !== id);
+    else v = lone(id) ? [id] : [...v.filter(x => !lone(x) && !(solo(q, id) || []).some(o => o[0] === x)), id];
+    S.a[q.id] = v;
+    if (q.id === 'watch') S.a.top = got('top').filter(x => v.includes(x));
+  }
+  function own(act, id) {
+    if (act === 'out') { S.own = S.own.filter(n => n !== +id); ['what', 'when'].forEach(k => delete S.t[`own.${id}.${k}`]); }
+    else { S.a.flows = got('flows').filter(x => x !== 'none'); S.own.push(Math.max(0, ...S.own) + 1); }
+  }
+  function rank(act, id) {
+    const R = S.rank, i = R.order.indexOf(id), swap = j => { [R.order[i], R.order[j]] = [R.order[j], R.order[i]]; };
+    if (act === 'own') { const t = txt('rankNew'); if (!t) return; const n = 'own' + (++R.n); R.own.push([n, t]); R.order.push(n); S.t.rankNew = ''; }
+    if (act === 'add') R.order.push(id);
+    if (act === 'na') R.na.push(id);
+    if (act === 'up' && i > 0) swap(i - 1);
+    if (act === 'down' && i < R.order.length - 1) swap(i + 1);
+    if (act === 'out') { R.order.splice(i, 1); R.own = R.own.filter(x => x[0] !== id); }
+    if (act === 'back') R.na = R.na.filter(x => x !== id);
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(asText()); msg = U.copied; }
+    catch (e) { const t = document.createElement('textarea'); t.value = asText(); document.body.append(t); t.select(); msg = document.execCommand('copy') ? U.copied : U.copyFail; t.remove(); }
+    draw();
+  }
+  function download() {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + asText()], { type: 'text/plain;charset=utf-8' })); a.download = C.summary.fileName; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg = U.downloaded; draw();
+  }
+  const ACT = { next: () => { const s = steps(); go(s[s.indexOf(S.at) + 1]); }, back: () => move(-1), copy, save: download,
+    ask: () => { asking = true; draw(); }, keep: () => { asking = false; draw(); }, wipe: () => { S = blank(); go('intro'); } };
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.x) return ACT[d.x]();
+    if (d.go) return go(d.go);
+    if (d.q) choose(QS[d.q], d.o); else if (d.i) S.a['i.' + d.i] = got('i.' + d.i).includes(d.o) ? [] : [d.o]; else if (d.r) rank(d.r, d.id); else if (d.w) own(d.w, d.id); else return;
+    save(); draw();
+    if (d.w) { const t = $(d.w === 'add' ? `[data-t="own.${S.own.at(-1)}.what"]` : '[data-w=add]'); t.focus({ preventScroll: true }); if (d.w === 'add') t.scrollIntoView({ block: 'center' }); }
+    if (d.o === 'other' && got(d.q).includes('other')) { const t = $(`[data-t="${d.q}.other"]`); if (t) t.focus(); }
+  });
+  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (k === 'watch.other') { const b = $('[data-q=top][data-o=other] b'); if (b) b.textContent = labelOf(C.monitor.watch, 'other'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.t === 'rankNew') { rank('own'); save(); draw(); $('[data-t=rankNew]').focus(); } });
+  let drag = null;
+  document.addEventListener('dragstart', e => { const r = e.target.closest && e.target.closest('[data-d]'); if (r) { drag = r.dataset.d; e.dataTransfer.setData('text/plain', drag); } });
+  document.addEventListener('dragover', e => { const r = drag && e.target.closest('[data-d]'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (r) { e.preventDefault(); r.classList.add('over'); r.classList.toggle('dn', S.rank.order.indexOf(drag) < S.rank.order.indexOf(r.dataset.d)); } });
+  document.addEventListener('drop', e => { const r = drag && e.target.closest('[data-d]'); if (r && r.dataset.d !== drag) { e.preventDefault(); const o = S.rank.order, to = o.indexOf(r.dataset.d); o.splice(o.indexOf(drag), 1); o.splice(to, 0, drag); save(); } });
+  document.addEventListener('dragend', () => { if (drag) { drag = null; draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>

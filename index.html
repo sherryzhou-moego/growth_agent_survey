@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Agent survey · Liberty Dog Spa</title>
+<!-- index.html (English) is the master; index.zh.html is its Chinese twin.
+     All wording is in CONTENT. The code after it is identical in both files. Ids must match between the two. -->
+<style>
+:root{--brand:#F96B18;--brand-d:#B8480A;--brand-50:#FEF5F0;--brand-line:#FBC9AC;--violet:#644BBD;--violet-50:#FBF6FF;--green:#0A7435;--green-50:#EDFDF5;--slate:#46586F;--slate-50:#EDF1F6;
+--n0:#fff;--warm:#FAF9F7;--n100:#F7F7F7;--n200:#F2F3F5;--n300:#E8EAED;--n400:#C8CBD2;--n600:#6B6F78;--n700:#56575B;--n800:#333;--n900:#1D2124;
+--font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/23px var(--font);color:var(--n800);background:var(--warm);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+header{position:sticky;top:0;z-index:5;background:var(--n0);border-bottom:1px solid var(--n300)}
+.bar{max-width:820px;margin:auto;padding:12px 24px;display:flex;gap:20px;align-items:center}
+.brand{font-weight:800;color:var(--n900);white-space:nowrap}
+.parts{display:flex;gap:6px;flex:1}
+.parts li{flex:1;font-size:12px;line-height:16px;color:var(--n600);border-top:3px solid var(--n300);padding-top:5px;white-space:nowrap}
+.parts li.done{border-color:var(--brand-line)}.parts li.now{border-color:var(--brand);color:var(--n900);font-weight:700}
+main{max-width:820px;margin:auto;padding:40px 24px 130px}
+h1{font-size:30px;line-height:38px;font-weight:800;color:var(--n900);letter-spacing:-.4px;text-wrap:balance}
+.sub{color:var(--n600);font-size:13px;margin-bottom:6px;font-weight:600}
+.lede{margin-top:10px;color:var(--n700);max-width:62ch}
+.q{margin-top:36px}.q h2{font-size:18px;line-height:26px;font-weight:700;color:var(--n900)}
+.hint{color:var(--n600);font-size:13.5px;line-height:20px;margin-top:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:11px 14px;width:100%}
+.opt:hover{border-color:var(--n400)}
+.opt[aria-checked=true]{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.mark{flex:none;width:18px;height:18px;margin-top:2px;border:1.5px solid var(--n400);border-radius:5px;background:var(--n0)}
+.opt[role=radio] .mark{border-radius:50%}
+[aria-checked=true] .mark{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3.5px var(--n0)}
+.opt b{font-weight:600;color:var(--n900)}.opt small{display:block;font-size:13px;line-height:19px;color:var(--n600);margin-top:2px}
+.det{margin:0 0 8px 22px;padding-left:16px;border-left:2px solid var(--brand-line)}.det p{font-size:13.5px;font-weight:600;color:var(--n700);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips .opt{width:auto;gap:7px;padding:5px 11px 5px 9px;font-size:13.5px;line-height:20px}.chips .opt b{font-weight:500}.chips .mark{width:15px;height:15px;border-radius:4px}
+.group{margin:18px 0 -2px;font-size:13px;font-weight:700;color:var(--n700)}
+textarea,input[type=text]{width:100%;background:var(--n0);border:1px solid var(--n400);border-radius:10px;padding:10px 13px;margin-top:8px}
+textarea{min-height:74px;resize:vertical;display:block}
+label.f{display:block;margin-top:14px;font-weight:600;color:var(--n900)}label.f textarea,label.f input{font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:10px;font-weight:700;border:1px solid var(--n300);background:var(--n0)}
+.btn:hover{background:var(--n100)}.btn.pri{background:var(--brand-d);border-color:var(--brand-d);color:#fff}.btn.pri:hover{background:#9C3B06}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}.btn:disabled{opacity:.35;cursor:not-allowed}
+.link{color:var(--brand-d);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--n0);border-top:1px solid var(--n300)}
+footer>div{max-width:820px;margin:auto;padding:13px 24px;display:flex;align-items:center;gap:14px}
+footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align:center}
+.box{background:var(--n0);border:1px solid var(--n300);border-radius:14px;padding:20px 22px;margin-top:14px}
+.box.today{border-color:var(--green);background:var(--green-50)}
+.box h2{font-size:18px;line-height:26px;font-weight:800;color:var(--n900)}.box>p{color:var(--n700);margin-top:3px}
+.box li{margin-top:11px}.box li b{color:var(--n900);font-weight:700}.box li span{display:block;color:var(--n700);font-size:14px;line-height:21px}
+.box .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.row{display:flex;align-items:center;gap:10px;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:9px 12px;margin-top:8px}
+.row .t{flex:1;font-weight:600;color:var(--n900)}.row .n{width:26px;height:26px;border-radius:50%;background:var(--brand-d);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.row[draggable=true]{cursor:grab;border-color:var(--brand-line)}.row.over{box-shadow:0 -3px 0 var(--brand)}.row.over.dn{box-shadow:0 3px 0 var(--brand)}
+.empty{border:1.5px dashed var(--n400);border-radius:10px;padding:16px;margin-top:8px;color:var(--n600);text-align:center}
+.btn.more{width:100%;margin-top:8px;border:1.5px dashed var(--n400);color:var(--brand-d)}.own{margin-top:8px}
+.add{display:flex;gap:8px;margin-top:8px}.add input{margin:0}.add .btn{flex:none}
+.ins h2{font-size:17px}.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:8px;background:var(--slate-50);color:var(--slate)}
+.tag.ex{background:var(--violet-50);color:var(--violet)}
+.ins dl{margin:8px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.ins dt{color:var(--n600);font-size:13.5px}.ins dd{margin:0}
+.rate{display:flex;gap:8px}.rate .btn[aria-checked=true]{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand);color:var(--n900)}
+.sum dt{margin-top:13px;font-size:13.5px;color:var(--n600)}.sum dd{margin:1px 0 0;color:var(--n900);white-space:pre-line;overflow-wrap:anywhere}.sum dd.no{color:var(--n600);font-style:italic}
+.sumh{display:flex;justify-content:space-between;align-items:baseline}
+.acts{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:640px){.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">Growth Agent</div><ol class="parts" id="parts"></ol></div></header>
+<main id="main" tabindex="-1" style="outline:none"></main>
+<footer id="foot"></footer>
+<script>
+const CONTENT = {
+  ui: {
+    other: 'Something else', otherPh: 'Type it here', unsure: 'Not sure yet', colon: ': ', sep: ', ', paren: ' ({x})', many: 'Pick as many as you like.', upTo: 'Pick up to {n}.',
+    up: 'Up', down: 'Down', add: 'Add', remove: 'Remove', na: 'Doesn’t apply', putBack: 'Put back', unranked: 'Not ranked',
+    back: 'Back', next: 'Next', start: 'Start the survey', resume: 'Continue the survey', finish: 'See my answers',
+    time: 'About 10 minutes. You can skip anything.', saved: 'Saved in this browser. You can skip anything.', noSave: 'This browser can’t save your progress. Please finish in one go.', notSent: 'Your answers are only in this browser. Nothing has been sent.',
+    real: 'From your data, as of December 14, 2026', example: 'Made-up example', saw: 'It noticed', suggest: 'It suggests', comment: 'Comment (optional)', note: 'Comment', more: 'Anything else about this one? (optional)',
+    rates: [['need', 'Need it'], ['nice', 'Nice to have'], ['no', 'Don’t need']],
+    copy: 'Copy answers', download: 'Download', copied: 'Copied.', copyFail: 'Copying didn’t work. Please use Download.', downloaded: 'Download started.',
+    change: 'Change', blank: 'Not answered', restart: 'Clear everything and start over', sure: 'This erases all your answers.', yesWipe: 'Erase them', keep: 'Keep them'
+  },
+  parts: ['Goals', 'Difficulties', 'Workflows', 'Numbers', 'Insights', 'Finish'],
+
+  intro: {
+    title: 'Nick, here is what your Growth Agent can do',
+    lede: 'It finds where your shop can grow, contacts your clients for you, and tells you what it learns. It is still being developed and is not switched on in your shop yet.',
+    boxes: [
+      { h: 'It runs workflows that bring clients in and back', cols: true, li: [
+        ['New lead follow-up', 'Follows up with new people until they book a first visit.'],
+        ['Due-for-groom rebooking', 'Invites each dog back around its own due date.'],
+        ['Recurring schedule invite', 'Offers regulars a standing appointment.'],
+        ['Win back lapsed clients', 'Reaches out to clients who stopped coming.'],
+        ['Post-visit review', 'Follows up when a review request gets no answer.'],
+        ['Your own workflows', 'You choose who it is for, the steps and the messages.']] },
+      { h: 'It talks to your clients', cols: true, li: [
+        ['Texts, calls and emails', 'It contacts clients by itself, at the right step.'],
+        ['Fits each client', 'It adapts every message in real time. For example, it offers a recurring schedule based on how often that client already comes.'],
+        ['Answers and books', 'It replies to questions and books the visit.'],
+        ['Brings in your front desk', 'When it can’t handle something, or the client asks for a person.']] },
+      { h: 'You stay in control', cols: true, li: [
+        ['You review it, then turn it on', 'You check who a workflow is for, the steps and the wording. After that, it runs by itself.'],
+        ['You teach it what to say', 'You can do this at every step of a workflow.'],
+        ['It remembers', 'It keeps your rules, your decisions and your reasons.']] },
+      { h: 'It tells you what it sees', cols: true, li: [
+        ['Ideas to grow', 'What it saw in your data and what it could bring. You decide.'],
+        ['A look six months ahead', 'A forecast of your visits, from your own past year.'],
+        ['Client groups', 'Your clients sorted into groups, with a next step for each.'],
+        ['A Monday summary', 'What it did last week, what came of it, and what needs your decision.']] }
+    ],
+    end: 'Next, tell us what you need from it. There are no right answers. If something is not useful to you, saying so helps us most.'
+  },
+
+  goals: {
+    title: 'Your goals', lede: 'First the big picture, without thinking about any tool.',
+    qs: [
+      { id: 'focus', q: 'Over the next year, where should most of your growth come from?', multi: true, max: 3, unsure: true, opts: [
+        ['new', 'More new clients'], ['often', 'Current clients coming more often'], ['keep', 'Losing fewer clients'], ['back', 'Former clients coming back'], ['value', 'More income per visit'], ['days', 'Filling the quieter days'], ['expand', 'More capacity: staff, hours or space'], ['steady', 'Not growing. I want to keep it steady']] },
+      { id: 'goals', q: 'What are you working toward in the next 3 months?', multi: true, max: 3, none: 'No specific goal right now', opts: [
+        ['revenue', 'Raise monthly sales'], ['firsts', 'Get more first visits'], ['rebook', 'Get more visits booked ahead'], ['full', 'Keep the calendar full'], ['late', 'Have fewer late cancellations and no-shows'], ['desk', 'Take work off the front desk'], ['me', 'Spend less of my own time running the shop'], ['quality', 'Improve reviews and client experience']] },
+      { id: 'room', q: 'How much room do you have for more dogs right now?', unsure: true, opts: [
+        ['lots', 'Plenty, most days'], ['some', 'Some, on certain days'], ['little', 'Very little'], ['none', 'None. We are full']] }
+    ],
+    good: 'A year from now, what would tell you it went well? (optional)'
+  },
+
+  rank: {
+    title: 'What gets in the way of growth?', lede: 'Add the ones that are true for you, the biggest first. Use Up and Down, or drag, to change the order. Skip the rest, or mark them as not applying.',
+    yours: 'Your ranking, biggest first', empty: 'Nothing here yet. Add one from the list below.', left: 'Choose from these', other: 'Something else that gets in the way',
+    tried: 'About “{x}”: what happens today, and what have you tried? (optional)',
+    items: [['found', 'Not enough new people find us'], ['leads', 'New people ask, but don’t book'], ['late', 'Regulars wait too long between visits'], ['stop', 'Clients stop coming and we notice too late'], ['time', 'People can’t find a time that suits them'], ['cancel', 'Late cancellations and no-shows leave gaps'], ['staff', 'Not enough groomers or space'], ['desk', 'The front desk has no time to follow up']]
+  },
+
+  flows: {
+    id: 'flows', title: 'Which workflows do you need?', lede: 'A workflow is a job the agent would keep doing for you. The demo calls them Autopilots. For each one you pick, we ask a few details next.',
+    q: 'Which of these would you use?', multi: true, wide: true, adds: true, none: 'None of these',
+    opts: [
+      ['lead', 'New lead follow-up', 'Someone new gets in touch but has not booked. It follows up until they book or say no.'],
+      ['rebook', 'Due-for-groom rebooking', 'A dog is due and has nothing booked. It invites the client back with open times.'],
+      ['recurring', 'Recurring schedule invite', 'A regular books one visit at a time. It offers them a standing appointment.'],
+      ['winback', 'Win back lapsed clients', 'A client has been away much longer than usual. It reaches out to them personally.'],
+      ['cancel', 'Fill cancelled spots', 'Someone cancels late. It offers the spot to clients who could come sooner.'],
+      ['quiet', 'Fill quiet days', 'A coming day has many open times. It invites clients who are due around then.'],
+      ['after', 'After-visit follow-up and reviews', 'A client has just been in. It asks how it went and invites them to leave a review.'],
+      ['addon', 'Add-on suggestions', 'A visit is coming up. It suggests an add-on that suits the dog.']],
+    ownAdd: '+ Add a workflow', ownTitle: 'Your workflow {n}', ownKept: 'The workflows you added are kept. Untick “None of these” to bring them back.',
+    own: [['what', 'What should it do for you?', 'For example: send holiday greetings, remind clients when vaccines are due, send birthday wishes'], ['when', 'When should it start, and how do you handle this today? (optional)', '']],
+    subOne: 'Workflow settings, {i} of {n}', subAll: 'Workflow settings'
+  },
+
+  // First question on every workflow's screen (second on the new lead one, see nowAt). Each workflow has its own wording (and maybe one extra option) in settings.*.now.
+  now: {
+    opts: [['nothing', 'Usually nothing'], ['some', 'My team does something when there is time'], ['always', 'My team does something every time']], unsure: 'Not sure yet',
+    extra: { auto: 'Only MoeGo’s automatic message goes out', bulk: 'Only a text or email campaign to many clients' },
+    last: 'Think of the last time. What did you do, and where did it get stuck? (optional)'
+  },
+
+  settings: {
+    lead: { title: 'New lead follow-up', lede: 'First, how things work today. Then, how the agent should treat new people.',
+      now: ['What happens today when someone new asks but doesn’t book?', 'auto'], nowAt: 1, qs: [
+      { id: 'lead.from', q: 'Where do new leads first get in touch and leave their information today?', hint: 'Pick all that apply, then say what you usually get from each.', multi: true, wide: true,
+        opts: [['form', 'Website intake form'], ['social', 'Social media'], ['direct', 'They call, text or email directly, and we have no record of them'], ['walkin', 'Walk-in']],
+        kinds: { social: { q: 'Which ones?', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: 'Which ones?', multi: true, opts: [['call', 'Phone call'], ['text', 'Text'], ['email', 'Email']] } },
+        info: { q: 'What do you usually get?', multi: true, none: 'Almost nothing', opts: [['name', 'Client name'], ['phone', 'Phone'], ['email', 'Email'], ['address', 'Address'], ['dog', 'Dog’s name'], ['breed', 'Breed']] } },
+      { id: 'lead.when', q: 'When should the first message go out?', unsure: true, opts: [['now', 'Right away, during contact hours'], ['any', 'Right away, even at night'], ['hours', 'Within a few hours'], ['after', 'Only if my team has not answered yet']] },
+      { id: 'lead.how', q: 'How should it reach them first?', unsure: true, opts: [['text', 'Text'], ['call', 'AI phone call'], ['email', 'Email'], ['team', 'Don’t contact them. Tell my team']] },
+      { id: 'lead.book', q: 'When they are ready to book, what should happen?', unsure: true, opts: [['book', 'It books the visit'], ['team', 'It checks with my team first'], ['link', 'It sends the online booking link']] },
+      { id: 'lead.offer', q: 'Should it offer something for a first visit?', unsure: true, opts: [['no', 'No offer'], ['disc', 'A discount'], ['addon', 'A free add-on'], ['late', 'Only if they don’t reply at first']] }] },
+    rebook: { title: 'Due-for-groom rebooking', lede: 'How should it invite current clients back?',
+      now: ['What happens today when a dog is due and has nothing booked?', 'auto'], qs: [
+      { id: 'rebook.due', q: 'How should it decide that a dog is due?', unsure: true, opts: [['own', 'From that dog’s own past visits'], ['fixed', 'The same gap for every dog'], ['type', 'By breed or type of service'], ['groomer', 'What the groomer recommends']] },
+      { id: 'rebook.when', q: 'When should it write?', unsure: true, opts: [['early', 'A few days before the due date'], ['due', 'On the due date'], ['after', 'Only once they are late']] }] },
+    recurring: { title: 'Recurring schedule invite', lede: 'How should it offer a standing appointment?',
+      now: ['What happens today when a regular could use a standing appointment?'], qs: [
+      { id: 'recurring.who', q: 'Who should it invite?', unsure: true, opts: [['clock', 'Clients who already come at a steady pace'], ['reg', 'Every regular'], ['pick', 'Only clients my team picks']] },
+      { id: 'recurring.when', q: 'When should it ask?', unsure: true, opts: [['visit', 'A few days after a visit'], ['checkout', 'At checkout, by the front desk'], ['next', 'When they book their next visit']] },
+      { id: 'recurring.gap', q: 'Which schedule should it offer?', unsure: true, opts: [['own', 'Their own usual gap'], ['fixed', 'A standard gap I set'], ['choice', 'A few choices, and the client picks']] },
+      { id: 'recurring.offer', q: 'What would you offer clients who join?', multi: true, none: 'Nothing extra', opts: [['spot', 'Same day and time'], ['groomer', 'Same groomer'], ['price', 'A better price'], ['addon', 'A free add-on']] }] },
+    winback: { title: 'Win back lapsed clients', lede: 'How should it reach people who stopped coming?',
+      now: ['What happens today when a regular stops coming?', 'bulk'], qs: [
+      { id: 'winback.def', q: 'When does a client count as lapsed?', unsure: true, opts: [['own', 'Away much longer than their own usual gap'], ['fixed', 'Away longer than a set time, the same for everyone'], ['team', 'When my team says so']] },
+      { id: 'winback.far', q: 'How far back should it go?', unsure: true, opts: [['half', 'Away up to 6 months'], ['year', 'Away up to a year'], ['more', 'Away up to 18 months'], ['all', 'Everyone, however long ago']] },
+      { id: 'winback.first', q: 'Who should it contact first?', unsure: true, opts: [['often', 'Those who came most often'], ['spend', 'Those who spent the most'], ['recent', 'Those who stopped most recently'], ['long', 'Those away the longest']] },
+      { id: 'winback.how', q: 'How should it reach them first?', unsure: true, opts: [['text', 'Text'], ['call', 'AI phone call'], ['email', 'Email'], ['team', 'Give my team a list to call']] },
+      { id: 'winback.offer', q: 'Should it offer something to come back?', unsure: true, opts: [['no', 'No offer'], ['disc', 'A discount'], ['addon', 'A free add-on'], ['late', 'Only if they don’t reply at first']] },
+      { id: 'winback.pace', q: 'How fast should it go through the list?', unsure: true, opts: [['few', 'A few people a day'], ['room', 'Only as many as the calendar has room for'], ['all', 'As fast as it can']] }] },
+    cancel: { title: 'Fill cancelled spots', now: ['What happens today when someone cancels late?'], qs: [] },
+    quiet: { title: 'Fill quiet days', now: ['What happens today when a coming day looks quiet?', 'bulk'], qs: [] },
+    after: { title: 'After-visit follow-up and reviews', now: ['What happens today after a visit?', 'auto'], qs: [] },
+    addon: { title: 'Add-on suggestions', now: ['What happens today when a dog could use an add-on?'], qs: [] }
+  },
+
+  rules: {
+    title: 'Rules for every workflow', lede: 'You set these once. They apply every time the agent contacts a client.', teach: 'What should it always say, or never say, to your clients? (optional)',
+    qs: [
+      { id: 'r.review', q: 'Who should review a workflow and turn it on?', unsure: true, opts: [['me', 'Me'], ['desk', 'The front desk'], ['mgr', 'A manager']] },
+      { id: 'r.hand', q: 'When should it hand a conversation to your front desk?', hint: 'It always does when it can’t handle something, or when the client asks for a person. Pick any others.', multi: true, none: 'No other cases', unsure: true, opts: [['complaint', 'A complaint'], ['health', 'A question about a dog’s health or behavior'], ['price', 'A question about price'], ['change', 'Changing or canceling a visit'], ['first', 'Booking a first visit']] },
+      { id: 'r.times', q: 'Do you have any rules about when it may contact clients?', hint: 'Three short parts. Pick what applies.', multi: true, unsure: true, groups: [
+        ['Time of day, when it writes first (pick one)', [['open', 'Only during opening hours'], ['day', 'Daytime and early evening, not at night'], ['any', 'Any time of day']], true],
+        ['When should it not contact clients? (pick any)', [['weekend', 'Not on weekends'], ['holiday', 'Not on holidays'], ['busy', 'Not when the shop is busiest']]],
+        ['When a client writes first (pick one)', [['reply', 'Reply to clients at any hour'], ['wait', 'Reply to clients only during those hours too']], true]] },
+      { id: 'r.skip', q: 'Who should it leave alone?', hint: 'Clients who opted out, and clients whose pets have passed away, are always left out. Pick any others.', multi: true, none: 'Nobody else', opts: [['complaint', 'Clients with an open complaint'], ['noshow', 'Clients who often don’t show up'], ['hard', 'Dogs that are hard to handle'], ['mass', 'Clients who just got a text campaign'], ['list', 'A list I keep myself']] }
+    ]
+  },
+
+  monitor: {
+    title: 'The numbers you want watched', lede: 'What should the agent keep an eye on for you, all the time?',
+    watch: { id: 'watch', q: 'What do you want it to watch?', multi: true, none: 'None of these', groups: [
+      ['Money', [['sales', 'Sales'], ['avg', 'Average income per visit'], ['lost', 'Income lost to cancellations and no-shows']]],
+      ['Calendar', [['visits', 'Number of visits'], ['full', 'How full the coming days are'], ['cancel', 'Cancellations and no-shows'], ['ahead', 'Visits that leave with the next one booked']]],
+      ['Clients', [['new', 'New leads, and how many book'], ['speed', 'How fast new leads get an answer'], ['due', 'Regulars who are late'], ['lapsed', 'Clients who stopped coming'], ['online', 'People who leave online booking without booking'], ['reviews', 'Ratings and reviews']]],
+      ['The agent and similar shops', [['result', 'Bookings the agent brought in'], ['opt', 'Clients who opt out of messages'], ['peers', 'How we compare with similar shops']]]] },
+    top: { id: 'top', q: 'Of those, which three matter most?', multi: true, max: 3, other: false },
+    qs: [
+      { id: 'often', q: 'How often do you want an update?', unsure: true, opts: [['day', 'Every day'], ['week', 'Once a week'], ['month', 'Once a month'], ['only', 'Only when something changes']] },
+      { id: 'where', q: 'Where do you want to get it?', multi: true, opts: [['text', 'Text'], ['email', 'Email'], ['moego', 'Inside MoeGo'], ['desk', 'Through my front desk or manager']] },
+      { id: 'alert', q: 'If something looks wrong, when should it tell you?', unsure: true, opts: [['now', 'Right away'], ['end', 'At the end of that day'], ['next', 'In the next regular update']] }
+    ]
+  },
+
+  short: {
+    title: 'Short-term insights', lede: 'Things to act on in the next days or weeks. Rate each kind of insight: would you want to get one like it?',
+    more: 'Is there another short-term heads-up you would want? (optional)',
+    items: [
+      { id: 's1', real: true, t: 'Regulars who are late right now', saw: '123 regulars are past their usual time with nothing booked. 56 of them can get a text or email.', does: 'Write to those 56 this week with a few open times. Give the front desk a list of the others.' },
+      { id: 's2', real: true, t: 'Ask for text permission at checkout', saw: '559 of your 1,161 regulars can’t get a marketing text or email, so the agent could not invite them back that way.', does: 'Each morning, give the front desk a short list of today’s clients who can’t get messages yet. They ask, and the client decides.' },
+      { id: 's3', real: false, t: 'Refill late cancellations', saw: 'A client cancels tomorrow’s 10 AM visit. Two dogs that are due this week could fit that time.', does: 'Offer the time to both clients now. The first to say yes gets it.' },
+      { id: 's4', real: true, t: 'Write to clients earlier around a holiday', saw: '61 regulars come due December 22–28 with nothing booked. The calendar shows the shop closed on December 24 and 25.', does: 'Write to them a few days earlier than usual, and offer the open days around the holiday.' }
+    ]
+  },
+  long: {
+    title: 'Long-term insights', lede: 'Patterns over months or a year. Rate each kind of insight: would you want to get one like it?',
+    more: 'Is there another long-term question you would want answered? (optional)',
+    items: [
+      { id: 'l1', real: true, t: 'Who you keep and who you lose', saw: '260 of last year’s regulars stopped coming. You also gained 335 new regulars, so the total went from 1,174 to 1,161.', does: 'Look at what the clients who left have in common, and check every month whether fewer are leaving.' },
+      { id: 'l2', real: true, t: 'Offer the next visit before they leave', saw: '6.8% of your visits leave with the next one booked. Among 32 Illinois salons with 3,000 or more visits a year, the middle one is at 9.7%.', does: 'Try offering the next visit at checkout for three months, then compare again.' },
+      { id: 'l3', real: false, t: 'Find out why fewer new clients come', saw: 'First visits have been going down for six months. Most of the drop is in people who found the shop through online search.', does: 'Check what changed in your online listing, and compare the sources again next quarter.' },
+      { id: 'l4', real: false, t: 'When you are running out of room', saw: 'Saturdays have been almost full for three months, while two weekdays still have openings.', does: 'Offer flexible clients the weekdays first. If you are thinking about longer hours or another groomer, it brings you the numbers, and you decide.' }
+    ]
+  },
+
+  last: { title: 'Two last questions', lede: 'A few words are enough.', qs: [['one', 'If the agent could do only one thing for you next month, what should it be?'], ['worry', 'What would make you switch it off?']] },
+  summary: { title: 'Your answers', lede: 'Thank you, Nick. Check them here and change anything you like. Nothing has been sent to us. Use Copy answers or Download to keep them or share them.', file: 'Growth Agent survey: Liberty Dog Spa', fileName: 'growth-agent-survey-answers.txt' }
+};
+</script>
+<script>
+(() => {
+  const C = CONTENT, U = C.ui, KEY = 'nick-growth-survey-v1-' + document.documentElement.lang;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, own: [] });   // a = choices · t = typed text · own = ids of the workflows he added
+  let S = blank(), canSave = true, msg = '', asking = false;
+  try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.a && x.rank) S = { ...blank(), ...x }; } catch (e) {}
+  // Older drafts had one "other" workflow. It becomes the first added one.
+  if ((S.a.flows || []).includes('other')) {
+    S.a.flows = S.a.flows.filter(x => x !== 'other'); S.own = [1];
+    ['what', 'when'].forEach(k => { S.t['own.1.' + k] = S.t['own.' + k] || ''; delete S.t['own.' + k]; });
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
+  const got = id => S.a[id] || [];
+  const txt = id => (S.t[id] || '').trim();
+
+  // Screens. Settings screens exist only for the workflows he picked.
+  const picked = () => C.flows.opts.map(o => o[0]).filter(id => got('flows').includes(id) && C.settings[id]);
+  // Workflows he added. "None of these" hides them but keeps the text; empty ones don't count.
+  const ownOn = () => got('flows').includes('none') ? [] : S.own;
+  const ownHas = n => txt(`own.${n}.what`) || txt(`own.${n}.when`);
+  const ownFilled = () => ownOn().filter(ownHas);
+  const ownName = n => C.flows.ownTitle.replace('{n}', S.own.indexOf(n) + 1);
+  const steps = () => ['intro', 'goals', 'rank', 'flows', ...picked(), ...(got('flows').some(id => !lone(id)) || ownFilled().length ? ['rules'] : []), 'monitor', 'short', 'long', 'last', 'summary'];
+  const partOf = id => ({ intro: -1, goals: 0, rank: 1, flows: 2, rules: 2, monitor: 3, short: 4, long: 4, last: 5, summary: 5 }[id] ?? 2);
+  const go = id => { S.at = id; asking = false; msg = ''; save(); draw(); scrollTo(0, 0); $('#main').focus({ preventScroll: true }); };
+  const move = d => { const s = steps(); go(s[Math.max(0, Math.min(s.length - 1, s.indexOf(S.at) + d))]); };
+
+  // Every choice question offers "Other" with a text box, unless it says other: false or has its own add button.
+  const hasOther = q => q.other !== false && !q.adds;
+  const optsOf = q => [...(q.opts || q.groups.flatMap(g => g[1])), ...(q.none ? [['none', q.none]] : []), ...(q.unsure ? [['unsure', q.unsure === true ? U.unsure : q.unsure]] : []), ...(hasOther(q) ? [['other', U.other]] : [])];
+  // In a group marked `true`, only one option can be picked at a time.
+  const solo = (q, id) => ((q.groups || []).find(g => g[2] && g[1].some(o => o[0] === id)) || [])[1];
+  const lone = id => id === 'none' || id === 'unsure';
+  const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${U.other}${U.colon}${txt(q.id + '.other')}` : U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
+  // The "top three" question lists only what he ticked.
+  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]) });
+
+  const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
+  const optBtn = (q, o) => {
+    const on = got(q.id).includes(o[0]), full = q.max && !on && !lone(o[0]) && got(q.id).length >= q.max;
+    return `<button type="button" class="opt" role="${q.multi && !solo(q, o[0]) ? 'checkbox' : 'radio'}" aria-checked="${on}" data-q="${q.id}" data-o="${o[0]}" ${full ? 'disabled' : ''}><span class="mark"></span><span><b>${esc(o[1])}</b>${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`;
+  };
+  const ownView = () => ownOn().map(n => `<div class="box own" role="group" aria-label="${esc(ownName(n))}"><div class="sumh"><b>${esc(ownName(n))}</b><button type="button" class="link" data-w="out" data-id="${n}" aria-label="${esc(U.remove + U.colon + ownName(n))}">${esc(U.remove)}</button></div>${C.flows.own.map(o => area(`own.${n}.${o[0]}`, o[1], o[2])).join('')}</div>`).join('')
+    + `<button type="button" class="btn more" data-w="add">${esc(C.flows.ownAdd)}</button>` + (!ownOn().length && S.own.some(ownHas) ? `<p class="hint">${esc(C.flows.ownKept)}</p>` : '');
+  // A question with `info` opens follow-ups under each channel he picks. Unpicking hides them but keeps the answers.
+  const subs = (q, ch) => [...(q.kinds[ch] ? [{ ...q.kinds[ch], id: `${q.id}.${ch}.kind` }] : []), { ...q.info, id: `${q.id}.${ch}.info` }];
+  const otherBox = q => got(q.id).includes('other') ? `<input type="text" data-t="${q.id}.other" aria-label="${esc(U.otherPh)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t[q.id + '.other'])}">` : '';
+  const channel = (q, o) => optBtn(q, o) + (got(q.id).includes(o[0]) ? `<div class="det">${o[0] === 'other' ? otherBox(q) : ''}${subs(q, o[0]).map(s => `<p>${esc(s.q)}</p><div class="chips" role="group" aria-label="${esc(o[1] + U.colon + s.q)}">${optsOf(s).map(x => optBtn(s, x)).join('')}</div>${otherBox(s)}`).join('')}</div>` : '');
+  const ask = q => {
+    const wrap = list => `<div class="opts ${q.wide ? 'one' : ''}" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.q)}">${list.map(o => q.info ? channel(q, o) : optBtn(q, o)).join('')}</div>`;
+    const all = optsOf(q), tail = all.slice((q.opts || q.groups.flatMap(g => g[1])).length);
+    const hint = q.hint || (q.max ? U.upTo.replace('{n}', q.max) : q.multi ? U.many : '');
+    return `<section class="q"><h2>${esc(q.q)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
+      ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
+      ${hasOther(q) && !q.info ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
+  };
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], unsure: C.now.unsure, last: true,
+    opts: [C.now.opts[0], ...(s.now[1] ? [[s.now[1], C.now.extra[s.now[1]]]] : []), ...C.now.opts.slice(1)] }));
+  const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
+  [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs].forEach(reg);
+
+  const head = (s, sub) => `${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<h1>${esc(s.title)}</h1>${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ''}`;
+  const rankName = id => (C.rank.items.find(x => x[0] === id) || S.rank.own.find(x => x[0] === id) || [])[1];
+  const rankAll = () => [...C.rank.items, ...S.rank.own].map(x => x[0]);
+
+  const VIEW = {
+    intro: () => `${head(C.intro)}${C.intro.boxes.map(b => `<section class="box ${b.cls || ''}"><h2>${esc(b.h)}</h2>${b.p ? `<p>${esc(b.p)}</p>` : ''}<ul class="${b.cols ? 'cols' : ''}">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul></section>`).join('')}<p class="lede">${esc(C.intro.end)}</p>`,
+    goals: () => head(C.goals) + C.goals.qs.map(ask).join('') + `<section class="q">${area('good', C.goals.good)}</section>`,
+    rank: () => {
+      const R = S.rank, left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id)), b = (act, id, label, dis) => `<button type="button" class="btn sm" data-r="${act}" data-id="${id}" aria-label="${esc(label + U.colon + rankName(id))}" ${dis ? 'disabled' : ''}>${esc(label)}</button>`;
+      return `${head(C.rank)}
+        <section class="q"><h2>${esc(C.rank.yours)}</h2>${R.order.length ? `<ol>${R.order.map((id, i) => `<li class="row" draggable="true" data-d="${id}"><span class="n">${i + 1}</span><span class="t">${esc(rankName(id))}</span>${b('up', id, U.up, !i)}${b('down', id, U.down, i === R.order.length - 1)}${b('out', id, U.remove)}</li>`).join('')}</ol>` : `<p class="empty">${esc(C.rank.empty)}</p>`}</section>
+        ${left.length ? `<section class="q"><h2>${esc(C.rank.left)}</h2><ul>${left.map(id => `<li class="row"><span class="t">${esc(rankName(id))}</span>${b('add', id, U.add)}${b('na', id, U.na)}</li>`).join('')}</ul></section>` : ''}
+        <section class="q"><h2>${esc(C.rank.other)}</h2><div class="add"><input type="text" data-t="rankNew" aria-label="${esc(C.rank.other)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t.rankNew)}"><button type="button" class="btn" data-r="own">${esc(U.add)}</button></div></section>
+        ${R.na.length ? `<section class="q"><h2>${esc(U.na)}</h2><ul>${R.na.map(id => `<li class="row"><span class="t">${esc(rankName(id))}</span>${b('back', id, U.putBack)}</li>`).join('')}</ul></section>` : ''}
+        ${R.order.length ? `<section class="q">${area('tried', C.rank.tried.replace('{x}', rankName(R.order[0])))}</section>` : ''}`;
+    },
+    flows: () => head(C.flows) + ask(C.flows),
+    rules: () => head(C.rules, C.flows.subAll) + C.rules.qs.map(ask).join('') + `<section class="q">${area('teach', C.rules.teach)}</section>`,
+    monitor: () => head(C.monitor) + ask(C.monitor.watch) + (topQ().opts.length > 1 ? ask(topQ()) : '') + C.monitor.qs.map(ask).join(''),
+    short: () => insights('short'), long: () => insights('long'),
+    last: () => head(C.last) + `<section class="q">${C.last.qs.map(q => area(q[0], q[1])).join('')}</section>`,
+    summary: () => `${head(C.summary)}<div class="acts"><button type="button" class="btn pri" data-x="copy">${esc(U.copy)}</button><button type="button" class="btn" data-x="save">${esc(U.download)}</button><span role="status">${esc(msg)}</span></div>
+      ${report().map(s => `<section class="box sum"><div class="sumh"><h2>${esc(s.title)}</h2><button type="button" class="link" data-go="${s.at}" aria-label="${esc(U.change + U.colon + s.title)}">${esc(U.change)}</button></div><dl>${s.rows.map(r => `<dt>${esc(r[0])}</dt><dd class="${r[1] ? '' : 'no'}">${esc(r[1] || U.blank)}</dd>`).join('')}</dl></section>`).join('')}
+      <div class="acts">${asking ? `<span>${esc(U.sure)}</span><button type="button" class="btn sm" data-x="wipe">${esc(U.yesWipe)}</button><button type="button" class="btn sm" data-x="keep">${esc(U.keep)}</button>` : `<button type="button" class="link" data-x="ask">${esc(U.restart)}</button>`}</div>`
+  };
+  const insights = k => `${head(C[k])}${C[k].items.map(x => `<section class="box ins"><span class="tag ${x.real ? '' : 'ex'}">${esc(x.real ? U.real : U.example)}</span><h2>${esc(x.t)}</h2>
+      <dl><dt>${esc(U.saw)}</dt><dd>${esc(x.saw)}</dd><dt>${esc(U.suggest)}</dt><dd>${esc(x.does)}</dd></dl>
+      <div class="rate" role="radiogroup" aria-label="${esc(x.t)}">${U.rates.map(r => `<button type="button" class="btn sm" role="radio" aria-checked="${got('i.' + x.id).includes(r[0])}" data-i="${x.id}" data-o="${r[0]}">${esc(r[1])}</button>`).join('')}</div>
+      <input type="text" data-t="c.${x.id}" aria-label="${esc(U.comment)}" placeholder="${esc(U.comment)}" value="${esc(S.t['c.' + x.id])}"></section>`).join('')}<section class="q">${area(k + 'More', C[k].more)}</section>`;
+  const settingsView = id => head(C.settings[id], C.flows.subOne.replace('{i}', picked().indexOf(id) + 1).replace('{n}', picked().length)) + C.settings[id].qs.map(ask).join('') + `<section class="q">${area('n.' + id, U.more)}</section>`;
+
+  // One source for the summary on screen, the copied text and the file.
+  function report() {
+    // One line per channel: "Social media (Instagram, TikTok): Client name, Phone"
+    const names = q => optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => o[0] === 'other' && txt(q.id + '.other') || o[1]);
+    const line = (q, o) => { const s = subs(q, o[0]), kinds = s[1] ? names(s[0]).join(U.sep) : ''; return (o[0] === 'other' && txt(q.id + '.other') || o[1]) + (kinds && U.paren.replace('{x}', () => kinds)) + U.colon + (names(s.at(-1)).join(U.sep) || U.blank); };
+    const row = q => q.info ? [q.q, optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => line(q, o)).join('\n')] : [q.q, got(q.id).map(id => labelOf(q, id)).filter(Boolean).join('\n')];
+    const R = S.rank, out = [];
+    out.push({ at: 'goals', title: C.goals.title, rows: [...C.goals.qs.map(row), [C.goals.good, txt('good')]] });
+    const left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id));
+    out.push({ at: 'rank', title: C.rank.title, rows: [[C.rank.yours, R.order.map((id, i) => `${i + 1}. ${rankName(id)}`).join('\n')],
+      ...(R.na.length ? [[U.na, R.na.map(rankName).join('\n')]] : []), ...(left.length && R.order.length ? [[U.unranked, left.map(rankName).join('\n')]] : []),
+      ...(R.order.length ? [[C.rank.tried.replace('{x}', rankName(R.order[0])), txt('tried')]] : [])] });
+    out.push({ at: 'flows', title: C.flows.title, rows: [...(got('flows').length || !ownFilled().length ? [row(C.flows)] : []),
+      ...ownFilled().flatMap(n => [[ownName(n), txt(`own.${n}.what`)], ...(txt(`own.${n}.when`) ? [[C.flows.own[1][1], txt(`own.${n}.when`)]] : [])])] });
+    picked().forEach(id => out.push({ at: id, title: C.settings[id].title, rows: [...C.settings[id].qs.flatMap(q => [row(q), ...(q.last ? [[C.now.last, txt(q.id + '.last')]] : [])]), [U.more, txt('n.' + id)]] }));
+    if (steps().includes('rules')) out.push({ at: 'rules', title: C.rules.title, rows: [...C.rules.qs.map(row), [C.rules.teach, txt('teach')]] });
+    out.push({ at: 'monitor', title: C.monitor.title, rows: [row(C.monitor.watch), ...(topQ().opts.length > 1 ? [row(topQ())] : []), ...C.monitor.qs.map(row)] });
+    ['short', 'long'].forEach(k => out.push({ at: k, title: C[k].title, rows: [...C[k].items.map(x => [x.t, [(U.rates.find(r => got('i.' + x.id).includes(r[0])) || [])[1], txt('c.' + x.id) && U.note + U.colon + txt('c.' + x.id)].filter(Boolean).join('\n')]), [C[k].more, txt(k + 'More')]] }));
+    out.push({ at: 'last', title: C.last.title, rows: C.last.qs.map(q => [q[1], txt(q[0])]) });
+    return out;
+  }
+  const asText = () => `${C.summary.file}\n${new Date().toLocaleDateString(document.documentElement.lang)}\n\n` + report().map(s => `== ${s.title} ==\n\n` + s.rows.map(r => `${r[0]}\n${(r[1] || U.blank).split('\n').map(l => '  ' + l).join('\n')}`).join('\n\n')).join('\n\n\n') + '\n';
+
+  function draw() {
+    if (!steps().includes(S.at)) S.at = 'flows';
+    const at = S.at, p = partOf(at), f = document.activeElement, sel = f && ['q', 'o', 'r', 'w', 'id', 'i', 'x'].filter(k => f.dataset && f.dataset[k]).map(k => `[data-${k}="${f.dataset[k]}"]`).join('');
+    $('#parts').innerHTML = p < 0 ? '' : C.parts.map((n, i) => `<li class="${i < p ? 'done' : i === p ? 'now' : ''}" ${i === p ? 'aria-current="step"' : ''}>${esc(n)}</li>`).join('');
+    $('#main').innerHTML = VIEW[at] ? VIEW[at]() : settingsView(at);
+    const begun = Object.keys(S.a).length || S.rank.order.length || S.own.length;
+    $('#foot').innerHTML = `<div>${at === 'intro' ? '' : `<button type="button" class="btn" data-x="back">${esc(U.back)}</button>`}<span class="note">${esc(!canSave ? U.noSave : at === 'intro' ? U.time : at === 'summary' ? U.notSent : U.saved)}</span>${at === 'summary' ? '' : `<button type="button" class="btn pri" data-x="next">${esc(at === 'intro' ? (begun ? U.resume : U.start) : at === 'last' ? U.finish : U.next)}</button>`}</div>`;
+    if (sel) { const el = $(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  }
+
+  function choose(q, id) {
+    let v = got(q.id);
+    if (!q.multi) v = v.includes(id) ? [] : [id];
+    else if (v.includes(id)) v = v.filter(x => x !== id);
+    else v = lone(id) ? [id] : [...v.filter(x => !lone(x) && !(solo(q, id) || []).some(o => o[0] === x)), id];
+    S.a[q.id] = v;
+    if (q.id === 'watch') S.a.top = got('top').filter(x => v.includes(x));
+  }
+  function own(act, id) {
+    if (act === 'out') { S.own = S.own.filter(n => n !== +id); ['what', 'when'].forEach(k => delete S.t[`own.${id}.${k}`]); }
+    else { S.a.flows = got('flows').filter(x => x !== 'none'); S.own.push(Math.max(0, ...S.own) + 1); }
+  }
+  function rank(act, id) {
+    const R = S.rank, i = R.order.indexOf(id), swap = j => { [R.order[i], R.order[j]] = [R.order[j], R.order[i]]; };
+    if (act === 'own') { const t = txt('rankNew'); if (!t) return; const n = 'own' + (++R.n); R.own.push([n, t]); R.order.push(n); S.t.rankNew = ''; }
+    if (act === 'add') R.order.push(id);
+    if (act === 'na') R.na.push(id);
+    if (act === 'up' && i > 0) swap(i - 1);
+    if (act === 'down' && i < R.order.length - 1) swap(i + 1);
+    if (act === 'out') { R.order.splice(i, 1); R.own = R.own.filter(x => x[0] !== id); }
+    if (act === 'back') R.na = R.na.filter(x => x !== id);
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(asText()); msg = U.copied; }
+    catch (e) { const t = document.createElement('textarea'); t.value = asText(); document.body.append(t); t.select(); msg = document.execCommand('copy') ? U.copied : U.copyFail; t.remove(); }
+    draw();
+  }
+  function download() {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + asText()], { type: 'text/plain;charset=utf-8' })); a.download = C.summary.fileName; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg = U.downloaded; draw();
+  }
+  const ACT = { next: () => { const s = steps(); go(s[s.indexOf(S.at) + 1]); }, back: () => move(-1), copy, save: download,
+    ask: () => { asking = true; draw(); }, keep: () => { asking = false; draw(); }, wipe: () => { S = blank(); go('intro'); } };
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.x) return ACT[d.x]();
+    if (d.go) return go(d.go);
+    if (d.q) choose(QS[d.q], d.o); else if (d.i) S.a['i.' + d.i] = got('i.' + d.i).includes(d.o) ? [] : [d.o]; else if (d.r) rank(d.r, d.id); else if (d.w) own(d.w, d.id); else return;
+    save(); draw();
+    if (d.w) { const t = $(d.w === 'add' ? `[data-t="own.${S.own.at(-1)}.what"]` : '[data-w=add]'); t.focus({ preventScroll: true }); if (d.w === 'add') t.scrollIntoView({ block: 'center' }); }
+    if (d.o === 'other' && got(d.q).includes('other')) { const t = $(`[data-t="${d.q}.other"]`); if (t) t.focus(); }
+  });
+  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (k === 'watch.other') { const b = $('[data-q=top][data-o=other] b'); if (b) b.textContent = labelOf(C.monitor.watch, 'other'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.t === 'rankNew') { rank('own'); save(); draw(); $('[data-t=rankNew]').focus(); } });
+  let drag = null;
+  document.addEventListener('dragstart', e => { const r = e.target.closest && e.target.closest('[data-d]'); if (r) { drag = r.dataset.d; e.dataTransfer.setData('text/plain', drag); } });
+  document.addEventListener('dragover', e => { const r = drag && e.target.closest('[data-d]'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (r) { e.preventDefault(); r.classList.add('over'); r.classList.toggle('dn', S.rank.order.indexOf(drag) < S.rank.order.indexOf(r.dataset.d)); } });
+  document.addEventListener('drop', e => { const r = drag && e.target.closest('[data-d]'); if (r && r.dataset.d !== drag) { e.preventDefault(); const o = S.rank.order, to = o.indexOf(r.dataset.d); o.splice(o.indexOf(drag), 1); o.splice(to, 0, drag); save(); } });
+  document.addEventListener('dragend', () => { if (drag) { drag = null; draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>
