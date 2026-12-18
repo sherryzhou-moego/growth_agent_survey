@@ -69,7 +69,20 @@ footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align
 .sum dt{margin-top:13px;font-size:13.5px;color:var(--n600)}.sum dd{margin:1px 0 0;color:var(--n900);white-space:pre-line;overflow-wrap:anywhere}.sum dd.no{color:var(--n600);font-style:italic}
 .sumh{display:flex;justify-content:space-between;align-items:baseline}
 .acts{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
-@media(max-width:640px){.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+.status{display:inline-block;margin-top:12px;font-size:13px;line-height:20px;font-weight:600;color:var(--slate);background:var(--slate-50);border-radius:6px;padding:3px 10px}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 26px}
+.glance a{display:flex;flex-direction:column;gap:10px;background:var(--n0);border:1px solid var(--n300);border-radius:12px;padding:14px;color:var(--n900);font-weight:700;line-height:21px;text-decoration:none}
+.glance a:hover{border-color:var(--brand)}
+.ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand-d);display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box.what{scroll-margin-top:64px;padding:22px 24px 10px;margin-top:16px}
+.wh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.what h2{font-size:20px;line-height:28px}
+.box .rows li{display:grid;grid-template-columns:230px 1fr;column-gap:20px;margin:0;padding:11px 0;border-top:1px solid var(--n300)}
+.box .rows li span{font-size:15px;line-height:23px;color:var(--n800)}
+.chat{padding:14px 190px 14px 250px;border-top:1px solid var(--n300);display:flex;flex-direction:column;align-items:flex-start;gap:6px}.chat .tag{margin:0}
+.chat p{max-width:85%;padding:7px 12px;border-radius:14px;background:var(--n200);color:var(--n900);font-size:14px;line-height:21px}
+.chat p.it{align-self:flex-end;background:var(--brand-50);border:1px solid var(--brand-line)}
+@media(max-width:640px){.glance{grid-template-columns:1fr 1fr}.box .rows li{grid-template-columns:1fr}.chat{padding:14px 0}.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -92,25 +105,27 @@ const CONTENT = {
 
   intro: {
     title: 'Nick, here is what your Growth Agent can do',
-    lede: 'It finds where your shop can grow, contacts your clients for you, and tells you what it learns. It is still being developed and is not switched on in your shop yet.',
+    lede: 'It finds where your shop can grow, contacts your clients for you, and tells you what it learns.',
+    status: 'Still being developed. Not switched on in your shop yet.',
     boxes: [
-      { h: 'It runs workflows that bring clients in and back', cols: true, li: [
+      { ic: 'flow', k: 'Runs workflows', h: 'It runs workflows that bring clients in and back', li: [
         ['New lead follow-up', 'Follows up with new people until they book a first visit.'],
         ['Due-for-groom rebooking', 'Invites each dog back around its own due date.'],
         ['Recurring schedule invite', 'Offers regulars a standing appointment.'],
         ['Win back lapsed clients', 'Reaches out to clients who stopped coming.'],
         ['Post-visit review', 'Follows up when a review request gets no answer.'],
         ['Your own workflows', 'You choose who it is for, the steps and the messages.']] },
-      { h: 'It talks to your clients', cols: true, li: [
+      { ic: 'chat', k: 'Talks to your clients', h: 'It talks to your clients',
+        chat: [['them', 'Do you have anything this Saturday?'], ['it', 'Yes, Saturday morning is open. Want me to book it?'], ['them', 'Yes, please.'], ['it', 'Done. See you Saturday!']], li: [
         ['Texts, calls and emails', 'It contacts clients by itself, at the right step.'],
-        ['Fits each client', 'It adapts every message in real time. For example, it offers a recurring schedule based on how often that client already comes.'],
+        ['A message for each client', 'It adapts every message in real time. For example, it offers a recurring schedule based on how often that client already comes.'],
         ['Answers and books', 'It replies to questions and books the visit.'],
         ['Brings in your front desk', 'When it can’t handle something, or the client asks for a person.']] },
-      { h: 'You stay in control', cols: true, li: [
+      { ic: 'ctrl', k: 'You stay in control', h: 'You stay in control', li: [
         ['You review it, then turn it on', 'You check who a workflow is for, the steps and the wording. After that, it runs by itself.'],
         ['You teach it what to say', 'You can do this at every step of a workflow.'],
         ['It remembers', 'It keeps your rules, your decisions and your reasons.']] },
-      { h: 'It tells you what it sees', cols: true, li: [
+      { ic: 'see', k: 'Tells you what it sees', h: 'It tells you what it sees', li: [
         ['Ideas to grow', 'What it saw in your data and what it could bring. You decide.'],
         ['A look six months ahead', 'A forecast of your visits, from your own past year.'],
         ['Client groups', 'Your clients sorted into groups, with a next step for each.'],
@@ -156,46 +171,36 @@ const CONTENT = {
     subOne: 'Workflow settings, {i} of {n}', subAll: 'Workflow settings'
   },
 
-  // First question on every workflow's screen (second on the new lead one, see nowAt). Each workflow has its own wording (and maybe one extra option) in settings.*.now.
+  // First question on every workflow's screen (second on the new lead one, see nowAt). Each workflow has its own wording (and its own list of options) in settings.*.now.
   now: {
-    opts: [['nothing', 'Usually nothing'], ['some', 'My team does something when there is time'], ['always', 'My team does something every time']], unsure: 'Not sure yet',
-    extra: { auto: 'Only MoeGo’s automatic message goes out', bulk: 'Only a text or email campaign to many clients' },
+    opts: { auto: 'MoeGo’s automatic message goes out', desk: 'We talk to the client at the shop', call: 'We call the client', text: 'We text or email the client', bulk: 'We send a text or email campaign', waitlist: 'We offer the spot to the waitlist', social: 'We post on social media', later: 'We note it and get to it when there is time', wait: 'We wait for the client to come back' },
+    none: 'Usually nothing', unsure: 'Not sure yet', hint: 'Pick all that apply.',
     last: 'Think of the last time. What did you do, and where did it get stuck? (optional)'
   },
 
+  // Last question on every workflow's screen: what he needs to be able to change himself. Each workflow lists its own options in settings.*.adjust.
+  adjust: {
+    q: 'In this workflow, what do you need to be able to change yourself?', hint: 'Pick all that apply.', none: 'Nothing. The standard setup is fine',
+    opts: { who: 'Which clients it contacts', due: 'How it decides a dog is due', lapsed: 'When a client counts as lapsed', when: 'When it starts', pace: 'How many times it tries, and how far apart', channel: 'Text, call or email', words: 'What the messages say, and the tone', slots: 'Which open times it offers', gap: 'The schedule it suggests', addons: 'Which add-ons it suggests', review: 'Where it asks for a review', offer: 'Whether it gives an offer, and which one', book: 'Whether it may book the visit itself', stop: 'When it stops' }
+  },
+
   settings: {
-    lead: { title: 'New lead follow-up', lede: 'First, how things work today. Then, how the agent should treat new people.',
-      now: ['What happens today when someone new asks but doesn’t book?', 'auto'], nowAt: 1, qs: [
+    lead: { title: 'New lead follow-up', lede: 'First, how things work today. Then, what you would want to change yourself.',
+      adjust: 'when pace channel words offer book stop', now: ['What happens today when someone new asks but doesn’t book?', 'auto call text later wait'], nowAt: 1, qs: [
       { id: 'lead.from', q: 'Where do new leads first get in touch and leave their information today?', hint: 'Pick all that apply, then say what you usually get from each.', multi: true, wide: true,
         opts: [['form', 'Website intake form'], ['social', 'Social media'], ['direct', 'They call, text or email directly, and we have no record of them'], ['walkin', 'Walk-in']],
         kinds: { social: { q: 'Which ones?', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: 'Which ones?', multi: true, opts: [['call', 'Phone call'], ['text', 'Text'], ['email', 'Email']] } },
-        info: { q: 'What do you usually get?', multi: true, none: 'Almost nothing', opts: [['name', 'Client name'], ['phone', 'Phone'], ['email', 'Email'], ['address', 'Address'], ['dog', 'Dog’s name'], ['breed', 'Breed']] } },
-      { id: 'lead.when', q: 'When should the first message go out?', unsure: true, opts: [['now', 'Right away, during contact hours'], ['any', 'Right away, even at night'], ['hours', 'Within a few hours'], ['after', 'Only if my team has not answered yet']] },
-      { id: 'lead.how', q: 'How should it reach them first?', unsure: true, opts: [['text', 'Text'], ['call', 'AI phone call'], ['email', 'Email'], ['team', 'Don’t contact them. Tell my team']] },
-      { id: 'lead.book', q: 'When they are ready to book, what should happen?', unsure: true, opts: [['book', 'It books the visit'], ['team', 'It checks with my team first'], ['link', 'It sends the online booking link']] },
-      { id: 'lead.offer', q: 'Should it offer something for a first visit?', unsure: true, opts: [['no', 'No offer'], ['disc', 'A discount'], ['addon', 'A free add-on'], ['late', 'Only if they don’t reply at first']] }] },
-    rebook: { title: 'Due-for-groom rebooking', lede: 'How should it invite current clients back?',
-      now: ['What happens today when a dog is due and has nothing booked?', 'auto'], qs: [
-      { id: 'rebook.due', q: 'How should it decide that a dog is due?', unsure: true, opts: [['own', 'From that dog’s own past visits'], ['fixed', 'The same gap for every dog'], ['type', 'By breed or type of service'], ['groomer', 'What the groomer recommends']] },
-      { id: 'rebook.when', q: 'When should it write?', unsure: true, opts: [['early', 'A few days before the due date'], ['due', 'On the due date'], ['after', 'Only once they are late']] }] },
-    recurring: { title: 'Recurring schedule invite', lede: 'How should it offer a standing appointment?',
-      now: ['What happens today when a regular could use a standing appointment?'], qs: [
-      { id: 'recurring.who', q: 'Who should it invite?', unsure: true, opts: [['clock', 'Clients who already come at a steady pace'], ['reg', 'Every regular'], ['pick', 'Only clients my team picks']] },
-      { id: 'recurring.when', q: 'When should it ask?', unsure: true, opts: [['visit', 'A few days after a visit'], ['checkout', 'At checkout, by the front desk'], ['next', 'When they book their next visit']] },
-      { id: 'recurring.gap', q: 'Which schedule should it offer?', unsure: true, opts: [['own', 'Their own usual gap'], ['fixed', 'A standard gap I set'], ['choice', 'A few choices, and the client picks']] },
-      { id: 'recurring.offer', q: 'What would you offer clients who join?', multi: true, none: 'Nothing extra', opts: [['spot', 'Same day and time'], ['groomer', 'Same groomer'], ['price', 'A better price'], ['addon', 'A free add-on']] }] },
-    winback: { title: 'Win back lapsed clients', lede: 'How should it reach people who stopped coming?',
-      now: ['What happens today when a regular stops coming?', 'bulk'], qs: [
-      { id: 'winback.def', q: 'When does a client count as lapsed?', unsure: true, opts: [['own', 'Away much longer than their own usual gap'], ['fixed', 'Away longer than a set time, the same for everyone'], ['team', 'When my team says so']] },
-      { id: 'winback.far', q: 'How far back should it go?', unsure: true, opts: [['half', 'Away up to 6 months'], ['year', 'Away up to a year'], ['more', 'Away up to 18 months'], ['all', 'Everyone, however long ago']] },
-      { id: 'winback.first', q: 'Who should it contact first?', unsure: true, opts: [['often', 'Those who came most often'], ['spend', 'Those who spent the most'], ['recent', 'Those who stopped most recently'], ['long', 'Those away the longest']] },
-      { id: 'winback.how', q: 'How should it reach them first?', unsure: true, opts: [['text', 'Text'], ['call', 'AI phone call'], ['email', 'Email'], ['team', 'Give my team a list to call']] },
-      { id: 'winback.offer', q: 'Should it offer something to come back?', unsure: true, opts: [['no', 'No offer'], ['disc', 'A discount'], ['addon', 'A free add-on'], ['late', 'Only if they don’t reply at first']] },
-      { id: 'winback.pace', q: 'How fast should it go through the list?', unsure: true, opts: [['few', 'A few people a day'], ['room', 'Only as many as the calendar has room for'], ['all', 'As fast as it can']] }] },
-    cancel: { title: 'Fill cancelled spots', now: ['What happens today when someone cancels late?'], qs: [] },
-    quiet: { title: 'Fill quiet days', now: ['What happens today when a coming day looks quiet?', 'bulk'], qs: [] },
-    after: { title: 'After-visit follow-up and reviews', now: ['What happens today after a visit?', 'auto'], qs: [] },
-    addon: { title: 'Add-on suggestions', now: ['What happens today when a dog could use an add-on?'], qs: [] }
+        info: { q: 'What do you usually get?', multi: true, none: 'Almost nothing', opts: [['name', 'Client name'], ['phone', 'Phone'], ['email', 'Email'], ['address', 'Address'], ['dog', 'Dog’s name'], ['breed', 'Breed']] } }] },
+    rebook: { title: 'Due-for-groom rebooking', lede: 'First, how things work today. Then, what you would want to change yourself.',
+      adjust: 'due when pace channel words slots offer stop', now: ['What happens today when a dog is due and has nothing booked?', 'auto desk call text later wait'], qs: [] },
+    recurring: { title: 'Recurring schedule invite', lede: 'First, how things work today. Then, what you would want to change yourself.',
+      adjust: 'who when gap channel words offer stop', now: ['What happens today when a regular could use a standing appointment?', 'desk call text later wait'], qs: [] },
+    winback: { title: 'Win back lapsed clients', lede: 'First, how things work today. Then, what you would want to change yourself.',
+      adjust: 'lapsed who when pace channel words offer stop', now: ['What happens today when a regular stops coming?', 'call text bulk later wait'], qs: [] },
+    cancel: { title: 'Fill cancelled spots', adjust: 'who slots channel words offer', now: ['What happens today when someone cancels late?', 'waitlist call text social'], qs: [] },
+    quiet: { title: 'Fill quiet days', adjust: 'who when channel words offer', now: ['What happens today when a coming day looks quiet?', 'call text bulk social'], qs: [] },
+    after: { title: 'After-visit follow-up and reviews', adjust: 'who when channel words review stop', now: ['What happens today after a visit?', 'auto desk call text'], qs: [] },
+    addon: { title: 'Add-on suggestions', adjust: 'who addons when channel words offer', now: ['What happens today when a dog could use an add-on?', 'desk call text'], qs: [] }
   },
 
   rules: {
@@ -217,12 +222,12 @@ const CONTENT = {
       ['Money', [['sales', 'Sales'], ['avg', 'Average income per visit'], ['lost', 'Income lost to cancellations and no-shows']]],
       ['Calendar', [['visits', 'Number of visits'], ['full', 'How full the coming days are'], ['cancel', 'Cancellations and no-shows'], ['ahead', 'Visits that leave with the next one booked']]],
       ['Clients', [['new', 'New leads, and how many book'], ['speed', 'How fast new leads get an answer'], ['due', 'Regulars who are late'], ['lapsed', 'Clients who stopped coming'], ['online', 'People who leave online booking without booking'], ['reviews', 'Ratings and reviews']]],
-      ['The agent and similar shops', [['result', 'Bookings the agent brought in'], ['opt', 'Clients who opt out of messages'], ['peers', 'How we compare with similar shops']]]] },
+      ['How the agent is doing', [['result', 'Bookings the agent brought in'], ['income', 'Income from those bookings'], ['reach', 'Clients it contacted, and how many replied'], ['flow', 'Which workflow brings in the most bookings'], ['hand', 'Conversations handed to the front desk, and why'], ['bad', 'Unhappy replies and complaints'], ['opt', 'Clients who opt out of messages'], ['unreach', 'Clients it could not reach']]]] },
     top: { id: 'top', q: 'Of those, which three matter most?', multi: true, max: 3, other: false },
     qs: [
-      { id: 'often', q: 'How often do you want an update?', unsure: true, opts: [['day', 'Every day'], ['week', 'Once a week'], ['month', 'Once a month'], ['only', 'Only when something changes']] },
+      { id: 'peers', q: 'Compared with similar shops, what would you like to see?', hint: 'Similar shops are grooming salons in your state with about as many visits as yours. You see combined figures only, never a single shop. Pick all that apply.', multi: true, none: 'No comparison with other shops', unsure: true, opts: [['ahead', 'Visits that leave with the next one booked'], ['back', 'Clients who come back'], ['standing', 'Clients on a standing schedule'], ['avg', 'Average income per visit'], ['visits', 'Number of visits'], ['new', 'New leads, and how many book'], ['cancel', 'Cancellations and no-shows'], ['reviews', 'Ratings and reviews']] },
+      { id: 'often', q: 'How often do you want a report?', hint: 'Pick all that apply.', multi: true, unsure: true, opts: [['day', 'Every day'], ['week', 'Once a week'], ['month', 'Once a month'], ['only', 'Only when something changes']] },
       { id: 'where', q: 'Where do you want to get it?', multi: true, opts: [['text', 'Text'], ['email', 'Email'], ['moego', 'Inside MoeGo'], ['desk', 'Through my front desk or manager']] },
-      { id: 'alert', q: 'If something looks wrong, when should it tell you?', unsure: true, opts: [['now', 'Right away'], ['end', 'At the end of that day'], ['next', 'In the next regular update']] }
     ]
   },
 
@@ -288,7 +293,7 @@ const CONTENT = {
   const lone = id => id === 'none' || id === 'unsure';
   const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${U.other}${U.colon}${txt(q.id + '.other')}` : U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
   // The "top three" question lists only what he ticked.
-  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]) });
+  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]).filter(o => o[1]) });
 
   const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
   const optBtn = (q, o) => {
@@ -309,17 +314,25 @@ const CONTENT = {
       ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
       ${hasOther(q) && !q.info ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
   };
-  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], unsure: C.now.unsure, last: true,
-    opts: [C.now.opts[0], ...(s.now[1] ? [[s.now[1], C.now.extra[s.now[1]]]] : []), ...C.now.opts.slice(1)] }));
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], hint: C.now.hint, multi: true, none: C.now.none, unsure: C.now.unsure, last: true,
+    opts: s.now[1].split(' ').map(o => [o, C.now.opts[o]]) }));
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.push({ id: id + '.adjust', q: C.adjust.q, hint: C.adjust.hint, multi: true, none: C.adjust.none, unsure: C.now.unsure,
+    opts: s.adjust.split(' ').map(o => [o, C.adjust.opts[o]]) }));
   const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
   [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs].forEach(reg);
 
+  const ICON = {   // intro section icons
+    flow: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    ctrl: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>',
+    see: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' };
   const head = (s, sub) => `${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<h1>${esc(s.title)}</h1>${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ''}`;
   const rankName = id => (C.rank.items.find(x => x[0] === id) || S.rank.own.find(x => x[0] === id) || [])[1];
   const rankAll = () => [...C.rank.items, ...S.rank.own].map(x => x[0]);
 
   const VIEW = {
-    intro: () => `${head(C.intro)}${C.intro.boxes.map(b => `<section class="box ${b.cls || ''}"><h2>${esc(b.h)}</h2>${b.p ? `<p>${esc(b.p)}</p>` : ''}<ul class="${b.cols ? 'cols' : ''}">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul></section>`).join('')}<p class="lede">${esc(C.intro.end)}</p>`,
+    intro: () => { const I = C.intro, ic = b => `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[b.ic]}</svg></span>`;
+      return `${head(I)}<p class="status">${esc(I.status)}</p><nav class="glance">${I.boxes.map((b, i) => `<a href="#what${i}">${ic(b)}<span>${esc(b.k)}</span></a>`).join('')}</nav>${I.boxes.map((b, i) => `<section class="box what" id="what${i}"><div class="wh">${ic(b)}<h2>${esc(b.h)}</h2></div><ul class="rows">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul>${b.chat ? `<div class="chat"><span class="tag ex">${esc(U.example)}</span>${b.chat.map(m => `<p class="${m[0]}">${esc(m[1])}</p>`).join('')}</div>` : ''}</section>`).join('')}<p class="lede">${esc(I.end)}</p>`; },
     goals: () => head(C.goals) + C.goals.qs.map(ask).join('') + `<section class="q">${area('good', C.goals.good)}</section>`,
     rank: () => {
       const R = S.rank, left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id)), b = (act, id, label, dis) => `<button type="button" class="btn sm" data-r="${act}" data-id="${id}" aria-label="${esc(label + U.colon + rankName(id))}" ${dis ? 'disabled' : ''}>${esc(label)}</button>`;

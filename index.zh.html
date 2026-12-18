@@ -69,7 +69,20 @@ footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align
 .sum dt{margin-top:13px;font-size:13.5px;color:var(--n600)}.sum dd{margin:1px 0 0;color:var(--n900);white-space:pre-line;overflow-wrap:anywhere}.sum dd.no{color:var(--n600);font-style:italic}
 .sumh{display:flex;justify-content:space-between;align-items:baseline}
 .acts{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
-@media(max-width:640px){.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+.status{display:inline-block;margin-top:12px;font-size:13px;line-height:20px;font-weight:600;color:var(--slate);background:var(--slate-50);border-radius:6px;padding:3px 10px}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 26px}
+.glance a{display:flex;flex-direction:column;gap:10px;background:var(--n0);border:1px solid var(--n300);border-radius:12px;padding:14px;color:var(--n900);font-weight:700;line-height:21px;text-decoration:none}
+.glance a:hover{border-color:var(--brand)}
+.ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand-d);display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box.what{scroll-margin-top:64px;padding:22px 24px 10px;margin-top:16px}
+.wh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.what h2{font-size:20px;line-height:28px}
+.box .rows li{display:grid;grid-template-columns:230px 1fr;column-gap:20px;margin:0;padding:11px 0;border-top:1px solid var(--n300)}
+.box .rows li span{font-size:15px;line-height:23px;color:var(--n800)}
+.chat{padding:14px 190px 14px 250px;border-top:1px solid var(--n300);display:flex;flex-direction:column;align-items:flex-start;gap:6px}.chat .tag{margin:0}
+.chat p{max-width:85%;padding:7px 12px;border-radius:14px;background:var(--n200);color:var(--n900);font-size:14px;line-height:21px}
+.chat p.it{align-self:flex-end;background:var(--brand-50);border:1px solid var(--brand-line)}
+@media(max-width:640px){.glance{grid-template-columns:1fr 1fr}.box .rows li{grid-template-columns:1fr}.chat{padding:14px 0}.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -92,25 +105,27 @@ const CONTENT = {
 
   intro: {
     title: 'Nick，来看看你的 Growth Agent 能做什么',
-    lede: '它帮你找到店里可以增长的地方，替你联系客户，并把它了解到的情况告诉你。它还在开发中，目前没有在你店里启用。',
+    lede: '它帮你找到店里可以增长的地方，替你联系客户，并把它了解到的情况告诉你。',
+    status: '还在开发中，目前没有在你店里启用。',
     boxes: [
-      { h: '它运行 workflow，带来新客，也请老客户回来', cols: true, li: [
+      { ic: 'flow', k: '运行 workflow', h: '它运行 workflow，带来新客，也请老客户回来', li: [
         ['新客跟进', '持续跟进新客，直到他们约好第一次到店。'],
         ['到期再预约', '按每只狗自己的到期日，邀请它回来。'],
         ['固定排期邀请', '邀请常客定下固定的预约时间。'],
         ['流失客户召回', '联系不再来的客户。'],
         ['到店后评价', '评价邀请没有回音时，由它跟进。'],
         ['自建 workflow', '由你决定针对谁、有哪些步骤和消息。']] },
-      { h: '它和你的客户沟通', cols: true, li: [
+      { ic: 'chat', k: '和你的客户沟通', h: '它和你的客户沟通',
+        chat: [['them', '这周六还有空位吗？'], ['it', '有，周六上午还有空位。要帮你约上吗？'], ['them', '好的，麻烦了。'], ['it', '约好了，周六见！']], li: [
         ['短信、电话和邮件', '到了该联系的那一步，它会自己联系客户。'],
-        ['因人而异', '每条消息都会根据客户实时调整。例如，它会按客户平时多久来一次，邀请对方定下合适的固定排期。'],
+        ['每位客户的消息都不同', '每条消息都会根据客户实时调整。例如，它会按客户平时多久来一次，邀请对方定下合适的固定排期。'],
         ['回答问题并预约', '它回复客户的问题，并完成预约。'],
         ['转给前台', '遇到它处理不了的事，或客户想找真人时。']] },
-      { h: '一切由你掌控', cols: true, li: [
+      { ic: 'ctrl', k: '一切由你掌控', h: '一切由你掌控', li: [
         ['你看过，再开启', '你先确认 workflow 针对谁、有哪些步骤、怎么说。开启后，它就自己运行。'],
         ['你教它怎么说', 'Workflow 的每一步都可以教。'],
         ['它会记住', '记住你的规则、决定和理由。']] },
-      { h: '它把看到的告诉你', cols: true, li: [
+      { ic: 'see', k: '把看到的告诉你', h: '它把看到的告诉你', li: [
         ['增长建议', '它在你的数据里看到了什么、可能带来什么，由你决定。'],
         ['预测未来六个月', '根据你过去一年的情况，预测到店次数。'],
         ['客户分组', '把客户分成几组，并给出每组的下一步。'],
@@ -156,46 +171,36 @@ const CONTENT = {
     subOne: 'Workflow 设置，第 {i} 个，共 {n} 个', subAll: 'Workflow 设置'
   },
 
-  // 每个 workflow 页面的第一题（新客跟进是第二题，见 nowAt）。各自的问法（和可能的额外选项）在 settings.*.now。
+  // 每个 workflow 页面的第一题（新客跟进是第二题，见 nowAt）。各自的问法（和各自的选项列表）在 settings.*.now。
   now: {
-    opts: [['nothing', '通常什么都不做'], ['some', '团队有空时会处理'], ['always', '团队每次都会处理']], unsure: '还不确定',
-    extra: { auto: '只有 MoeGo 的自动消息', bulk: '只有群发短信或邮件' },
+    opts: { auto: 'MoeGo 的自动消息会发出', desk: '客户到店时当面说', call: '打电话联系客户', text: '发短信或邮件联系客户', bulk: '群发短信或邮件', waitlist: '把空位给候补名单上的客户', social: '在社交媒体上发帖', later: '先记下来，有空时再联系', wait: '等客户自己再来联系' },
+    none: '通常什么都不做', unsure: '还不确定', hint: '可以多选。',
     last: '想想最近一次，你们做了什么？卡在哪里？（选填）'
   },
 
+  // 每个 workflow 页面的最后一题：哪些地方他需要能自己调整。各 workflow 的选项列表在 settings.*.adjust。
+  adjust: {
+    q: '这个 workflow 里，哪些地方你需要能自己调整？', hint: '可以多选。', none: '不需要调整，用默认的就行',
+    opts: { who: '联系哪些客户', due: '怎么判断狗该来了', lapsed: '多久没来算流失', when: '什么时候开始联系', pace: '联系几次、隔多久', channel: '用短信、电话还是邮件', words: '消息怎么说、用什么语气', slots: '提供哪些空位', gap: '建议的预约间隔', addons: '推荐哪些加项', review: '请客户去哪里写评价', offer: '要不要给优惠、给什么', book: '能不能直接帮客户约上', stop: '什么情况下停止' }
+  },
+
   settings: {
-    lead: { title: '新客跟进', lede: '先说说现在是怎么做的，再说说 Agent 应该怎么对待新客。',
-      now: ['现在，有新客来问但没有预约时，店里会怎么做？', 'auto'], nowAt: 1, qs: [
+    lead: { title: '新客跟进', lede: '先说说现在是怎么做的，再说说哪些地方你想自己调整。',
+      adjust: 'when pace channel words offer book stop', now: ['现在，有新客来问但没有预约时，店里会怎么做？', 'auto call text later wait'], nowAt: 1, qs: [
       { id: 'lead.from', q: '新客第一次联系店里并留下信息，目前是通过哪些渠道？', hint: '可以多选。选中后，再说说每个渠道一般能拿到哪些信息。', multi: true, wide: true,
         opts: [['form', '网站 intake form'], ['social', '社交媒体'], ['direct', '直接打电话、发短信或发邮件，系统里没有记录'], ['walkin', '直接到店']],
         kinds: { social: { q: '有哪些？', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: '有哪些？', multi: true, opts: [['call', '电话'], ['text', '短信'], ['email', '邮件']] } },
-        info: { q: '一般能拿到哪些信息？', multi: true, none: '基本没有信息', opts: [['name', '客户名称'], ['phone', '电话'], ['email', '邮箱'], ['address', '地址'], ['dog', '狗的名字'], ['breed', '品种']] } },
-      { id: 'lead.when', q: '第一条消息什么时候发？', unsure: true, opts: [['now', '立刻发，但只在可联系时段内'], ['any', '立刻发，晚上也发'], ['hours', '几小时之内'], ['after', '只在我的团队还没回复时才发']] },
-      { id: 'lead.how', q: '第一次用什么方式联系？', unsure: true, opts: [['text', '短信'], ['call', 'AI 电话'], ['email', '邮件'], ['team', '不联系，告诉我的团队']] },
-      { id: 'lead.book', q: '对方准备预约时，应该怎么做？', unsure: true, opts: [['book', '由它完成预约'], ['team', '先问我的团队'], ['link', '发线上预约链接']] },
-      { id: 'lead.offer', q: '首次到店要给优惠吗？', unsure: true, opts: [['no', '不给'], ['disc', '折扣'], ['addon', '免费加项'], ['late', '只在对方起初没回复时才给']] }] },
-    rebook: { title: '到期再预约', lede: '它应该怎么邀请现有客户回来？',
-      now: ['现在，狗该来美容了却没有预约时，店里会怎么做？', 'auto'], qs: [
-      { id: 'rebook.due', q: '怎么判断一只狗该来了？', unsure: true, opts: [['own', '看这只狗自己过去的到店记录'], ['fixed', '所有狗用同样的间隔'], ['type', '按品种或服务类型'], ['groomer', '听美容师的建议']] },
-      { id: 'rebook.when', q: '什么时候联系？', unsure: true, opts: [['early', '到期日前几天'], ['due', '到期日当天'], ['after', '过了到期日才联系']] }] },
-    recurring: { title: '固定排期邀请', lede: '它应该怎么邀请客户定下固定预约？',
-      now: ['现在，遇到适合固定预约的常客时，店里会怎么做？'], qs: [
-      { id: 'recurring.who', q: '应该邀请谁？', unsure: true, opts: [['clock', '到店节奏本来就稳定的客户'], ['reg', '所有常客'], ['pick', '只邀请我的团队挑选的客户']] },
-      { id: 'recurring.when', q: '什么时候问？', unsure: true, opts: [['visit', '到店后几天'], ['checkout', '结账时，由前台问'], ['next', '客户预约下一次时']] },
-      { id: 'recurring.gap', q: '应该提供什么样的排期？', unsure: true, opts: [['own', '按客户自己平时的间隔'], ['fixed', '按我定的标准间隔'], ['choice', '给几个选项，让客户选']] },
-      { id: 'recurring.offer', q: '你愿意给加入的客户什么？', multi: true, none: '不额外给', opts: [['spot', '固定的日子和时间'], ['groomer', '固定的美容师'], ['price', '更好的价格'], ['addon', '免费加项']] }] },
-    winback: { title: '流失客户召回', lede: '它应该怎么联系不再来的人？',
-      now: ['现在，常客不再来时，店里会怎么做？', 'bulk'], qs: [
-      { id: 'winback.def', q: '怎样算流失客户？', unsure: true, opts: [['own', '离开的时间远超自己平时的间隔'], ['fixed', '离开超过固定时长，所有人都一样'], ['team', '由我的团队判断']] },
-      { id: 'winback.far', q: '应该往回找多久？', unsure: true, opts: [['half', '离开 6 个月以内'], ['year', '离开一年以内'], ['more', '离开 18 个月以内'], ['all', '所有人，不管多久']] },
-      { id: 'winback.first', q: '先联系谁？', unsure: true, opts: [['often', '以前来得最勤的'], ['spend', '以前花费最多的'], ['recent', '最近才不来的'], ['long', '离开最久的']] },
-      { id: 'winback.how', q: '第一次用什么方式联系？', unsure: true, opts: [['text', '短信'], ['call', 'AI 电话'], ['email', '邮件'], ['team', '给我的团队一份电话名单']] },
-      { id: 'winback.offer', q: '要用优惠请他们回来吗？', unsure: true, opts: [['no', '不给'], ['disc', '折扣'], ['addon', '免费加项'], ['late', '只在对方起初没回复时才给']] },
-      { id: 'winback.pace', q: '按什么速度联系名单上的人？', unsure: true, opts: [['few', '每天几个人'], ['room', '日程能接多少就联系多少'], ['all', '越快越好']] }] },
-    cancel: { title: '补上临时取消的空位', now: ['现在，有人临时取消时，店里会怎么做？'], qs: [] },
-    quiet: { title: '填满较空的日子', now: ['现在，接下来某天预约偏少时，店里会怎么做？', 'bulk'], qs: [] },
-    after: { title: '到店后跟进和评价', now: ['现在，客户到店之后，店里会怎么做？', 'auto'], qs: [] },
-    addon: { title: '加项推荐', now: ['现在，某只狗适合做加项时，店里会怎么做？'], qs: [] }
+        info: { q: '一般能拿到哪些信息？', multi: true, none: '基本没有信息', opts: [['name', '客户名称'], ['phone', '电话'], ['email', '邮箱'], ['address', '地址'], ['dog', '狗的名字'], ['breed', '品种']] } }] },
+    rebook: { title: '到期再预约', lede: '先说说现在是怎么做的，再说说哪些地方你想自己调整。',
+      adjust: 'due when pace channel words slots offer stop', now: ['现在，狗该来美容了却没有预约时，店里会怎么做？', 'auto desk call text later wait'], qs: [] },
+    recurring: { title: '固定排期邀请', lede: '先说说现在是怎么做的，再说说哪些地方你想自己调整。',
+      adjust: 'who when gap channel words offer stop', now: ['现在，遇到适合固定预约的常客时，店里会怎么做？', 'desk call text later wait'], qs: [] },
+    winback: { title: '流失客户召回', lede: '先说说现在是怎么做的，再说说哪些地方你想自己调整。',
+      adjust: 'lapsed who when pace channel words offer stop', now: ['现在，常客不再来时，店里会怎么做？', 'call text bulk later wait'], qs: [] },
+    cancel: { title: '补上临时取消的空位', adjust: 'who slots channel words offer', now: ['现在，有人临时取消时，店里会怎么做？', 'waitlist call text social'], qs: [] },
+    quiet: { title: '填满较空的日子', adjust: 'who when channel words offer', now: ['现在，接下来某天预约偏少时，店里会怎么做？', 'call text bulk social'], qs: [] },
+    after: { title: '到店后跟进和评价', adjust: 'who when channel words review stop', now: ['现在，客户到店之后，店里会怎么做？', 'auto desk call text'], qs: [] },
+    addon: { title: '加项推荐', adjust: 'who addons when channel words offer', now: ['现在，某只狗适合做加项时，店里会怎么做？', 'desk call text'], qs: [] }
   },
 
   rules: {
@@ -217,12 +222,12 @@ const CONTENT = {
       ['收入', [['sales', '营业额'], ['avg', '平均每次到店的收入'], ['lost', '取消和爽约造成的收入损失']]],
       ['日程', [['visits', '到店次数'], ['full', '接下来几天有多满'], ['cancel', '取消和爽约'], ['ahead', '离店时已约好下一次的比例']]],
       ['客户', [['new', '新客数量，以及有多少预约了'], ['speed', '新客多久得到回复'], ['due', '该来没来的常客'], ['lapsed', '不再来的客户'], ['online', '进入线上预约但没约成的人'], ['reviews', '评分和评价']]],
-      ['Agent 和同类店铺', [['result', 'Agent 带来的预约'], ['opt', '退订消息的客户'], ['peers', '和同类店铺相比如何']]]] },
+      ['Agent 的表现', [['result', 'Agent 带来的预约'], ['income', '这些预约带来的收入'], ['reach', '它联系了多少客户、多少人回复'], ['flow', '哪个 workflow 带来的预约最多'], ['hand', '转给前台的对话和原因'], ['bad', '客户的不满回复和投诉'], ['opt', '退订消息的客户'], ['unreach', '它联系不上的客户']]]] },
     top: { id: 'top', q: '其中哪三个最重要？', multi: true, max: 3, other: false },
     qs: [
-      { id: 'often', q: '你希望多久收到一次更新？', unsure: true, opts: [['day', '每天'], ['week', '每周一次'], ['month', '每月一次'], ['only', '有变化时才告诉我']] },
+      { id: 'peers', q: '和同类店铺相比，你想看哪些数据？', hint: '同类店铺指你所在州、到店量和你相近的美容店。你只会看到汇总后的数字，不会看到某一家店的数据。可以多选。', multi: true, none: '不需要和别的店比较', unsure: true, opts: [['ahead', '离店前约好下一次的比例'], ['back', '客户回头的比例'], ['standing', '有固定预约的客户占比'], ['avg', '每次到店的平均收入'], ['visits', '到店次数'], ['new', '新客数量和转化'], ['cancel', '取消和爽约'], ['reviews', '评价数量和评分']] },
+      { id: 'often', q: '你希望多久收到一次报告？', hint: '可以多选。', multi: true, unsure: true, opts: [['day', '每天'], ['week', '每周一次'], ['month', '每月一次'], ['only', '有变化时才告诉我']] },
       { id: 'where', q: '你希望在哪里收到？', multi: true, opts: [['text', '短信'], ['email', '邮件'], ['moego', '在 MoeGo 里'], ['desk', '由前台或经理转告']] },
-      { id: 'alert', q: '如果发现异常，应该什么时候告诉你？', unsure: true, opts: [['now', '立刻'], ['end', '当天结束时'], ['next', '下一次定期更新时']] }
     ]
   },
 
@@ -288,7 +293,7 @@ const CONTENT = {
   const lone = id => id === 'none' || id === 'unsure';
   const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${U.other}${U.colon}${txt(q.id + '.other')}` : U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
   // The "top three" question lists only what he ticked.
-  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]) });
+  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]).filter(o => o[1]) });
 
   const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
   const optBtn = (q, o) => {
@@ -309,17 +314,25 @@ const CONTENT = {
       ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
       ${hasOther(q) && !q.info ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
   };
-  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], unsure: C.now.unsure, last: true,
-    opts: [C.now.opts[0], ...(s.now[1] ? [[s.now[1], C.now.extra[s.now[1]]]] : []), ...C.now.opts.slice(1)] }));
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], hint: C.now.hint, multi: true, none: C.now.none, unsure: C.now.unsure, last: true,
+    opts: s.now[1].split(' ').map(o => [o, C.now.opts[o]]) }));
+  Object.entries(C.settings).forEach(([id, s]) => s.qs.push({ id: id + '.adjust', q: C.adjust.q, hint: C.adjust.hint, multi: true, none: C.adjust.none, unsure: C.now.unsure,
+    opts: s.adjust.split(' ').map(o => [o, C.adjust.opts[o]]) }));
   const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
   [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs].forEach(reg);
 
+  const ICON = {   // intro section icons
+    flow: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    ctrl: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>',
+    see: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' };
   const head = (s, sub) => `${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<h1>${esc(s.title)}</h1>${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ''}`;
   const rankName = id => (C.rank.items.find(x => x[0] === id) || S.rank.own.find(x => x[0] === id) || [])[1];
   const rankAll = () => [...C.rank.items, ...S.rank.own].map(x => x[0]);
 
   const VIEW = {
-    intro: () => `${head(C.intro)}${C.intro.boxes.map(b => `<section class="box ${b.cls || ''}"><h2>${esc(b.h)}</h2>${b.p ? `<p>${esc(b.p)}</p>` : ''}<ul class="${b.cols ? 'cols' : ''}">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul></section>`).join('')}<p class="lede">${esc(C.intro.end)}</p>`,
+    intro: () => { const I = C.intro, ic = b => `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[b.ic]}</svg></span>`;
+      return `${head(I)}<p class="status">${esc(I.status)}</p><nav class="glance">${I.boxes.map((b, i) => `<a href="#what${i}">${ic(b)}<span>${esc(b.k)}</span></a>`).join('')}</nav>${I.boxes.map((b, i) => `<section class="box what" id="what${i}"><div class="wh">${ic(b)}<h2>${esc(b.h)}</h2></div><ul class="rows">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul>${b.chat ? `<div class="chat"><span class="tag ex">${esc(U.example)}</span>${b.chat.map(m => `<p class="${m[0]}">${esc(m[1])}</p>`).join('')}</div>` : ''}</section>`).join('')}<p class="lede">${esc(I.end)}</p>`; },
     goals: () => head(C.goals) + C.goals.qs.map(ask).join('') + `<section class="q">${area('good', C.goals.good)}</section>`,
     rank: () => {
       const R = S.rank, left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id)), b = (act, id, label, dis) => `<button type="button" class="btn sm" data-r="${act}" data-id="${id}" aria-label="${esc(label + U.colon + rankName(id))}" ${dis ? 'disabled' : ''}>${esc(label)}</button>`;
