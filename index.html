@@ -27,6 +27,7 @@ h1{font-size:30px;line-height:38px;font-weight:800;color:var(--n900);letter-spac
 .sub{color:var(--n600);font-size:13px;margin-bottom:6px;font-weight:600}
 .lede{margin-top:10px;color:var(--n700);max-width:62ch}
 .q{margin-top:36px}.q h2{font-size:18px;line-height:26px;font-weight:700;color:var(--n900)}
+.seg{margin-top:52px;padding-top:26px;border-top:1px solid var(--n300);font-size:21px;line-height:28px;font-weight:800;color:var(--n900)}
 .hint{color:var(--n600);font-size:13.5px;line-height:20px;margin-top:2px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .opts.one{grid-template-columns:1fr}
@@ -83,6 +84,51 @@ footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align
 .chat p{max-width:85%;padding:7px 12px;border-radius:14px;background:var(--n200);color:var(--n900);font-size:14px;line-height:21px}
 .chat p.it{align-self:flex-end;background:var(--brand-50);border:1px solid var(--brand-line)}
 @media(max-width:640px){.glance{grid-template-columns:1fr 1fr}.box .rows li{grid-template-columns:1fr}.chat{padding:14px 0}.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+/* The embedded settings screen of New lead follow-up: the flow of blocks on the left, the chosen block on the right */
+.bk{background:var(--n0);border:1px solid var(--n300);border-radius:14px;margin:26px -80px 0;overflow:hidden}
+@media(max-width:1030px){.bk{margin-inline:0}}
+.bk h3,.bk h4{margin:0}
+.bk-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--n300)}.bk-head b{font-size:17px;font-weight:800;color:var(--n900);flex:1}.bk-head .tag{margin:0}
+.bk-body{display:grid;grid-template-columns:340px 1fr}
+.bk-col{padding:16px;background:var(--warm);border-right:1px solid var(--n300)}
+.bk-pane{padding:18px 20px;min-width:0}
+.bk-b{display:flex;gap:10px;align-items:center;width:100%;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:9px 11px}
+.bk-b:hover{border-color:var(--n400)}.bk-b.sel{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.bk-b b{display:block;font-weight:700;color:var(--n900)}.bk-b small{display:block;font-size:12.5px;line-height:18px;color:var(--n600)}
+.bk-ico{flex:none;width:30px;height:30px;border-radius:8px;background:var(--n200);display:grid;place-items:center}.bk-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bk-b.trg .bk-ico{background:var(--n800);color:#fff}
+.bk-w{font-size:12.5px;line-height:18px;color:var(--n600);margin-left:25px;padding:7px 0 7px 14px;border-left:2px solid var(--n300)}
+.bk-road.one{grid-template-columns:1fr}
+.bk-road{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:12px;border-top:2px solid var(--n300)}
+.bk-lh{font-size:12.5px;line-height:18px;font-weight:700;color:var(--n900);background:var(--n0);border:1px solid var(--n300);border-radius:8px;padding:4px 8px}
+.bk-lane .bk-w{margin-left:14px;padding-left:10px}.bk-lane .bk-b{padding:8px;gap:8px}
+.bk-fin{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.bk-plus{border:1.5px dashed var(--n400);border-radius:16px;padding:2px 11px;font-size:13px;font-weight:700;color:var(--n800);background:var(--n0)}
+.bk-end{font-size:12px;line-height:20px;font-weight:700;color:var(--n600);background:var(--n200);border-radius:10px;padding:0 10px}
+.bk-h{font-size:20px;line-height:28px;font-weight:800;color:var(--n900)}.bk-h2{font-size:15px;line-height:22px;font-weight:800;color:var(--n900);margin-top:20px}
+.set-row{display:flex;gap:8px 12px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--n200);flex-wrap:wrap}
+.set-row.sub{padding-left:16px}
+.set-l{flex:1 1 130px;font-weight:600;color:var(--n900);padding-top:4px}.set-l small{display:block;font-weight:400;font-size:12.5px;line-height:18px;color:var(--n600)}
+.sg{display:inline-flex;flex-wrap:wrap;background:var(--n200);border-radius:9px;padding:3px;gap:2px}
+.sg button{padding:4px 11px;border-radius:7px;font-size:13.5px;line-height:20px;font-weight:600;color:var(--n700)}
+.sg button.on{background:var(--n0);color:var(--n900);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags button{border:1px solid var(--n300);border-radius:16px;padding:3px 12px;font-size:13.5px;line-height:20px;background:var(--n0)}.tags button.on{border-color:var(--brand);background:var(--brand-50);font-weight:600;color:var(--n900)}
+.bk-when{display:inline-flex;gap:6px 10px;align-items:center;flex-wrap:wrap}.bk-when label{display:inline-flex;gap:5px;align-items:center;font-size:13.5px;color:var(--n700)}
+.amt{width:58px;height:32px;border:1px solid var(--n400);border-radius:8px;padding:0 8px;background:var(--n0)}
+input[type=text].amt{width:180px;margin:0}
+.set-cap{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:18px;color:var(--n600);margin-top:16px}
+.quote{white-space:pre-line;background:var(--n100);border-radius:10px;padding:10px 13px;margin-top:6px;font-size:14px;line-height:21px;color:var(--n900)}
+.sk-line{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--n300);border-radius:10px;padding:8px 12px;margin-top:8px}
+.bk-pane>.btn,.bk-pane>.link{margin-top:14px}
+.bk-q{font-weight:700;color:var(--n900);margin-top:10px}.opts+.bk-q{margin-top:24px}
+.bk-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0;padding:0}.bk-steps button{display:flex;gap:10px;align-items:flex-start;width:100%;height:100%;text-align:left;background:var(--n0);border:1px solid var(--n300);border-radius:10px;padding:9px 12px}
+.bk-steps .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--n200);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--n700)}.bk-steps b{display:block;color:var(--n900)}.bk-steps small{display:block;font-size:12.5px;line-height:18px;color:var(--n600)}
+.bk-steps .now{border-color:var(--brand);background:var(--brand-50)}.bk-steps .now .n,.bk-steps .done .n{background:var(--brand);color:#fff}
+.bk-b.ghost{min-height:50px;background:var(--n200);border-color:transparent}.bk-b.dim,.bk-dim{opacity:.45}div.bk-b:hover{border-color:var(--n300)}div.bk-b.sel:hover{border-color:var(--brand)}div.bk-b.ghost:hover{border-color:transparent}
+.bk-foot{display:flex;gap:8px 14px;align-items:center;padding:12px 18px;border-top:1px solid var(--n300);flex-wrap:wrap}.bk-foot .hint{flex:1;margin:0}
+.bk-lim{font-weight:700;color:var(--n900)}
+.bk-pop{padding:4px 18px 8px;border-top:1px solid var(--n300)}
+@media(max-width:760px){.bk-body{grid-template-columns:1fr}.bk-col{border-right:0;border-bottom:1px solid var(--n300)}}
 </style>
 </head>
 <body>
@@ -156,7 +202,7 @@ const CONTENT = {
 
   flows: {
     id: 'flows', title: 'Which workflows matter most?', lede: 'A workflow is a job the agent would keep doing for you. The demo calls them Autopilots. For each one you pick, we ask a few details next.',
-    q: 'Which 4 matter most to you right now?', multi: true, max: 4, wide: true, adds: true, none: 'None of these',
+    q: 'Which 3 matter most to you right now?', multi: true, max: 3, wide: true, adds: true, none: 'None of these',
     opts: [
       ['lead', 'New lead follow-up', 'Someone new gets in touch but has not booked. It follows up until they book or say no.'],
       ['rebook', 'Due-for-groom rebooking', 'A dog is due and has nothing booked. It invites the client back with open times.'],
@@ -171,7 +217,7 @@ const CONTENT = {
     subOne: 'Workflow settings, {i} of {n}', subAll: 'Workflow settings'
   },
 
-  // First question on every workflow's screen (second on the new lead one, see nowAt). Each workflow has its own wording (and its own list of options) in settings.*.now.
+  // First question on every workflow's screen (third on the new lead one, see nowAt). Each workflow has its own wording (and its own list of options) in settings.*.now.
   now: {
     opts: { auto: 'MoeGo’s automatic message goes out', desk: 'We talk to the client at the shop', call: 'We call the client', text: 'We text or email the client', bulk: 'We send a text or email campaign', waitlist: 'We offer the spot to the waitlist', social: 'We post on social media', later: 'We note it and get to it when there is time', wait: 'We wait for the client to come back' },
     none: 'Usually nothing', unsure: 'Not sure yet', hint: 'Pick all that apply.',
@@ -185,22 +231,353 @@ const CONTENT = {
   },
 
   settings: {
-    lead: { title: 'New lead follow-up', lede: 'First, how things work today. Then, what you would want to change yourself.',
-      adjust: 'when pace channel words offer book stop', now: ['What happens today when someone new asks but doesn’t book?', 'auto call text later wait'], nowAt: 1, qs: [
+    lead: { title: 'New lead follow-up', lede: 'First, how things work today. The next three screens walk you through setting it up.',
+      adjust: '', now: ['What happens today when someone new asks but doesn’t book?', 'auto call text later wait'], nowAt: 2, qs: [
       { id: 'lead.from', q: 'Where do new leads first get in touch and leave their information today?', hint: 'Pick all that apply, then say what you usually get from each.', multi: true, wide: true,
         opts: [['form', 'Website intake form'], ['social', 'Social media'], ['direct', 'They call, text or email directly, and we have no record of them'], ['walkin', 'Walk-in']],
         kinds: { social: { q: 'Which ones?', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: 'Which ones?', multi: true, opts: [['call', 'Phone call'], ['text', 'Text'], ['email', 'Email']] } },
-        info: { q: 'What do you usually get?', multi: true, none: 'Almost nothing', opts: [['name', 'Client name'], ['phone', 'Phone'], ['email', 'Email'], ['address', 'Address'], ['dog', 'Dog’s name'], ['breed', 'Breed']] } }] },
-    rebook: { title: 'Due-for-groom rebooking', lede: 'First, how things work today. Then, what you would want to change yourself.',
-      adjust: 'due when pace channel words slots offer stop', now: ['What happens today when a dog is due and has nothing booked?', 'auto desk call text later wait'], qs: [] },
-    recurring: { title: 'Recurring schedule invite', lede: 'First, how things work today. Then, what you would want to change yourself.',
-      adjust: 'who when gap channel words offer stop', now: ['What happens today when a regular could use a standing appointment?', 'desk call text later wait'], qs: [] },
-    winback: { title: 'Win back lapsed clients', lede: 'First, how things work today. Then, what you would want to change yourself.',
-      adjust: 'lapsed who when pace channel words offer stop', now: ['What happens today when a regular stops coming?', 'call text bulk later wait'], qs: [] },
-    cancel: { title: 'Fill cancelled spots', adjust: 'who slots channel words offer', now: ['What happens today when someone cancels late?', 'waitlist call text social'], qs: [] },
-    quiet: { title: 'Fill quiet days', adjust: 'who when channel words offer', now: ['What happens today when a coming day looks quiet?', 'call text bulk social'], qs: [] },
-    after: { title: 'After-visit follow-up and reviews', adjust: 'who when channel words review stop', now: ['What happens today after a visit?', 'auto desk call text'], qs: [] },
-    addon: { title: 'Add-on suggestions', adjust: 'who addons when channel words offer', now: ['What happens today when a dog could use an add-on?', 'desk call text'], qs: [] }
+        info: { q: 'What do you usually get?', multi: true, none: 'Almost nothing', opts: [['name', 'Client name'], ['phone', 'Phone'], ['email', 'Email'], ['address', 'Address'], ['dog', 'Dog’s name'], ['breed', 'Breed']] } },
+      { id: 'lead.book', q: 'How do most new clients end up booking their first visit?', hint: 'Tap them in order, most common first. Leave out the ones that hardly ever happen.', multi: true, order: true, unsure: true,
+        opts: [['online', 'They book online themselves'], ['call', 'They call, and we book it'], ['text', 'They text us, and we book it'], ['email', 'They email us, and we book it'], ['social', 'They message us on social media, and we book it'], ['walkin', 'They walk in, and we book it at the desk'], ['form', 'They fill in the website form, then we contact them and book it']] },
+      { id: 'lead.room', q: 'Where do you think you could win the most new clients, if every one of them got a fast follow-up?', multi: true, max: 3, unsure: true,
+        opts: [['form', 'People who fill in the website form'], ['online', 'People who start booking online and leave'], ['missed', 'People whose call we miss'], ['text', 'People who text or email us'], ['social', 'People who message us on social media'], ['walkin', 'People who walk in and leave without booking']] }] },
+    rebook: { title: 'Due-for-groom rebooking', lede: 'First, how things work today. The next three screens walk you through setting it up.',
+      adjust: '', now: ['What happens today when a dog is due and has nothing booked?', 'auto desk call text later wait'], qs: [] },
+    recurring: { title: 'Recurring schedule invite', lede: 'First, how things work today. The next three screens walk you through setting it up.',
+      adjust: '', now: ['What happens today when a regular could use a standing appointment?', 'desk call text later wait'], qs: [] },
+    winback: { title: 'Win back lapsed clients', lede: 'First, how things work today. The next three screens walk you through setting it up.',
+      adjust: '', now: ['What happens today when a regular stops coming?', 'call text bulk later wait'], qs: [] },
+    cancel: { title: 'Fill cancelled spots', lede: 'First, how things work today. The next three screens walk you through setting it up.', adjust: '', now: ['What happens today when someone cancels late?', 'waitlist call text social'], qs: [] },
+    quiet: { title: 'Fill quiet days', lede: 'First, how things work today. The next three screens walk you through setting it up.', adjust: '', now: ['What happens today when a coming day looks quiet?', 'call text bulk social'], qs: [] },
+    after: { title: 'After-visit follow-up and reviews', lede: 'First, how things work today. The next three screens walk you through setting it up.', adjust: '', now: ['What happens today after a visit?', 'auto desk call text'], qs: [] },
+    addon: { title: 'Add-on suggestions', lede: 'First, how things work today. The next three screens walk you through setting it up.', adjust: '', now: ['What happens today when a dog could use an add-on?', 'desk call text'], qs: [] }
+  },
+
+  // New lead follow-up has three more screens (`set`; four more workflows reuse them, see `sets`), all on a copy of the demo's settings screen. 1: only the Leads card is live, he picks what he wants to customize about leads. 2: the same for an action. 3: the whole flow, where he sets up what he picked.
+  // The code that draws it is after CONTENT. Example messages are the same in both languages: they go to his clients, in English.
+  set: {
+    title: 'New lead follow-up: your setup',
+    stages: [{ title: 'New lead follow-up, step 1 of 3: who it follows up', lede: 'This is the settings screen from the demo, built up in three steps. First, the leads it follows up. Pick what you would want to be able to filter them by, and tell us why.' },
+      { title: 'New lead follow-up, step 2 of 3: what it does', lede: 'Next, the actions: each call, text or email it sends. Pick what you would want to be able to customize for an action, and tell us why.' },
+      { title: 'New lead follow-up, step 3 of 3: set up your workflow', lede: 'Here is the whole workflow, with the things you said you want to customize. Click a box on the left and set it up the way you think is best for your shop. You can also add or remove steps. Nothing is sent, and your answers are saved in this browser.' }],
+    // The progress bar over the settings screen: one [name, what happens there] per step.
+    nav: [['Leads', 'Pick what you want to filter leads by'], ['Actions', 'Pick what you want to customize in each call, text or email'], ['Your workflow', 'Set up the whole flow with what you picked']], navLabel: 'Steps of this screen',
+    act: { type: 'Action', line: 'Call, text, email or your team' },
+    model: 'Try it out', foot: 'This is only a model. Nothing is sent to anyone.', reset: 'Back to the starting setup', resetSure: 'This undoes all your changes on this screen.', resetYes: 'Undo them', resetNo: 'Keep them',
+    addOn: 'nail trim',
+    way: { call: 'Call', text: 'Text', email: 'Email', team: 'Pass to the team' },
+    who: { type: 'Leads', title: 'Who', groups: [
+      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']]],
+      ['talked', 'Talked before', [['no', 'No', 'No conversation yet'], ['yes', 'Yes, didn’t book', 'Talked, didn’t book']]],
+      ['last', 'Last contacted by us', [['never', 'Never', 'Never contacted'], ['week', 'Over a week ago', 'No contact for a week'], ['month', 'Over a month ago', 'No contact for a month']]],
+      ['from', 'How they got in touch', [['form', 'Website form'], ['online', 'Started booking online', 'Left online booking'], ['call', 'Missed call'], ['msg', 'Text or email'], ['social', 'Social media'], ['walkin', 'Walk-in']]]] },
+    lane: { s: 'No reply', r: 'Replied, not booked' }, next: '+ Next step', end: 'End',
+    missed: 'Voicemail and text if missed', quiet: { first: 'I stay quiet until they’re done', then: 'Then I stay quiet' },
+    unit: { d: ['{n} day', '{n} days'], h: ['{n} hour', '{n} hours'], m: ['{n} minute', '{n} minutes'] }, unitSep: ' ', dot: ' · ', or: ' or ',
+    when: { now: 'Right away', within: 'Within {t}', after: 'After {t}', nowLow: 'right away', afterLow: 'after {t}', still: 'Still no reply, {t}', again: 'No reply, {t}' },
+    paceSay: '{n} a weekday',
+    l: { when: 'When', d: 'days', h: 'hours', m: 'min', hours: 'Outside 9 AM–7 PM, it waits until 9 AM', pace: 'New people a day', noLimit: 'No limit', paceHint: 'First contacts only, not follow-ups.', paceNone: 'Each one hears from me as they come in', paceSome: 'If more come in, the rest wait until the next morning',
+      how: 'How', offer: 'Offer', amount: 'How much off', which: 'Which add-on', good: 'Offer good for', reply: 'If they reply but don’t book', replyAfter: 'Follow up after', cut: 'Remove this step' },
+    offers: [['none', 'None'], ['usd', '$ off'], ['pct', '% off'], ['add', 'Free add-on']], offer: { usd: '${n} off', pct: '{n}% off', add: 'Free {n}' },
+    goods: [['7', '7 days'], ['14', '14 days'], ['30', '30 days']],
+    replies: [['follow', 'Follow up again'], ['team', 'Pass to my team'], ['end', 'Stop there']],
+    msg: {
+      eg: 'example for Emma · Cooper', edit: 'Edit', done: 'Done', yours: 'Your wording.', back: 'Use the example again', editHint: 'Write it as if to Emma, about Cooper. I swap in each client’s name and pet.',
+      // The message of a step: he picks one of four sample messages (`styles` names them, `tpl` is the text, which differs by step), or writes his own.
+      pick: 'Pick the message that fits best.', own: 'None of these. I’ll write my own', styles: [['times', 'Offer open times right away'], ['want', 'Ask what they are looking for'], ['visit', 'Explain the first visit'], ['care', 'Reassure them, then ask about the dog']],
+      stop: ' Reply STOP to opt out.', subj: 'Subject: {subj}\n',
+      // Sample messages by step, then by style. first = the first contact · s = the first follow-up with no reply · last = later follow-ups with no reply · r = they replied but did not book.
+      tpl: {
+        first: { times: 'Hi Emma! It’s Liberty Dog Spa. Thank you so much for reaching out about Cooper! We have a couple of openings for Cooper this week. Would a morning or an afternoon work better for you?', want: 'Hi Emma! This is Liberty Dog Spa. Thank you so much for reaching out about Cooper! What are you looking for: a full groom, a bath and tidy, or something else? We’ll take it from there.', visit: 'Hi Emma, welcome! This is the team at Liberty Dog Spa. Thank you so much for reaching out about Cooper! A first visit with us starts with a quick hello so Cooper can settle in, then the groom. Want us to find a time that suits you?', care: 'Hi Emma! This is Liberty Dog Spa. Thank you so much for reaching out about Cooper! We go slow with new dogs so the first visit is a good one. Is there anything about Cooper we should know before we find a time?' },
+        s: { times: 'Hi Emma, it’s Liberty Dog Spa again. Just checking in about Cooper’s groom. A couple of new times opened up this week. Would one of them help?', want: 'Hi Emma, it’s Liberty Dog Spa again. No rush at all! If you’re still thinking about a groom for Cooper, just tell us what you have in mind and we’ll help.', visit: 'Hi Emma, it’s the team at Liberty Dog Spa. In case it helps: a first visit is easy. Cooper gets a few minutes to settle in before we start. Want us to hold a time for you?', care: 'Hi Emma, it’s Liberty Dog Spa again. If Cooper is nervous about grooming, that’s very normal, and we take it slow. Any questions we can answer for you?' },
+        last: { times: 'Hi Emma, Liberty Dog Spa here one more time. We’d still love to meet Cooper. Whenever you’re ready, tell us a day that works and we’ll find a time.', want: 'Hi Emma, Liberty Dog Spa here. We don’t want to crowd your inbox, so we’ll keep this short. If Cooper ever needs a groom or just a bath, we’re one message away.', visit: 'Hi Emma, it’s the team at Liberty Dog Spa. We’d still love to welcome Cooper for a first visit. If the timing wasn’t right, just reply whenever it suits you.', care: 'Hi Emma, Liberty Dog Spa here. We know life gets busy! Cooper is welcome any time, and we’re happy to answer any question first.' },
+        r: { times: 'Hi Emma, it’s Liberty Dog Spa. Thanks again for chatting with us about Cooper! We still have a couple of openings this week. Shall we save one for you?', want: 'Hi Emma, it’s Liberty Dog Spa. Thanks again for your reply! Is there anything else you’d like to know before choosing a groom for Cooper?', visit: 'Hi Emma, it’s the team at Liberty Dog Spa. Thanks for getting back to us! If it helps you decide: the first visit starts with a quick hello so Cooper can settle in. Want us to find a time?', care: 'Hi Emma, it’s Liberty Dog Spa. No rush at all on Cooper’s groom. If anything is holding you back, tell us and we’ll see how we can help.' } },
+      cap: { call: 'Call opening', text: 'Text', email: 'Email', team: 'Note to your team', miss: 'Text, if they don’t pick up' },
+      wrap: { call: 'Hi Emma, this is the AI assistant at Liberty Dog Spa. {body}{offer}{close}', text: 'Hi Emma, it’s the AI assistant at Liberty Dog Spa. {body}{offer}{close} Reply STOP to opt out.', email: 'Subject: {subj}\nHi Emma,\n{body}{offer}{close}', team: 'Emma P. · Cooper. {why} Please get back to them. The history is in their file.' },
+      body: { first: ['A groom for Cooper', 'Thanks for reaching out about a groom for Cooper. We have an opening Thursday at 10:30 AM.'], s: ['Does Cooper still need a groom?', 'Does Cooper still need a groom? We have an opening Tuesday at 2:00 PM.'], r: ['A time for Cooper', 'No rush at all. Did you get a chance to think about Cooper’s groom? We still have openings this week.'], last: ['We’d still love to meet Cooper', 'We’d still love to meet Cooper. Tell me a day that works and I’ll find an opening.'] },
+      close: { call: { book: ' Want me to book it for you?', team: ' Want me to hold it? Our team will confirm the time with you.' }, text: { book: ' Pick a time here: moego.link/book', team: ' Reply YES and our team will confirm your time.' } },
+      later: { email: ' Pick a time here: moego.link/book' },
+      why: { first: 'On this list, not contacted by me yet.', r: 'Replied, then went quiet without booking.', s: 'No reply to my messages.' },
+      offer: { usd: ' Book in the next {good} days and you get ${n} off your first full groom.', pct: ' Book in the next {good} days and you get {n}% off your first full groom.', add: ' Book in the next {good} days and you get a free {n}.' },
+      miss: 'Hi Emma, it’s the AI assistant at Liberty Dog Spa. Sorry I missed you. We have an opening Thursday at 10:30 AM for Cooper.{offer} Want it? Reply YES, or STOP to opt out.'
+    },
+    sum: { added: ' (added)', removed: ' (removed)', gone: 'You removed this step.', any: 'Anyone', first: 'First step', step: '{lane}, step {i}', noOffer: 'No offer', offer: '{what}, good for {good}', msg: 'Sample message picked' },
+    // Steps 1 and 2 ask this, one list per kind of card: who = the Leads card · act = an action. `do` is the wording of step 3, where he sets up what he picked.
+    cust: { qs: { who: 'What do you want to be able to filter leads by, to decide who it follows up?', lim: 'What else do you want to be able to set about how it works through them?', act: 'What do you want to be able to customize for each action?' }, hint: 'Pick all you want. For each one, tell us why.', why: 'Why do you want to set this yourself?', none: 'Nothing here. I’d leave it as it is', other: 'Something else',
+      opts: {
+        who: [['from', 'How they got in touch: website form, online booking, missed call, text or email, social media, walk-in'], ['age', 'How long ago they asked'], ['talked', 'Whether we talked before and they didn’t book'], ['last', 'How long since we last contacted them'], ['service', 'The service they ask about'], ['dog', 'The dog: size, breed or coat, age, behavior, more than one dog'], ['out', 'Specific people to leave out, by name or by kind'], ['area', 'Where they live']],
+        lim: [['pace', 'How many new people it contacts a day'], ['order', 'Who it contacts first when many come in at once']],
+        act: [['how', 'How it reaches them: call, text, email, or hand to my team'], ['when', 'When it goes out: how soon, or how long it waits'], ['msg', 'What the message says'], ['offer', 'Whether it comes with an offer, and which one'], ['hours', 'The hours and days it may go out'], ['missed', 'What it does when a call is not picked up'], ['reply', 'What it does when they reply but don’t book'], ['desk', 'Who carries on the conversation after they reply: the AI, or my team'], ['from', 'Who it says it is from: the shop, a person on my team, or the AI assistant'], ['steps', 'Add, remove or reorder steps']] } },
+    do: { hint: 'These are the things you said you want to customize. Set them the way you think is best.', empty: 'You did not pick anything to customize here. Go back to pick some, or leave this as it is.', ph: 'How would you set it?', phs: { area: 'Zip codes or towns', out: 'Names, or kinds of people' },
+      // Step 3 controls for picks that are a choice. By card kind, then by pick: rows of [key, label, 1 = pick several, choices, starting value]. The starting value is not used: nothing starts selected.
+      ctl: {
+        who: { dog: [['dog', 'Dogs', 1, [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['pup', 'Puppy'], ['old', 'Senior'], ['shy', 'Nervous or reactive'], ['coat', 'Thick or matted coat'], ['multi', 'More than one dog']], []]],
+          service: [['service', 'Service they ask about', 1, [['groom', 'Full groom'], ['bath', 'Bath'], ['nails', 'Nail trim'], ['else', 'Something else']], []]],
+          order: [['order', 'Who goes first', 0, [['new', 'Newest first'], ['old', 'Waiting longest first']], 'new']] },
+        act: { hours: [['hrs', 'Hours', 0, [['open', 'Shop hours only'], ['day', 'Daytime and evening'], ['any', 'Any time']], 'day'], ['days', 'Days', 0, [['wk', 'Weekdays'], ['all', 'Every day']], 'all']],
+          missed: [['missed', 'If they don’t pick up', 1, [['vm', 'Leave a voicemail'], ['text', 'Send a text'], ['again', 'Call again later']], ['vm', 'text']]],
+          desk: [['desk', 'After they reply', 0, [['ai', 'It keeps replying'], ['ok', 'It replies, my team approves first'], ['team', 'My team takes over']], 'ai']],
+          from: [['sender', 'It says it is from', 0, [['shop', 'The shop'], ['person', 'A person on my team'], ['ai', 'The AI assistant']], 'ai']] } },
+      steps: 'Use “+ Next step” on the left to add a step, and the button below to remove this one.' },
+    moreNote: 'Anything else you would want to change, in your own words? (optional)'
+  },
+
+  // The other seven workflows have the same three screens. Each one is laid over `set`, then over `sets.base` (what they share): only what differs is written here.
+  // cust.opts lists ids, most used first; the labels are in cust.lab. `start` = the step-1 control whose choice shows on the first link of the flow. Example messages are in English in both files.
+  sets: {
+    base: {
+      nav: [['Clients', 'Pick what you want to filter clients by, and when it starts'], ['Actions', 'Pick what you want to customize in each text, email or call'], ['Your workflow', 'Set up the whole flow with what you picked']],
+      act: { line: 'Text, email, call or your team' }, ways: ['text', 'email', 'call', 'team'], noFirstWhen: 1,
+      l: { pace: 'Clients a day', paceHint: 'First messages only, not follow-ups.', paceNone: 'Each one hears from me when it is their turn', paceSome: 'If there are more, the rest wait until the next day' },
+      sum: { any: 'Any' },
+      msg: { miss: '', offer: { usd: ' Book in the next {good} days and you get ${n} off Cooper’s groom.', pct: ' Book in the next {good} days and you get {n}% off Cooper’s groom.', add: ' Book in the next {good} days and you get a free {n}.' } },
+      cust: { lab: { how: 'How it reaches them: text, email, call, or hand to my team', msg: 'What the message says', when: 'How long it waits before it follows up', offer: 'Whether it comes with an offer, and which one', hours: 'The hours and days it may go out',
+        reply: 'What it does when they reply but don’t book', desk: 'Who carries on the conversation after they reply: the AI, or my team', steps: 'Add, remove or reorder steps', book: 'What happens when they say yes: it books the visit, or my team confirms',
+        slots: 'Which open times it offers: which groomer, which days, how far ahead', dog: 'The dog: size, breed or coat, age, behavior, more than one dog', out: 'Specific people to leave out, by name or by kind', groomer: 'Their usual groomer', service: 'The service they usually get',
+        last: 'How long since we last contacted them', pace: 'How many clients it contacts a day' } },
+      do: { phs: { groomer: 'Which groomers?', mine: 'Names', time: 'Which days or times?' },
+        ctl: {
+          who: { service: [['service', 'Usual service', 1, [['groom', 'Full groom'], ['bath', 'Bath'], ['nails', 'Nail trim only']]]],
+            last: [['lastc', 'Last contacted by us', 1, [['never', 'Not since their last visit'], ['week', 'Over a week ago'], ['month', 'Over a month ago']]]] },
+          act: { book: [['book', 'When they say yes', 0, [['ai', 'It books and tells us'], ['hold', 'It holds the time, my team confirms'], ['team', 'My team books it']]]],
+            slots: [['sgroomer', 'Groomer', 0, [['usual', 'Usual groomer only'], ['any', 'Any groomer who can do the dog']]], ['sfirst', 'Times it offers first', 1, [['usual', 'Their usual day and time'], ['soon', 'The soonest open times'], ['quiet', 'Quieter days']]], ['sahead', 'How far ahead', 0, [['2w', 'Two weeks'], ['4w', 'Four weeks'], ['any', 'No limit']]]] } } }
+    },
+
+    rebook: {
+      title: 'Due-for-groom rebooking: your setup',
+      stages: [{ title: 'Due-for-groom rebooking, step 1 of 3: who it invites, and when', lede: 'This is the settings screen from the demo, built up in three steps. First, the clients it invites back, and when it starts. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Due-for-groom rebooking, step 2 of 3: what it does', lede: 'Next, the actions: each text, email or call it sends. Pick what you would want to be able to customize for an action, and tell us why.' },
+        { title: 'Due-for-groom rebooking, step 3 of 3: set up your workflow' }],
+      who: { type: 'Clients due', groups: [
+        ['late', 'How far past due', [['soon', 'Due soon'], ['now', 'Due now'], ['weeks', 'A few weeks late'], ['long', 'Long overdue']]],
+        ['kind', 'How regular', [['reg', 'Steady regulars'], ['some', 'A few visits so far'], ['one', 'One visit so far']]],
+        ['plan', 'Leave out', [['standing', 'Clients with a standing appointment', 'No standing appointments'], ['member', 'Members', 'No members']]]] },
+      start: 'early',
+      cust: { qs: { who: 'What do you want to be able to filter clients by, to decide who it invites back?', lim: 'What do you want to be able to set about when it starts?' },
+        lab: { late: 'How far past the due date they are', kind: 'How regular they are: steady regulars, or also clients with only a visit or two', plan: 'Whether they already have a standing appointment or a membership',
+          due: 'How it decides a dog is due: the dog’s own rhythm, the groomer’s advice, or a fixed gap', early: 'How long before or after the due date it first writes', holiday: 'Whether it writes earlier before holidays and closed days', auto: 'Whether it replaces MoeGo’s automatic reminder or runs next to it' },
+        opts: { who: 'late kind service groomer plan last dog out', lim: 'due early pace holiday auto', act: 'how slots msg when offer book hours reply desk steps' } },
+      do: { ctl: { who: { due: [['due', 'A dog is due by', 0, [['own', 'Its own rhythm'], ['advice', 'The groomer’s advice'], ['fixed', 'A fixed gap for every dog']]]],
+        early: [['early', 'It first writes', 0, [['2w', 'Two weeks before the due date'], ['1w', 'A week before'], ['on', 'On the due date'], ['after', 'A week after']]]],
+        holiday: [['holiday', 'Before holidays and closed days', 0, [['yes', 'Write earlier'], ['no', 'Keep the usual timing']]]],
+        auto: [['auto', 'MoeGo’s automatic reminder', 0, [['replace', 'It replaces the reminder'], ['both', 'Both go out']]]] } } },
+      msg: { styles: [['times', 'Offer open times right away'], ['usual', 'Offer the usual groomer and day'], ['ask', 'Ask which day would suit them']],
+        tpl: { first: { times: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming due for a groom. We have a couple of openings next week. Would a morning or an afternoon work better for you?', usual: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming due for a groom. Your usual groomer has Tuesday morning open, like last time. Shall we save it for Cooper?', ask: 'Hi Emma! It’s Liberty Dog Spa. It’s almost time for Cooper’s next groom. Which day would suit you? We’ll find a time.' },
+          s: { times: 'Hi Emma, it’s Liberty Dog Spa again. Just checking in about Cooper’s next groom. A couple of times are still open next week. Would one of them help?', usual: 'Hi Emma, it’s Liberty Dog Spa again. Cooper’s usual spot is still open this week. Want us to hold it?', ask: 'Hi Emma, it’s Liberty Dog Spa again. No rush at all! Whenever you’re ready for Cooper’s next groom, tell us a day and we’ll find a time.' } },
+        body: { first: ['Cooper is due for a groom', ''], s: ['A time for Cooper’s next groom', ''], last: ['A time for Cooper’s next groom', ''] },
+        why: { first: 'Due for a groom, nothing booked.', s: 'No reply to my invite.' } }
+    },
+
+    recurring: {
+      title: 'Recurring schedule invite: your setup',
+      stages: [{ title: 'Recurring schedule invite, step 1 of 3: who it invites, and when', lede: 'This is the settings screen from the demo, built up in three steps. First, the regulars it offers a standing appointment, and when it asks. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Recurring schedule invite, step 2 of 3: what it does', lede: 'Next, the actions: each text, email or call it sends, and the schedule it suggests. Pick what you would want to be able to customize for an action, and tell us why.' },
+        { title: 'Recurring schedule invite, step 3 of 3: set up your workflow' }],
+      who: { type: 'Regulars', groups: [
+        ['steady', 'How regular', [['very', 'Very steady'], ['mostly', 'Mostly steady'], ['few', 'Only a few visits so far']]],
+        ['since', 'Client for', [['year', 'Over a year'], ['half', 'Over six months'], ['new', 'Less than six months']]],
+        ['noshow', 'Cancels or no-shows', [['rare', 'Rarely or never'], ['some', 'Sometimes'], ['often', 'Often']]]] },
+      start: 'moment',
+      cust: { qs: { who: 'What do you want to be able to filter clients by, to decide who gets the invite?', lim: 'What do you want to be able to set about when and how it asks?' },
+        lab: { steady: 'How regular they already are: how many visits, how steady the gap', since: 'How long they have been a client', noshow: 'How often they cancel or don’t show up', asked: 'Whether they were asked before and said no',
+          moment: 'The moment it asks: right after a visit, when they book, or when their usual days start to fill up', asker: 'Who asks first: the AI by message, or my team in person from its list', again: 'How long it waits before asking again after a no',
+          plan: 'The schedule it suggests: how often, which groomer, how far ahead', keep: 'Which days and times may become standing spots', offer: 'Whether it mentions a perk or an offer, and which one', book: 'What happens when they say yes: it books the visits, or my team confirms' },
+        opts: { who: 'steady since service groomer noshow asked dog out', lim: 'moment asker pace again', act: 'how plan msg keep offer when book hours reply desk steps' } },
+      do: { ctl: { who: { asked: [['asked', 'Asked before', 1, [['never', 'Never asked'], ['no', 'Asked, said no']]]],
+          moment: [['moment', 'It asks', 0, [['after', 'Right after a visit'], ['book', 'When they book the next visit'], ['full', 'When their usual days start to fill up']]]],
+          asker: [['asker', 'Who asks first', 0, [['ai', 'It asks by message'], ['team', 'My team asks in person, from its list']]]],
+          again: [['again', 'After a no, it asks again', 0, [['3m', 'After three months'], ['6m', 'After six months'], ['year', 'After a year'], ['never', 'Never']]]] },
+        act: { plan: [['gap', 'How often', 0, [['habit', 'Their own habit'], ['advice', 'The groomer’s advice'], ['shop', 'A shop standard']]], ['sameg', 'Groomer', 0, [['same', 'Always the same groomer'], ['any', 'Another groomer is fine']]], ['span', 'How far ahead it books', 0, [['few', 'The next few visits'], ['year', 'The rest of the year'], ['open', 'No end date']]]],
+          keep: [['keep', 'Standing spots may use', 1, [['any', 'Any open time'], ['quiet', 'Quieter days first'], ['notbusy', 'Not the busiest day'], ['notprime', 'Not the most wanted times']]]] } } },
+      msg: { styles: [['same', 'Offer the same day and time each visit'], ['easy', 'Say they never have to remember to book'], ['ask', 'Ask if they would like one']],
+        tpl: { first: { same: 'Hi Emma! It’s Liberty Dog Spa. Cooper comes in about every six weeks. Would you like us to save the same day and time for Cooper each visit? You can change any visit whenever you need.', easy: 'Hi Emma! It’s Liberty Dog Spa. Want to stop thinking about booking? We can put Cooper on a standing schedule with your usual groomer, and you’ll get a reminder before each visit.', ask: 'Hi Emma! It’s Liberty Dog Spa. Cooper is such a regular that we wondered: would a standing appointment make things easier for you? Happy to explain how it works.' },
+          s: { same: 'Hi Emma, it’s Liberty Dog Spa again. We can still save Cooper’s usual day and time for the coming visits. Shall we set it up?', easy: 'Hi Emma, it’s Liberty Dog Spa again. Just a quick note: a standing schedule for Cooper takes one reply to set up, and you can change it any time.', ask: 'Hi Emma, it’s Liberty Dog Spa again. No rush at all! If a standing appointment for Cooper sounds useful, just let us know.' } },
+        body: { first: ['A standing appointment for Cooper', ''], s: ['Cooper’s usual day and time', ''], last: ['Cooper’s usual day and time', ''] },
+        offer: { usd: ' Set it up in the next {good} days and you get ${n} off Cooper’s next groom.', pct: ' Set it up in the next {good} days and you get {n}% off Cooper’s next groom.', add: ' Set it up in the next {good} days and you get a free {n}.' },
+        why: { first: 'A regular with no standing appointment.', s: 'No reply to my invite.' } }
+    },
+
+    winback: {
+      title: 'Win back lapsed clients: your setup',
+      stages: [{ title: 'Win back lapsed clients, step 1 of 3: who it contacts, and when', lede: 'This is the settings screen from the demo, built up in three steps. First, the lapsed clients it reaches out to, and when it starts. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Win back lapsed clients, step 2 of 3: what it does', lede: 'Next, the actions: each text, email or call it sends. Pick what you would want to be able to customize for an action, and tell us why.' },
+        { title: 'Win back lapsed clients, step 3 of 3: set up your workflow' }],
+      who: { type: 'Lapsed clients', groups: [
+        ['away', 'Away for', [['bit', 'A little longer than usual'], ['twice', 'About twice their usual gap'], ['half', 'Over six months'], ['year', 'Over a year']]],
+        ['kind', 'They were', [['reg', 'Steady regulars'], ['some', 'Clients with a few visits'], ['one', 'Clients with one visit']]],
+        ['value', 'They spent', [['top', 'More than most'], ['mid', 'About average'], ['low', 'Less than most']]],
+        ['ended', 'Last visit', [['fine', 'Nothing unusual'], ['cancel', 'Cancelled or missed'], ['complaint', 'Had a complaint']]]] },
+      start: 'lapsed',
+      cust: { qs: { who: 'What do you want to be able to filter clients by, to decide who it tries to win back?', lim: 'What do you want to be able to set about when it starts and how it works through them?' },
+        lab: { away: 'How long they have been away', kind: 'What kind of client they were: steady regulars, or anyone who visited', value: 'How much they used to spend', ended: 'How their last visit ended: nothing unusual, a cancelled or missed visit, a complaint',
+          groomer: 'Their usual groomer, for example one who has left', mine: 'Clients I want to contact myself', lapsed: 'When a client counts as lapsed: by their own rhythm, or after a fixed time away', order: 'Who it contacts first',
+          list: 'Whether I see the list before each round goes out', room: 'Whether it pauses when the calendar is full',
+          offerwho: 'Who gets the offer: everyone, only my best clients, or only those who did not answer a plain message', ask: 'Whether it asks why they left, and what it does with the answer', from: 'Who it says it is from: the shop, me, their groomer, or the AI assistant' },
+        opts: { who: 'away kind value ended groomer last dog mine out', lim: 'lapsed pace order list room', act: 'how msg offer offerwho when ask from book hours reply desk steps' } },
+      do: { ctl: { who: { lapsed: [['lapsed', 'A client is lapsed', 0, [['own', 'By their own rhythm'], ['fixed', 'After a fixed time away']]]],
+          order: [['order', 'Who goes first', 0, [['recent', 'Most recently lapsed'], ['best', 'My best clients'], ['long', 'Longest away']]]],
+          list: [['list', 'Before each round', 0, [['yes', 'Show me the list first'], ['no', 'Just send']]]],
+          room: [['room', 'When the calendar is full', 0, [['pause', 'It pauses'], ['go', 'It keeps going']]]] },
+        act: { offerwho: [['offerwho', 'Who gets the offer', 0, [['all', 'Everyone'], ['best', 'Only my best clients'], ['quiet', 'Only those who did not answer a plain message']]]],
+          ask: [['askwhy', 'Why they left', 0, [['yes', 'It asks'], ['no', 'It doesn’t ask']]], ['whyto', 'When they say why', 0, [['ai', 'It replies and notes it'], ['team', 'It passes it to my team']]]],
+          from: [['sender', 'It says it is from', 0, [['shop', 'The shop'], ['me', 'Me'], ['groomer', 'Their groomer'], ['ai', 'The AI assistant']]]] } } },
+      msg: { styles: [['miss', 'Say we miss them'], ['times', 'Offer open times right away'], ['why', 'Ask if something went wrong']],
+        tpl: { first: { miss: 'Hi Emma! It’s Liberty Dog Spa. It’s been a while since we saw Cooper, and we miss that face! Whenever you’d like to come back, we’d love to have you.', times: 'Hi Emma! It’s Liberty Dog Spa. It’s been a while since Cooper’s last groom. We have a couple of openings next week. Would a morning or an afternoon work better for you?', why: 'Hi Emma! It’s Liberty Dog Spa. We haven’t seen Cooper in a while and wanted to check in. Was there anything about the last visit we could have done better?' },
+          s: { miss: 'Hi Emma, it’s Liberty Dog Spa again. Just a quick hello to Cooper from all of us. If you ever need a groom or just a bath, we’re one message away.', times: 'Hi Emma, it’s Liberty Dog Spa again. A couple of new times opened up this week. Would one of them work for Cooper?', why: 'Hi Emma, it’s Liberty Dog Spa again. No pressure at all. If something kept you away, we’d be glad to hear it, and Cooper is welcome any time.' } },
+        body: { first: ['We miss Cooper', ''], s: ['Cooper is welcome any time', ''], last: ['Cooper is welcome any time', ''] },
+        offer: { usd: ' Come back in the next {good} days and you get ${n} off Cooper’s groom.', pct: ' Come back in the next {good} days and you get {n}% off Cooper’s groom.', add: ' Come back in the next {good} days and you get a free {n}.' },
+        why: { first: 'Away much longer than usual, nothing booked.', s: 'No reply to my message.' } }
+    },
+
+    // A cancelled spot starts from an event, and an action is a round of offers to a group of clients: the next round goes out only when nobody takes the spot.
+    cancel: {
+      title: 'Fill cancelled spots: your setup',
+      stages: [{ title: 'Fill cancelled spots, step 1 of 3: which spots it fills, and when', lede: 'This is the settings screen from the demo, built up in three steps. This workflow starts when a spot opens. First, the spots it tries to fill. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Fill cancelled spots, step 2 of 3: who it offers the spot to', lede: 'Next, the offers. It offers the spot to a first group of clients. If nobody takes it, it offers it to the next group, until someone says yes or it is too late. Pick what you would want to be able to customize for each round of offers, and tell us why.' },
+        { title: 'Fill cancelled spots, step 3 of 3: set up your workflow' }],
+      nav: [['Open spots', 'Pick what you want to filter open spots by, and when it starts'], ['Offers', 'Pick what you want to customize in each round of offers'], ['Your workflow', 'Set up the whole flow with what you picked']],
+      who: { type: 'Open spot', ico: 'day', groups: [
+        ['cause', 'How it opened', [['cancel', 'Late cancellation'], ['noshow', 'No-show'], ['moved', 'Moved visit'], ['desk', 'Freed by my team']]],
+        ['notice', 'Notice left', [['same', 'Same day'], ['next', 'Next day'], ['days', 'A few days']]],
+        ['length', 'Length', [['full', 'Long enough for a full groom'], ['short', 'Shorter spots']]],
+        ['load', 'That groomer’s day', [['light', 'Still has room'], ['heavy', 'Already heavy']]]] },
+      act: { type: 'Offer', line: 'To clients who could take the spot' }, lane: { s: 'Nobody takes it' }, ways: ['text', 'call', 'email', 'team'], noFirstWhen: 0, goods: [],
+      cust: { qs: { who: 'What do you want to be able to filter open spots by, to decide which ones it tries to fill?', lim: 'What do you want to be able to set about when it starts and when it gives up?', act: 'What do you want to be able to customize for each round of offers?' },
+        lab: { cause: 'How the spot opened: a late cancellation, a no-show, a moved visit', notice: 'How much notice is left: the same day, the next day, a few days', length: 'How long the spot is', load: 'How full that groomer’s day already is',
+          groomer: 'Whose spot it is: which groomer', time: 'The day and time of the spot, for example not the last spot of the day',
+          late: 'What counts as a late cancellation', until: 'The latest moment it still tries to fill a spot', back: 'Whether it first asks the client who cancelled to pick another time', tell: 'Who it tells when a spot is filled, or when it gives up',
+          to: 'Who gets the offer: clients who asked for an earlier time, dogs that are due, clients with a later visit, the waitlist', many: 'One client at a time, or several at once', when: 'When it goes out: how soon after the spot opens, and how long it waits for a yes before it moves on',
+          how: 'How it reaches them: text, call, email, or hand to my team', fit: 'Which dogs fit the spot: the groomer, the length of the service, the size', offer: 'Whether it comes with an offer for taking the spot, and which one',
+          book: 'What happens when someone says yes: it books the visit, or my team confirms', move: 'What it does with that client’s later visit: move it, keep it, or ask my team', two: 'What it does when two clients say yes',
+          hours: 'The hours and days it may go out, for example earlier or later for a same-day spot', steps: 'Add, remove or reorder rounds of offers' },
+        opts: { who: 'cause notice length groomer time load', lim: 'late until back tell', act: 'to many when how msg fit offer book move two hours steps' } },
+      do: { ctl: { who: { late: [['late', 'A cancellation is late', 0, [['same', 'On the same day'], ['day', 'Within a day of the visit'], ['two', 'Within two days'], ['any', 'Any cancellation counts']]]],
+          until: [['until', 'It keeps trying', 0, [['hours', 'Until a few hours before'], ['morning', 'Until that morning'], ['before', 'Until the day before']]]],
+          back: [['back', 'The client who cancelled', 0, [['yes', 'It asks them to pick another time first'], ['no', 'It doesn’t ask them']]]],
+          tell: [['tell', 'It tells', 1, [['desk', 'The front desk'], ['groomer', 'The groomer'], ['me', 'Me']]]] },
+        act: { to: [['to', 'Who gets the offer', 1, [['asked', 'Clients who asked for an earlier time'], ['due', 'Dogs that are due, nothing booked'], ['later', 'Clients with a later visit'], ['waitlist', 'The waitlist']]]],
+          many: [['many', 'How it offers', 0, [['one', 'One client at a time'], ['few', 'A few at once, the first yes gets it'], ['list', 'It sends my team the list, we choose']]]],
+          fit: [['fit', 'Only offer it when', 1, [['groomer', 'It is the dog’s usual groomer'], ['length', 'The service fits the time'], ['size', 'The groomer can take the dog’s size']]]],
+          book: [['book', 'When someone says yes', 0, [['ai', 'It books and tells us'], ['hold', 'It holds the spot, my team confirms'], ['team', 'My team books it']]]],
+          move: [['move', 'Their later visit', 0, [['move', 'It moves it to the new time'], ['keep', 'It keeps both visits'], ['team', 'It asks my team']]]],
+          two: [['two', 'When two say yes', 0, [['first', 'The first yes gets it'], ['team', 'My team chooses']]], ['others', 'It tells the others', 0, [['list', 'The spot is gone, and it keeps them on the list'], ['gone', 'The spot is gone']]]] } } },
+      msg: { styles: [['spot', 'Name the day and time'], ['sooner', 'Say they can come sooner'], ['first', 'Say the first yes gets it']],
+        tpl: { first: { spot: 'Hi Emma! It’s Liberty Dog Spa. A spot just opened tomorrow at 10:00 AM with Cooper’s usual groomer. Would you like it? Reply YES and it’s yours.', sooner: 'Hi Emma! It’s Liberty Dog Spa. Good news: we can see Cooper sooner than planned. A time opened up tomorrow morning. Want us to move Cooper’s visit?', first: 'Hi Emma! It’s Liberty Dog Spa. A time just opened tomorrow at 10:00 AM. We’re letting a few clients know, and the first to reply YES gets it.' },
+          s: { spot: 'Hi Emma! It’s Liberty Dog Spa. We still have an opening tomorrow at 10:00 AM. Would it suit Cooper? Reply YES and it’s yours.', sooner: 'Hi Emma! It’s Liberty Dog Spa. Cooper is due for a groom, and a time just opened tomorrow morning. Want it?', first: 'Hi Emma! It’s Liberty Dog Spa. One spot is still open tomorrow at 10:00 AM. The first to reply YES gets it.' } },
+        body: { first: ['A spot just opened for Cooper', ''], s: ['A spot is still open for Cooper', ''], last: ['A spot is still open for Cooper', ''] },
+        offer: { usd: ' Take it and you get ${n} off this visit.', pct: ' Take it and you get {n}% off this visit.', add: ' Take it and you get a free {n}.' },
+        why: { first: 'A spot opened and this client could take it.', s: 'A spot is still open and this client could take it.' } }
+    },
+
+    // A quiet day starts from a day on the calendar, and an action is a round of invitations to a group of clients: the next round goes out only while the day is still quiet.
+    quiet: {
+      title: 'Fill quiet days: your setup',
+      stages: [{ title: 'Fill quiet days, step 1 of 3: which days it fills, and when', lede: 'This is the settings screen from the demo, built up in three steps. This workflow starts from a coming day that looks quiet. First, the days it tries to fill. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Fill quiet days, step 2 of 3: who it invites', lede: 'Next, the invitations. It invites a first group of clients to that day. If the day is still quiet, it invites the next group, until the day is full enough. Pick what you would want to be able to customize for each round of invitations, and tell us why.' },
+        { title: 'Fill quiet days, step 3 of 3: set up your workflow' }],
+      nav: [['Quiet days', 'Pick what you want to filter quiet days by, and when it starts'], ['Invitations', 'Pick what you want to customize in each round of invitations'], ['Your workflow', 'Set up the whole flow with what you picked']],
+      who: { type: 'Quiet day', ico: 'day', groups: [
+        ['level', 'How quiet', [['bit', 'A little lighter than usual'], ['half', 'About half as full as usual'], ['empty', 'Nearly empty']]],
+        ['scope', 'Looked at for', [['shop', 'The whole shop'], ['groomer', 'Each groomer']]],
+        ['staff', 'Groomers at work', [['usual', 'As many as usual'], ['fewer', 'Fewer than usual']]]] },
+      act: { type: 'Invitation', line: 'To clients who could come that day' }, lane: { s: 'Still quiet' }, start: 'ahead', goods: [],
+      cust: { qs: { who: 'What do you want to be able to filter quiet days by, to decide which ones it tries to fill?', lim: 'What do you want to be able to set about when it starts and when it stops?', act: 'What do you want to be able to customize for each round of invitations?' },
+        lab: { level: 'How quiet the day is', scope: 'Whether it looks at the whole shop or at each groomer', staff: 'Whether fewer groomers than usual work that day', never: 'Days it should never fill, for example days I keep light on purpose', groomer: 'Groomers it should leave alone',
+          quietdef: 'What counts as a quiet day: lighter than that weekday usually is, or below a level I set', ahead: 'How far ahead it looks, and how early it starts inviting', enough: 'When the day is full enough and it stops inviting', plan: 'Whether it shows me the plan for each quiet day before it sends', tell: 'Who it tells when visits are added, or when the day stays light',
+          to: 'Who gets invited: dogs due around then, overdue dogs, clients booked on a busy day, dogs not due yet', many: 'How many clients it invites at once for each open time', when: 'How long it waits before it invites the next group', slots: 'Which open times it offers that day, and with which groomer',
+          offer: 'Whether it comes with an offer for coming that day, and which one', often: 'How often the same client may get one of these invitations', social: 'Whether it also prepares a social media post, and who sends it', steps: 'Add, remove or reorder rounds of invitations' },
+        opts: { who: 'level scope staff never groomer', lim: 'quietdef ahead enough plan tell', act: 'to many how msg slots when offer often book social hours steps' } },
+      do: { phs: { never: 'Which days?' }, ctl: { who: { quietdef: [['quietdef', 'A day is quiet when it is', 0, [['usual', 'Lighter than that weekday usually is'], ['level', 'Below a level I set']]]],
+          ahead: [['ahead', 'It starts inviting', 0, [['days', 'A few days ahead'], ['1w', 'A week ahead'], ['2w', 'Two weeks ahead'], ['4w', 'Four weeks ahead']]]],
+          enough: [['enough', 'It stops inviting when', 0, [['some', 'A few more visits are booked'], ['usual', 'The day is as full as usual'], ['full', 'The day is completely full']]]],
+          plan: [['plan', 'Before it sends', 0, [['yes', 'It shows me the plan for that day'], ['no', 'It just runs']]]],
+          tell: [['tell', 'It tells', 1, [['desk', 'The front desk'], ['groomer', 'The groomer'], ['me', 'Me']]]] },
+        act: { to: [['to', 'Who gets invited', 1, [['due', 'Dogs due around then'], ['over', 'Overdue dogs'], ['busy', 'Clients booked on a busy day'], ['early', 'Dogs not due yet']]]],
+          many: [['many', 'For each open time', 0, [['one', 'It invites one client'], ['few', 'It invites a few'], ['all', 'It invites the whole group']]]],
+          slots: [['qslots', 'Times it offers', 1, [['am', 'Mornings first'], ['next', 'Next to existing visits'], ['notlast', 'Not the last spot of the day']]], ['qgroomer', 'Groomer', 0, [['usual', 'Usual groomer only'], ['any', 'Another groomer is fine']]]],
+          often: [['often', 'The same client gets one', 0, [['any', 'Every time a day is quiet'], ['month', 'Once a month at most'], ['season', 'Once a season at most']]]],
+          social: [['social', 'A social media post', 0, [['no', 'No post'], ['draft', 'It drafts, I post'], ['post', 'It posts']]]] } } },
+      msg: { styles: [['day', 'Name the day and a few times'], ['due', 'Say the dog is due around then'], ['move', 'Ask if they would like to move their visit']],
+        tpl: { first: { day: 'Hi Emma! It’s Liberty Dog Spa. We have some nice open times next Wednesday. Would 10:00 AM or 2:00 PM work for Cooper?', due: 'Hi Emma! It’s Liberty Dog Spa. Cooper is due for a groom around next week, and Wednesday has plenty of room. Want us to save a time?', move: 'Hi Emma! It’s Liberty Dog Spa. Cooper is booked for next Saturday, which is a very full day. Wednesday is much calmer. Would you like to move Cooper’s visit?' },
+          s: { day: 'Hi Emma! It’s Liberty Dog Spa. Next Wednesday still has a couple of open times. Would one of them suit Cooper?', due: 'Hi Emma! It’s Liberty Dog Spa. Cooper will be due for a groom soon, and next Wednesday still has room. Want a time?', move: 'Hi Emma! It’s Liberty Dog Spa. If a calmer day would suit Cooper better, next Wednesday still has open times. Want to move the visit?' } },
+        body: { first: ['Open times for Cooper next Wednesday', ''], s: ['Next Wednesday still has room for Cooper', ''], last: ['Next Wednesday still has room for Cooper', ''] },
+        offer: { usd: ' Come that day and you get ${n} off.', pct: ' Come that day and you get {n}% off.', add: ' Come that day and you get a free {n}.' },
+        why: { first: 'A quiet day is coming and this client could come then.', s: 'The day is still quiet and this client could come then.' } }
+    },
+
+    // The after-visit flow starts from a finished visit. How the client answers is no lane: what it does with a happy or an unhappy answer is a setting of each action.
+    // Review rule: it asks everyone the same way. No option asks only happy clients for a review or keeps unhappy clients from the link, and none rewards a review.
+    after: {
+      title: 'After-visit follow-up and reviews: your setup',
+      stages: [{ title: 'After-visit follow-up and reviews, step 1 of 3: which visits, and when', lede: 'This is the settings screen from the demo, built up in three steps. This workflow starts when a visit is finished. First, the visits it follows up. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'After-visit follow-up and reviews, step 2 of 3: what it does', lede: 'Next, the actions: the check-in it sends, the review request, and what it does with the answer. It asks every client for a review in the same way. An unhappy answer also gets a private follow-up. Pick what you would want to be able to customize for an action, and tell us why.' },
+        { title: 'After-visit follow-up and reviews, step 3 of 3: set up your workflow' }],
+      nav: [['Visits', 'Pick what you want to filter visits by, and when it starts'], ['Actions', 'Pick what you want to customize in each text, email or call'], ['Your workflow', 'Set up the whole flow with what you picked']],
+      who: { type: 'Finished visit', ico: 'day', groups: [
+        ['visit', 'Visit', [['first', 'First visits'], ['reg', 'Regulars’ visits']]],
+        ['asked', 'Last asked', [['never', 'Never'], ['months', 'A few months ago'], ['last', 'After their last visit']]],
+        ['reviewed', 'Review', [['no', 'No review yet'], ['yes', 'Already left one']]]] },
+      start: 'delay',
+      cust: { qs: { who: 'What do you want to be able to filter visits by, to decide which ones it follows up?', lim: 'What do you want to be able to set about when it starts?' },
+        lab: { visit: 'Which visit it was: a first visit, or a regular’s visit', service: 'The service of that visit: full groom, bath, nail trim', asked: 'How recently this client was last asked', reviewed: 'Whether they already left a review', groomer: 'The groomer who did the visit',
+          delay: 'How long after pick-up the check-in goes out', often: 'How often the same client may be asked', auto: 'Whether it replaces MoeGo’s automatic review request or runs next to it',
+          review: 'When it asks for a review: with the check-in, or after they answer', site: 'Which review site it sends people to', unhappy: 'What it does when the answer is unhappy: who is told, how fast, what it may say', happy: 'What it does when the answer is happy',
+          when: 'How long it waits before it reminds them', from: 'Who it says it is from: the shop, me, the groomer, or the AI assistant', extras: 'Whether a photo or the groomer’s notes may go into the message', replies: 'Whether it may reply to public reviews itself' },
+        opts: { who: 'visit service asked reviewed groomer dog out', lim: 'delay often auto', act: 'how msg review site unhappy happy when from extras replies hours steps' } },
+      do: { ctl: { who: { service: [['service', 'Service of the visit', 1, [['groom', 'Full groom'], ['bath', 'Bath'], ['nails', 'Nail trim only']]]],
+          delay: [['delay', 'The check-in goes out', 0, [['hours', 'A few hours after pick-up'], ['evening', 'That evening'], ['next', 'The next day'], ['days', 'A few days later']]]],
+          often: [['often', 'The same client is asked', 0, [['every', 'After every visit'], ['few', 'Every few visits'], ['year', 'Once a year']]]],
+          auto: [['auto', 'MoeGo’s automatic review request', 0, [['replace', 'It replaces the request'], ['both', 'Both go out']]]] },
+        act: { review: [['review', 'It asks for a review', 0, [['with', 'In the same message, to everyone'], ['answer', 'After they answer, whatever they say'], ['none', 'Not in this step']]]],
+          site: [['site', 'Review site', 1, [['google', 'Google'], ['fb', 'Facebook'], ['nextdoor', 'Nextdoor']]]],
+          unhappy: [['utell', 'It tells', 1, [['me', 'Me'], ['mgr', 'A manager'], ['desk', 'The front desk']]], ['ufast', 'How fast', 0, [['now', 'Right away'], ['day', 'The same day'], ['week', 'In the weekly summary']]], ['usay', 'To the client, it may say', 0, [['call', 'Only that someone will call'], ['sorry', 'Also an apology in the shop’s name']]]],
+          happy: [['happy', 'When they are happy, it', 1, [['thank', 'Thanks them'], ['groomer', 'Passes the compliment to the groomer'], ['next', 'Offers to book the next visit']]]],
+          from: [['sender', 'It says it is from', 0, [['shop', 'The shop'], ['me', 'Me'], ['groomer', 'The groomer'], ['ai', 'The AI assistant']]]],
+          extras: [['extras', 'The message may include', 1, [['photo', 'A photo of the dog'], ['notes', 'The groomer’s notes']]]],
+          replies: [['pubgood', 'Replies to good reviews', 0, [['ai', 'It posts them'], ['ok', 'It drafts, I approve']]], ['pubbad', 'Replies to bad reviews', 0, [['ok', 'It drafts, I approve'], ['me', 'I write them myself']]]] } } },
+      msg: { styles: [['ask', 'Ask how it went'], ['both', 'Ask how it went, with the review link'], ['groomer', 'A note from the groomer']],
+        tpl: { first: { ask: 'Hi Emma! It’s Liberty Dog Spa. How is Cooper doing after today’s groom? We’d love to hear how it went.', both: 'Hi Emma! It’s Liberty Dog Spa. We hope Cooper is enjoying the fresh cut! If you have a minute, tell us how it went, or leave us a review here: moego.link/review', groomer: 'Hi Emma! It’s Liberty Dog Spa. Your groomer loved having Cooper in today. Is there anything we should do differently next time?' },
+          s: { ask: 'Hi Emma, it’s Liberty Dog Spa again. Just checking that Cooper’s groom went well. Any feedback helps us.', both: 'Hi Emma, it’s Liberty Dog Spa again. If you have a minute, we’d be grateful to hear how Cooper’s visit went. You can also leave a review here: moego.link/review', groomer: 'Hi Emma, it’s Liberty Dog Spa again. Anything we should remember for Cooper’s next visit? Just reply here.' } },
+        body: { first: ['How was Cooper’s groom?', ''], s: ['A quick question about Cooper’s visit', ''], last: ['A quick question about Cooper’s visit', ''] },
+        why: { first: 'Just had a visit, not asked how it went yet.', s: 'No reply to my check-in.' } }
+    },
+
+    // An add-on suggestion is tied to a coming visit. An action is a message to the client or a prompt to the team (the "team" way), who then suggest it in person.
+    addon: {
+      title: 'Add-on suggestions: your setup',
+      stages: [{ title: 'Add-on suggestions, step 1 of 3: which visits, and when', lede: 'This is the settings screen from the demo, built up in three steps. This workflow starts from a visit that is coming up. First, the visits it suggests an add-on for. Pick what you would want to be able to filter them by and to set, and tell us why.' },
+        { title: 'Add-on suggestions, step 2 of 3: what it suggests, and how', lede: 'Next, the suggestions. A suggestion can be a message to the client, or a prompt to your team so they suggest it in person. Pick what you would want to be able to customize for a suggestion, and tell us why.' },
+        { title: 'Add-on suggestions, step 3 of 3: set up your workflow' }],
+      nav: [['Visits', 'Pick what you want to filter visits by, and when it starts'], ['Suggestions', 'Pick what you want to customize in each suggestion'], ['Your workflow', 'Set up the whole flow with what you picked']],
+      who: { type: 'Coming visit', ico: 'day', groups: [
+        ['visit', 'Visit', [['first', 'First visits'], ['reg', 'Regulars’ visits']]],
+        ['takes', 'Add-ons so far', [['never', 'Never took one'], ['some', 'Sometimes'], ['most', 'Most visits']]],
+        ['incl', 'Package or membership', [['no', 'Add-on not included'], ['yes', 'Add-on already included']]],
+        ['said', 'Earlier suggestion', [['never', 'Never got one'], ['no', 'Said no']]]] },
+      act: { type: 'Suggestion', line: 'A message to the client, or a prompt to your team' }, ways: ['text', 'email', 'team', 'call'], way: { team: 'Prompt my team' }, quiet: { first: 'My team suggests it in person', then: 'My team suggests it in person' }, start: 'moment', goods: [],
+      cust: { qs: { who: 'What do you want to be able to filter visits by, to decide which ones get a suggestion?', lim: 'What do you want to be able to set about when it suggests, and how often?', act: 'What do you want to be able to customize for each suggestion?' },
+        lab: { visit: 'Which visit it is: a first visit, or a regular’s visit', takes: 'How often they already take add-ons', service: 'The service that is booked', incl: 'Whether the add-on is already in their package or membership', said: 'Whether they said no to a suggestion before', groomer: 'The groomer who does the visit',
+          moment: 'The moment it suggests: at booking, in the reminder, the day before, or at drop-off', latest: 'How late before the visit it may still add something', often: 'How often the same client may get a suggestion', load: 'How much extra time it may add to a groomer’s day',
+          how: 'How it suggests: text, email, a prompt to my team, or a call', which: 'Which add-ons it may suggest, and which never', pick: 'Who decides which add-on a dog gets: the AI from past visits, the groomer, or the client from a short list', price: 'Whether the message says the price and the extra time',
+          offer: 'Whether it comes with an offer, for example a lower price the first time', book: 'What happens when they say yes: it adds it to the visit, or my team confirms', join: 'Whether it joins MoeGo’s reminder or goes out as its own message', steps: 'Add, remove or reorder steps' },
+        opts: { who: 'visit takes service dog incl said groomer out', lim: 'moment latest often load', act: 'how which pick msg price offer book join when hours steps' } },
+      do: { phs: { which: 'Which ones, and which never?' }, ctl: { who: { service: [['service', 'Booked service', 1, [['groom', 'Full groom'], ['bath', 'Bath'], ['nails', 'Nail trim only']]]],
+          moment: [['moment', 'It suggests', 0, [['book', 'At booking'], ['remind', 'In the reminder'], ['day', 'The day before'], ['drop', 'At drop-off, through my team']]]],
+          latest: [['latest', 'It may still add something', 0, [['day', 'Until the day before'], ['morning', 'Until that morning'], ['drop', 'Until drop-off']]]],
+          often: [['often', 'The same client gets one', 0, [['every', 'Every visit'], ['few', 'Every few visits'], ['change', 'Only when something changed']]]],
+          load: [['load', 'Extra time in a groomer’s day', 0, [['fit', 'Only when the day has room'], ['ask', 'It asks the groomer first'], ['any', 'No limit']]]] },
+        act: { pick: [['pick', 'Who picks the add-on', 0, [['ai', 'It picks from past visits'], ['groomer', 'The groomer picks'], ['client', 'The client picks from a short list']]]],
+          price: [['price', 'The message says', 1, [['price', 'The price'], ['time', 'The extra time']]]],
+          book: [['book', 'When they say yes', 0, [['ai', 'It adds it and tells the groomer'], ['team', 'My team or the groomer confirms first']]]],
+          join: [['join', 'It goes out', 0, [['join', 'As part of MoeGo’s reminder'], ['own', 'As its own message']]]] } } },
+      msg: { styles: [['tip', 'A tip that suits this dog'], ['list', 'A short list to choose from'], ['last', 'Remind them what they had last time']],
+        tpl: { first: { tip: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming in on Thursday. Cooper’s coat tends to shed this time of year. Would you like us to add a de-shedding treatment to the visit?', list: 'Hi Emma! It’s Liberty Dog Spa. We’re looking forward to seeing Cooper on Thursday. Want to add anything? A nail grind, a teeth brushing or a blueberry facial. Just reply with the one you’d like.', last: 'Hi Emma! It’s Liberty Dog Spa. Last time Cooper had a nail grind with the groom. Shall we add it again on Thursday?' },
+          s: { tip: 'Hi Emma, it’s Liberty Dog Spa again. Just checking: shall we add the de-shedding treatment for Cooper on Thursday? No worries if not.', list: 'Hi Emma, it’s Liberty Dog Spa again. If you’d like an add-on for Cooper on Thursday, just reply before the visit.', last: 'Hi Emma, it’s Liberty Dog Spa again. Shall we add the nail grind for Cooper on Thursday, like last time? No worries if not.' } },
+        body: { first: ['An add-on for Cooper’s visit on Thursday', ''], s: ['Cooper’s visit on Thursday', ''], last: ['Cooper’s visit on Thursday', ''] },
+        offer: { usd: ' Add it this visit and you get ${n} off.', pct: ' Add it this visit and you get {n}% off.', add: ' Add it this visit and you get a free {n}.' },
+        wrap: { team: 'Emma P. · Cooper. {why} Please suggest it at drop-off.' },
+        why: { first: 'Coming in soon, and an add-on could suit this dog.', s: 'No reply to my suggestion.' } }
+    }
   },
 
   rules: {
@@ -208,10 +585,6 @@ const CONTENT = {
     qs: [
       { id: 'r.review', q: 'Who should review a workflow and turn it on?', unsure: true, opts: [['me', 'Me'], ['desk', 'The front desk'], ['mgr', 'A manager']] },
       { id: 'r.hand', q: 'When should it hand a conversation to your front desk?', hint: 'It always does when it can’t handle something, or when the client asks for a person. Pick any others.', multi: true, none: 'No other cases', unsure: true, opts: [['complaint', 'A complaint'], ['health', 'A question about a dog’s health or behavior'], ['price', 'A question about price'], ['change', 'Changing or canceling a visit'], ['first', 'Booking a first visit']] },
-      { id: 'r.times', q: 'Do you have any rules about when it may contact clients?', hint: 'Three short parts. Pick what applies.', multi: true, unsure: true, groups: [
-        ['Time of day, when it writes first (pick one)', [['open', 'Only during opening hours'], ['day', 'Daytime and early evening, not at night'], ['any', 'Any time of day']], true],
-        ['When should it not contact clients? (pick any)', [['weekend', 'Not on weekends'], ['holiday', 'Not on holidays'], ['busy', 'Not when the shop is busiest']]],
-        ['When a client writes first (pick one)', [['reply', 'Reply to clients at any hour'], ['wait', 'Reply to clients only during those hours too']], true]] },
       { id: 'r.skip', q: 'Who should it leave alone?', hint: 'Clients who opted out, and clients whose pets have passed away, are always left out. Pick any others.', multi: true, none: 'Nobody else', opts: [['complaint', 'Clients with an open complaint'], ['noshow', 'Clients who often don’t show up'], ['hard', 'Dogs that are hard to handle'], ['mass', 'Clients who just got a text campaign'], ['list', 'A list I keep myself']] }
     ]
   },
@@ -252,6 +625,21 @@ const CONTENT = {
     ]
   },
 
+  ai: {
+    title: 'Asking the AI for help', lede: 'You can also ask the agent a question in plain words, like you would ask a manager. It answers from your shop’s own data.',
+    qs: [
+      { id: 'aiWhen', q: 'When would you ask the AI for help?', multi: true, none: 'I would not ask it anything', unsure: true, groups: [
+        ['When I want to understand my numbers', [['drop', 'Sales or visits went down and I want to know why'], ['past', 'I want to compare with last month or last year'], ['peers', 'I want to know how I compare with similar shops'], ['source', 'I want to know where my new clients come from'], ['best', 'I want to know which clients come most often, and which ones I am losing'], ['addon', 'I want ideas to earn more from each visit']]],
+        ['When I want to fill the calendar', [['quiet', 'A quiet week is coming and I want to fill it'], ['gap', 'Someone cancelled late and I want to fill the spot'], ['today', 'I want to know who to contact today'], ['find', 'I want a list of a certain kind of client, such as big dogs I have not seen since summer']]],
+        ['When I am deciding or planning', [['offer', 'I am thinking about an offer or a campaign and want to know if it is worth it'], ['worked', 'I ran a campaign and want to know if it worked'], ['plan', 'I am planning the next month, season or holiday'], ['idea', 'I have an idea and want it turned into a workflow']]],
+        ['When I need something written', [['msg', 'I need a text or email to my clients'], ['review', 'A client complained or left a bad review and I need a reply'], ['tricky', 'A client sent a message I am not sure how to answer'], ['post', 'I need a post or announcement for the shop']]],
+        ['When I want to check on the agent', [['did', 'I want to know what it did today or this week'], ['whyc', 'I want to know why it contacted a client, or why it didn’t'], ['flow', 'I want to know how a workflow is doing'], ['change', 'I want to change how a workflow works just by telling it']]]] },
+      { id: 'aiWhere', q: 'Where would you want to ask?', multi: true, unsure: true, opts: [['moego', 'In MoeGo on the computer'], ['app', 'In the MoeGo app on my phone'], ['text', 'By texting it'], ['voice', 'By talking to it out loud']] },
+      { id: 'aiBack', q: 'What do you want back when you ask?', multi: true, unsure: true, opts: [['short', 'A short answer'], ['list', 'A list I can act on'], ['draft', 'A draft I can check and send'], ['do', 'It does it for me and tells me after'], ['how', 'The numbers behind the answer']] },
+      { id: 'aiLast', text: true, q: 'What is the last question about your business you wished you could just ask someone? (optional)' }
+    ]
+  },
+
   last: { title: 'Two last questions', lede: 'A few words are enough.', qs: [['one', 'If the agent could do only one thing for you next month, what should it be?'], ['worry', 'What would make you switch it off?']] },
   summary: { title: 'Your answers', lede: 'Thank you, Nick. Check them here and change anything you like. Nothing has been sent to us. Use Copy answers or Download to keep them or share them.', file: 'Growth Agent survey: Liberty Dog Spa', fileName: 'growth-agent-survey-answers.txt' }
 };
@@ -261,7 +649,7 @@ const CONTENT = {
   const C = CONTENT, U = C.ui, KEY = 'nick-growth-survey-v1-' + document.documentElement.lang;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, own: [] });   // a = choices · t = typed text · own = ids of the workflows he added
+  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, own: [], set: null, sets: {} });   // a = choices · t = typed text · own = ids of the workflows he added
   let S = blank(), canSave = true, msg = '', asking = false;
   try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.a && x.rank) S = { ...blank(), ...x }; } catch (e) {}
   // Older drafts had one "other" workflow. It becomes the first added one.
@@ -280,14 +668,14 @@ const CONTENT = {
   const ownHas = n => txt(`own.${n}.what`) || txt(`own.${n}.when`);
   const ownFilled = () => ownOn().filter(ownHas);
   const ownName = n => C.flows.ownTitle.replace('{n}', S.own.indexOf(n) + 1);
-  const steps = () => ['intro', 'goals', 'rank', 'flows', ...picked(), ...(got('flows').some(id => !lone(id)) || ownFilled().length ? ['rules'] : []), 'monitor', 'short', 'long', 'last', 'summary'];
-  const partOf = id => ({ intro: -1, goals: 0, rank: 1, flows: 2, rules: 2, monitor: 3, short: 4, long: 4, last: 5, summary: 5 }[id] ?? 2);
+  const steps = () => ['intro', 'goals', 'rank', 'flows', ...picked().flatMap(id => SETS[id] ? [id, id + 'Set', id + 'Set2', id + 'Set3'] : [id]), ...(got('flows').some(id => !lone(id)) || ownFilled().length ? ['rules'] : []), 'monitor', 'short', 'long', 'ai', 'last', 'summary'];
+  const partOf = id => ({ intro: -1, goals: 0, rank: 1, flows: 2, rules: 2, monitor: 3, short: 4, long: 4, ai: 4, last: 5, summary: 5 }[id] ?? 2);
   const go = id => { S.at = id; asking = false; msg = ''; save(); draw(); scrollTo(0, 0); $('#main').focus({ preventScroll: true }); };
   const move = d => { const s = steps(); go(s[Math.max(0, Math.min(s.length - 1, s.indexOf(S.at) + d))]); };
 
   // Every choice question offers "Other" with a text box, unless it says other: false or has its own add button.
   const hasOther = q => q.other !== false && !q.adds;
-  const optsOf = q => [...(q.opts || q.groups.flatMap(g => g[1])), ...(q.none ? [['none', q.none]] : []), ...(q.unsure ? [['unsure', q.unsure === true ? U.unsure : q.unsure]] : []), ...(hasOther(q) ? [['other', U.other]] : [])];
+  const optsOf = q => [...(q.opts || q.groups.flatMap(g => g[1])), ...(q.none ? [['none', q.none]] : []), ...(q.unsure ? [['unsure', q.unsure === true ? U.unsure : q.unsure]] : []), ...(hasOther(q) ? [['other', q.otherLabel || U.other]] : [])];
   // In a group marked `true`, only one option can be picked at a time.
   const solo = (q, id) => ((q.groups || []).find(g => g[2] && g[1].some(o => o[0] === id)) || [])[1];
   const lone = id => id === 'none' || id === 'unsure';
@@ -298,28 +686,155 @@ const CONTENT = {
   const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
   const optBtn = (q, o) => {
     const on = got(q.id).includes(o[0]), full = q.max && !on && !lone(o[0]) && got(q.id).length >= q.max;
-    return `<button type="button" class="opt" role="${q.multi && !solo(q, o[0]) ? 'checkbox' : 'radio'}" aria-checked="${on}" data-q="${q.id}" data-o="${o[0]}" ${full ? 'disabled' : ''}><span class="mark"></span><span><b>${esc(o[1])}</b>${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`;
+    return `<button type="button" class="opt" role="${q.multi && !solo(q, o[0]) ? 'checkbox' : 'radio'}" aria-checked="${on}" data-q="${q.id}" data-o="${o[0]}" ${full ? 'disabled' : ''}><span class="mark"></span><span><b>${q.order && on && !lone(o[0]) && o[0] !== 'other' ? got(q.id).indexOf(o[0]) + 1 + '. ' : ''}${esc(o[1])}</b>${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`;
   };
   const ownView = () => ownOn().map(n => `<div class="box own" role="group" aria-label="${esc(ownName(n))}"><div class="sumh"><b>${esc(ownName(n))}</b><button type="button" class="link" data-w="out" data-id="${n}" aria-label="${esc(U.remove + U.colon + ownName(n))}">${esc(U.remove)}</button></div>${C.flows.own.map(o => area(`own.${n}.${o[0]}`, o[1], o[2])).join('')}</div>`).join('')
     + `<button type="button" class="btn more" data-w="add">${esc(C.flows.ownAdd)}</button>` + (!ownOn().length && S.own.some(ownHas) ? `<p class="hint">${esc(C.flows.ownKept)}</p>` : '');
   // A question with `info` opens follow-ups under each channel he picks. Unpicking hides them but keeps the answers.
   const subs = (q, ch) => [...(q.kinds[ch] ? [{ ...q.kinds[ch], id: `${q.id}.${ch}.kind` }] : []), { ...q.info, id: `${q.id}.${ch}.info` }];
-  const otherBox = q => got(q.id).includes('other') ? `<input type="text" data-t="${q.id}.other" aria-label="${esc(U.otherPh)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t[q.id + '.other'])}">` : '';
-  const channel = (q, o) => optBtn(q, o) + (got(q.id).includes(o[0]) ? `<div class="det">${o[0] === 'other' ? otherBox(q) : ''}${subs(q, o[0]).map(s => `<p>${esc(s.q)}</p><div class="chips" role="group" aria-label="${esc(o[1] + U.colon + s.q)}">${optsOf(s).map(x => optBtn(s, x)).join('')}</div>${otherBox(s)}`).join('')}</div>` : '');
+  const otherBox = q => got(q.id).includes('other') ? q.long ? area(q.id + '.other', '', U.otherPh) : `<input type="text" data-t="${q.id}.other" aria-label="${esc(U.otherPh)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t[q.id + '.other'])}">` : '';
+  const channel = (q, o) => optBtn(q, o) + (got(q.id).includes(o[0]) && !lone(o[0]) ? `<div class="det">${o[0] === 'other' ? otherBox(q) : ''}${subs(q, o[0]).map(s => `<p>${esc(s.q)}</p><div class="chips" role="group" aria-label="${esc(o[1] + U.colon + s.q)}">${optsOf(s).map(x => optBtn(s, x)).join('')}</div>${otherBox(s)}`).join('')}</div>` : '');
+  // A question with `why` opens a one-line "why" box under each option he picks.
+  const whyOpt = (q, o) => optBtn(q, o) + (got(q.id).includes(o[0]) && !lone(o[0]) ? `<div class="det">${o[0] === 'other' ? otherBox(q) : ''}<input type="text" data-t="${q.id}.${o[0]}.why" aria-label="${esc(o[1] + U.colon + q.why)}" placeholder="${esc(q.why)}" value="${esc(S.t[`${q.id}.${o[0]}.why`])}"></div>` : '');
   const ask = q => {
-    const wrap = list => `<div class="opts ${q.wide ? 'one' : ''}" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.q)}">${list.map(o => q.info ? channel(q, o) : optBtn(q, o)).join('')}</div>`;
+    if (q.text) return `<section class="q">${area(q.id, q.q, q.ph)}</section>`;
+    const wrap = list => `<div class="opts ${q.wide ? 'one' : ''}" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.q)}">${list.map(o => q.info ? channel(q, o) : q.why ? whyOpt(q, o) : optBtn(q, o)).join('')}</div>`;
     const all = optsOf(q), tail = all.slice((q.opts || q.groups.flatMap(g => g[1])).length);
     const hint = q.hint || (q.max ? U.upTo.replace('{n}', q.max) : q.multi ? U.many : '');
     return `<section class="q"><h2>${esc(q.q)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
       ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
-      ${hasOther(q) && !q.info ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
+      ${hasOther(q) && !q.info && !q.why ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
   };
   Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], hint: C.now.hint, multi: true, none: C.now.none, unsure: C.now.unsure, last: true,
     opts: s.now[1].split(' ').map(o => [o, C.now.opts[o]]) }));
-  Object.entries(C.settings).forEach(([id, s]) => s.qs.push({ id: id + '.adjust', q: C.adjust.q, hint: C.adjust.hint, multi: true, none: C.adjust.none, unsure: C.now.unsure,
+  Object.entries(C.settings).filter(([, s]) => s.adjust).forEach(([id, s]) => s.qs.push({ id: id + '.adjust', q: C.adjust.q, hint: C.adjust.hint, multi: true, none: C.adjust.none, unsure: C.now.unsure,
     opts: s.adjust.split(' ').map(o => [o, C.adjust.opts[o]]) }));
   const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
-  [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs].forEach(reg);
+  [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs, ...C.ai.qs.filter(q => !q.text)].forEach(reg);
+  // New lead follow-up has one more screen (C.set): a working copy of the demo's settings screen, then one question on what is missing.
+  // S.set = what he set there (made on first use, from the demo's starting values). A step: side '' = the first contact, 's' = on the "No reply" lane, 'r' = on "Replied, not booked".
+  // The same three screens serve every workflow in SETS: lead = C.set, the others = C.set with C.sets.base and their own content laid over it. W = the workflow on screen, B = its content.
+  const mix = (a, b) => [a, b].every(x => x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, k in b ? mix(a[k], b[k]) : a[k]])) : b;
+  const SETS = { lead: C.set, ...Object.fromEntries(Object.entries(C.sets).filter(([w]) => w !== 'base').map(([w, o]) => [w, mix(mix(C.set, C.sets.base), o)])) };
+  let B = C.set, W = 'lead';
+  const use = w => { if (w !== W) { ui.sel = 'who'; ui.edit = null; } W = w; B = SETS[w]; };
+  const setOf = at => (/^(\w+?)Set\d?$/.exec(at) || [])[1];   // 'rebookSet2' -> 'rebook'
+  const subOf = id => C.flows.subOne.replace('{i}', picked().indexOf(id) + 1).replace('{n}', picked().length);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? m);
+  const stepDef = (id, side) => ({ id, side, by: '', d: '', h: '', m: '', off: '', usd: '', pct: '', add: '', good: '', reply: '', rd: '', rby: '', say: '', msg: '' });   // nothing starts set: he picks everything himself.   // reply, rd, rby: what it does when they reply but don't book (follow up after rd days by rby, pass to the team, or stop)
+  const defSet = () => ({ age: '', talked: [], last: [], from: [], pace: '', book: 'book', nid: 20, v: 4,   // pace: '' = not set, 'no' = no limit, or a number
+    steps: [stepDef(1, ''), stepDef(13, 's')] });   // one follow-up step: he adds the rest. "Replied, not booked" is no lane any more: it is a setting of each step. v: a saved setup from an older starting flow is dropped
+  const G = () => { let g = W === 'lead' ? S.set : S.sets[W]; if (!g || g.v !== 4) { g = defSet(); if (W === 'lead') S.set = g; else S.sets[W] = g; } ['from', 'last', ...B.who.groups.map(x => x[0])].forEach(k => { if (g[k] == null) g[k] = k === 'age' ? '' : []; }); return g; };   // `from` and `last` were added later: older saved drafts get it here
+  const ui = { sel: 'who', edit: null };
+  const lane = (g, side) => g.steps.filter(x => x.side === side);
+  const live = g => g.steps.filter(x => !x.side || g.steps[0].by !== 'team');      // passed to the team first: nothing follows
+  const waitOf = x => +x.d * 1440 + +x.h * 60 + +x.m;
+  const waitSay = x => ['d', 'h', 'm'].filter(k => x[k]).map(k => fill(B.unit[k][x[k] === 1 ? 0 : 1], { n: x[k] })).join(B.unitSep);
+  const whenSay = (g, x) => { const w = waitOf(x), W = B.when;
+    if (![x.d, x.h, x.m].some(v => v !== '')) return '';   // no time set yet
+    if (!x.side) return [!w ? W.now : fill(w < 1440 ? W.within : W.after, { t: waitSay(x) }), ...(+g.pace ? [fill(B.paceSay, { n: g.pace })] : [])].join(B.dot);
+    return lane(g, x.side).indexOf(x) ? fill(W[x.side === 's' ? 'still' : 'again'], { t: w ? fill(W.afterLow, { t: waitSay(x) }) : W.nowLow }) : w ? fill(W.after, { t: waitSay(x) }) : W.now; };
+  const offerSay = x => (!x.off || x.off === 'none' || x.by === 'team' ? '' : fill(B.offer[x.off], { n: x[x.off] }));
+  const whoSay = g => B.who.groups.map(([k, , opts]) => opts.filter(o => (k === 'age' ? [g.age] : g[k]).includes(o[0])).map(o => o[2] || o[1]).join(B.or)).filter(Boolean).join(B.dot);
+  const ICO = { who: '<circle cx="8" cy="5.2" r="2.5"/><path d="M3.2 13.4c.5-2.7 2.4-4.2 4.8-4.2s4.3 1.5 4.8 4.2"/>', call: '<path d="M4 2.5h2l1 2.8-1.3 1a6.5 6.5 0 0 0 4 4l1-1.3 2.8 1v2c0 .8-.7 1.5-1.5 1.4A10.5 10.5 0 0 1 2.6 4c-.1-.8.6-1.5 1.4-1.5z"/>', text: '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>', email: '<path d="M2 4h12v8.5H2zM2 4.5l6 4.5 6-4.5"/>',
+    team: '<circle cx="6" cy="5.4" r="2.1"/><path d="M2 12.8c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5M10.4 3.5a2.1 2.1 0 0 1 0 3.9M11.6 9.6c1.3.5 2.1 1.6 2.4 3.2"/>', act: '<path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/>' };
+  ICO.day = '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3"/>';
+  // The first link of the flow, for workflows that start from a date or an event: what he chose for `B.start` in step 3, and the daily limit.
+  const startSay = g => { const r = B.start && Object.values(B.do.ctl.who).flat().find(y => y[0] === B.start); return r ? [(r[3].find(c => c[0] === extVal(g, r)) || [])[1], +g.pace ? fill(B.paceSay, { n: g.pace }) : ''].filter(Boolean).join(B.dot) : ''; };
+  const ico = k => `<svg viewBox="0 0 16 16" aria-hidden="true">${ICO[k]}</svg>`;
+  // The flow on the left
+  const card = (key, k, title, line, trg) => `<button type="button" class="bk-b ${trg ? 'trg' : ''} ${ui.sel == key ? 'sel' : ''}" data-k="sel:${key}" aria-pressed="${ui.sel == key}"><span class="bk-ico">${ico(k)}</span><span><b>${esc(title)}</b>${line ? `<small>${esc(line)}</small>` : ''}</span></button>`;
+  const flowHtml = () => { const g = G(), root = g.steps[0];
+    const act = x => card(x.id, x.by || 'act', B.way[x.by] || B.act.type, [x.by === 'team' ? B.quiet[x.side ? 'then' : 'first'] : '', offerSay(x)].filter(Boolean).join(B.dot));
+    const road = side => { const l = lane(g, side), last = l.at(-1);
+      // One line down: only "no reply" leads on to the next step, so each link says "No reply" and, once he set it, after how long.
+      const link = x => [B.lane[side], [x.d, x.h, x.m].some(v => v !== '') ? (waitOf(x) ? fill(B.when.afterLow, { t: waitSay(x) }) : B.when.nowLow) : ''].filter(Boolean).join(B.dot);
+      return `<div>${l.map(x => `<p class="bk-w">${esc(link(x))}</p>${act(x)}`).join('')}<div class="bk-fin">${last && last.by === 'team' ? '' : `<button type="button" class="bk-plus" data-k="add:${side}" aria-label="${esc(B.lane[side] + U.colon + B.next)}">${esc(B.next)}</button>`}<span class="bk-end">${esc(B.end)}</span></div></div>`; };
+    return card('who', B.who.ico || 'who', B.who.type, whoSay(g), 1) + `<p class="bk-w">${esc(whenSay(g, root) || startSay(g))}</p>` + act(root) + (root.by === 'team' ? `<div class="bk-fin"><span class="bk-end">${esc(B.end)}</span></div>` : road('s')); };
+  const kindOf = (g, x) => !x.side ? 'first' : x.side === 'r' ? 'r' : lane(g, 's').indexOf(x) ? 'last' : 's';
+  const offerText = x => !x.off || x.off === 'none' ? '' : fill(B.msg.offer[x.off], { n: x[x.off], good: x.good });
+  const egText = (g, x) => { const M = B.msg, kind = kindOf(g, x);
+    return fill(M.wrap[x.by], { subj: M.body[kind][0], body: M.body[kind][1], offer: offerText(x), why: M.why[kind] || M.why.s, close: !x.side ? M.close[x.by === 'call' ? 'call' : 'text'][g.book] : M.later[x.by] || '' }); };
+  // One of the four sample messages, as it would read for this step: with the email subject, the offer and the opt-out line where they apply.
+  const sayText = (g, x, k) => { const M = B.msg, kind = kindOf(g, x);
+    return (x.by === 'email' ? fill(M.subj, { subj: M.body[kind][0] }) : '') + ((M.tpl[kind] || {})[k] ?? M.tpl.s[k]) + offerText(x) + (x.by === 'text' ? M.stop : ''); };
+  const sayHtml = (g, x) => { const M = B.msg, team = x.by === 'team',
+    opt = (k, label, text) => `<button type="button" class="opt" role="radio" aria-checked="${x.say === k}" data-k="say:${x.id}:${k}"><span class="mark"></span><span><b>${esc(label)}</b>${text ? `<small style="white-space:pre-line">${esc(text)}</small>` : ''}</span></button>`;
+    return `<p class="set-cap"><span>${esc((M.cap[x.by] || M.cap.text) + B.dot + M.eg)}</span></p>
+      ${team ? `<div class="quote">${esc(egText(g, x))}</div>` : `<p class="hint">${esc(M.pick)}</p><div class="opts one" role="radiogroup" aria-label="${esc(M.cap[x.by])}">${M.styles.map(o => opt(o[0], o[1], sayText(g, x, o[0]))).join('')}${opt('own', M.own)}</div>
+        ${x.say === 'own' ? `<textarea data-n="${x.id}:msg" aria-label="${esc(M.own)}" placeholder="${esc(M.editHint)}">${esc(x.msg)}</textarea>` : ''}`}
+      ${!x.side && x.by === 'call' && M.miss ? `<p class="set-cap"><span>${esc(M.cap.miss + B.dot + M.eg)}</span></p><div class="quote">${esc(fill(M.miss, { offer: offerText(x) }))}</div>` : ''}`; };
+  // The settings screen comes in three steps (S.at = leadSet, leadSet2, leadSet3). 1: only the Leads card is live, he picks what he wants to customize about leads. 2: the same for an action. 3: the whole flow, where each card shows working controls for what he picked.
+  // Picks are ordinary answers, 'lead.cust.who' and 'lead.cust.act', with a why under each. In step 3, a pick with no control of its own gets a one-line box: S.t['lead.do.<card>.<pick>'].
+  const custQ = key => { const o = B.cust.opts[key]; return { id: `${W}.cust.${key}`, q: B.cust.qs[key], multi: true, wide: true, why: B.cust.why, none: B.cust.none, otherLabel: B.cust.other, opts: typeof o === 'string' ? o.split(' ').map(id => [id, B.cust.lab[id]]) : o }; };
+  Object.keys(SETS).forEach(w => { use(w); ['who', 'lim', 'act'].forEach(k => reg(custQ(k))); }); use('lead');
+  const pickedOf = key => { const all = [key, ...(key === 'who' ? ['lim'] : [])].flatMap(k => custQ(k).opts.map(o => o[0])), at = id => (all.indexOf(id) + 1 || 99);   // in the order of the lists, not the order he clicked
+    return [...new Set([...got(`${W}.cust.${key}`), ...(key === 'who' ? got(W + '.cust.lim').filter(id => id !== 'other') : [])])].filter(id => !lone(id)).sort((a, b) => at(a) - at(b)); };   // the Leads card has two questions: filters (who) and limits (lim)
+  const cardName = (g, x) => !x ? B.who.type : (x.side ? fill(B.sum.step, { lane: B.lane[x.side], i: lane(g, x.side).indexOf(x) + 1 }) : B.sum.first) + (x.by ? B.dot + B.way[x.by] : '');
+  const custAsk = q => `<p class="bk-q">${esc(q.q)}</p><p class="hint">${esc(B.cust.hint)}</p><div class="opts one" role="group" aria-label="${esc(q.q)}">${optsOf(q).map(o => whyOpt(q, o)).join('')}</div>`;
+  const custPane = key => `<h3 class="bk-h">${esc(key === 'who' ? B.who.type : B.act.type)}</h3>${custAsk(custQ(key))}${key === 'who' ? custAsk(custQ('lim')) : ''}`;
+  // Steps 1 and 2: the flow as a skeleton. Step 1 lights up the Leads card only; step 2 shows every step as a plain "Action".
+  const skel = n => { const box = (k, t, line, cls) => `<div class="bk-b ${cls}"><span class="bk-ico">${ico(k)}</span><span><b>${esc(t)}</b>${line ? `<small>${esc(line)}</small>` : ''}</span></div>`,
+      act = on => n === 2 ? box('act', B.act.type, on ? B.act.line : '', on ? 'sel' : '') : '<div class="bk-b ghost"></div>', gap = '<p class="bk-w">&nbsp;</p>';
+    return box(B.who.ico || 'who', B.who.type, '', n === 1 ? 'trg sel' : 'trg dim') + gap + act(1) + `<div class="${n === 1 ? 'bk-dim' : ''}">${(`<p class="bk-w">${esc(B.lane.s)}</p>` + act(0)).repeat(2)}</div>`; };
+  // Step 3: working controls, only for what he picked.
+  const seg = (opts, now, act) => `<span class="tags">${opts.map(o => `<button type="button" class="${now === o[0] ? 'on' : ''}" data-k="${act}:${o[0]}" aria-pressed="${now === o[0]}">${esc(o[1])}</button>`).join('')}</span>`;
+  const row = (label, body, small, sub) => `<div class="set-row ${sub ? 'sub' : ''}"><span class="set-l">${esc(label)}${small ? `<small>${esc(small)}</small>` : ''}</span>${body}</div>`;
+  const num = (key, v, label, min) => `<label><input type="number" class="amt" min="${min}" step="1" data-n="${key}" value="${esc(v)}" aria-label="${esc(label)}">${esc(label)}</label>`;
+  const say1 = (card, q, id) => `<label class="f">${esc(labelOf(q, id))}<input type="text" data-t="${W}.do.${card}.${id}" placeholder="${esc(B.do.phs[id] || B.do.ph)}" value="${esc(S.t[`${W}.do.${card}.${id}`])}"></label>`;
+  // A pick that is a choice (B.do.ctl): tag buttons. The value is kept on the card it belongs to, in `ext` (the Leads card: S.set.ext, a step: its own ext).
+  const extVal = (o, r) => (o.ext || {})[r[0]] ?? (r[2] ? [] : '');   // nothing starts selected
+  const extRows = (o, card, rows) => rows.map(r => row(r[1], `<span class="tags">${r[3].map(c => { const on = [].concat(extVal(o, r)).includes(c[0]); return `<button type="button" class="${on ? 'on' : ''}" data-k="ext:${card}:${r[0]}:${c[0]}" aria-pressed="${on}">${esc(c[1])}</button>`; }).join('')}</span>`)).join('');
+  const extSay = (o, rows) => rows.map(r => r[1] + U.colon + (r[3].filter(c => [].concat(extVal(o, r)).includes(c[0])).map(c => c[1]).join(U.sep) || U.blank)).join('\n');
+  const actCtl = (x, id) => (id === 'missed' && x.by !== 'call' ? null : B.do.ctl.act[id]);   // missed: calls only
+  const whoDo = g => { const q = custQ('who'), l = B.l;
+    return pickedOf('who').map(id => { const grp = B.who.groups.find(x => x[0] === id);
+      return grp ? row(grp[1], `<span class="tags">${grp[2].map(o => { const on = (id === 'age' ? [g.age] : g[id]).includes(o[0]); return `<button type="button" class="${on ? 'on' : ''}" data-k="tag:${id}:${o[0]}" aria-pressed="${on}">${esc(o[1])}</button>`; }).join('')}</span>`)
+        : id === 'pace' ? row(l.pace, `<span class="bk-when"><input type="number" class="amt" min="1" step="1" data-n="pace" value="${esc(+g.pace ? g.pace : '')}" aria-label="${esc(l.pace)}">${seg([['0', l.noLimit]], g.pace === 'no' ? '0' : '', 'pace')}</span>`, `${l.paceHint} ${+g.pace ? l.paceSome : g.pace === 'no' ? l.paceNone : ''}`) : B.do.ctl.who[id] ? extRows(g, 'who', B.do.ctl.who[id]) : say1('who', q, id); }).join('') + (got(W + '.cust.lim').includes('other') ? say1('lim', custQ('lim'), 'other') : ''); };
+  const stepDo = (g, x) => { const q = custQ('act'), l = B.l, first = !x.side, team = x.by === 'team', ways = (B.ways || (first ? ['call', 'text', 'email', 'team'] : ['text', 'call', 'email', 'team'])).map(w => [w, B.way[w]]);
+    const R = { when: () => first && B.noFirstWhen ? '' : row(l.when, `<span class="bk-when">${['d', 'h', 'm'].map(k => num(`${x.id}:${k}`, x[k], l[k], 0)).join('')}</span>`),
+      how: () => row(l.how, seg(ways, x.by, 'how:' + x.id)),
+      offer: () => team ? '' : row(l.offer, seg(B.offers, x.off, 'off:' + x.id)) + (!x.off || x.off === 'none' ? '' : row(x.off === 'add' ? l.which : l.amount, x.off === 'add' ? `<input type="text" class="amt" maxlength="40" data-n="${x.id}:add" value="${esc(x.add)}" aria-label="${esc(l.which)}">` : `<span class="bk-when">${x.off === 'usd' ? '$' : ''}<input type="number" class="amt" min="1" step="1" data-n="${x.id}:${x.off}" value="${esc(x[x.off])}" aria-label="${esc(l.amount)}">${x.off === 'pct' ? '%' : ''}</span>`, '', 1) + (B.goods.length ? row(l.good, seg(B.goods, x.good, 'good:' + x.id), '', 1) : '')),
+      reply: () => team ? '' : row(l.reply, seg(B.replies, x.reply, 'reply:' + x.id)) + (x.reply === 'follow' ? row(l.replyAfter, `<span class="bk-when">${num(`${x.id}:rd`, x.rd, l.d, 0)}</span>`, '', 1) + row(l.how, seg(['text', 'call', 'email'].map(w => [w, B.way[w]]), x.rby, 'rby:' + x.id), '', 1) : ''),
+      msg: () => `<div id="bkSay">${sayHtml(g, x)}</div>`, missed: () => actCtl(x, 'missed') ? extRows(x, x.id, actCtl(x, 'missed')) : '', steps: () => `<p class="hint">${esc(B.do.steps)}</p>` };
+    return pickedOf('act').map(id => R[id] ? R[id]() : B.do.ctl.act[id] ? (actCtl(x, id) ? extRows(x, x.id, actCtl(x, id)) : '') : say1(x.id, q, id)).join(''); };
+  const doPane = (g, x) => { const body = x ? stepDo(g, x) : whoDo(g);
+    return `<h3 class="bk-h">${esc(cardName(g, x))}</h3><p class="hint">${esc(body ? B.do.hint : B.do.empty)}</p>${body}${x && x.side ? `<button type="button" class="btn sm" data-k="cut:${x.id}">${esc(B.l.cut)}</button>` : ''}`; };
+  const paneOf = g => live(g).find(x => x.id == ui.sel);
+  function setAct(k) {
+    const g = G(), [a, p, q, r] = k.split(':'), x = g.steps.find(s => s.id == p);
+    ({ sel: () => { ui.sel = p; ui.edit = null; },
+      tag: () => { if (p === 'age') g.age = q; else g[p] = g[p].includes(q) ? g[p].filter(y => y !== q) : [...g[p], q]; },
+      ext: () => { const o = x || g, d = Object.values(B.do.ctl[x ? 'act' : 'who']).flat().find(y => y[0] === q), v = extVal(o, d); o.ext = { ...o.ext, [q]: d[2] ? (v.includes(r) ? v.filter(y => y !== r) : [...v, r]) : r }; },
+      pace: () => { g.pace = g.pace === 'no' ? '' : 'no'; }, how: () => { x.by = q; }, off: () => { x.off = q; }, good: () => { x.good = q; }, reply: () => { x.reply = q; }, rby: () => { x.rby = q; },
+      say: () => { x.say = x.say === q ? '' : q; },
+      add: () => { const s = stepDef(++g.nid, p, 'text', p === 's' ? 7 : 2, p === 's' ? 'same' : 'end'); g.steps.push(s); ui.sel = s.id; ui.edit = null; },
+      cut: () => { g.steps = g.steps.filter(s => s !== x); ui.sel = 1; ui.edit = null; } })[a]();
+  }
+  // Typed values (numbers, an add-on, his own wording): kept at once, and only the flow and the example are drawn again, so the box keeps the cursor.
+  function setType(key, v) {
+    const g = G(), [p, k] = key.split(':'), x = g.steps.find(s => s.id == p), n = Math.max(0, Math.round(+v) || 0);
+    if (key === 'pace') g.pace = n ? String(n) : '';
+    else if ('dhm'.includes(k) || k === 'rd') x[k] = v === '' ? '' : n;
+    else x[k] = v;
+    const col = $('.bk-col'), say = $('#bkSay'); if (col) col.innerHTML = flowHtml(); if (say && k !== 'msg' && paneOf(g)) say.innerHTML = sayHtml(g, paneOf(g));
+  }
+  // For the summary: what he picked in steps 1 and 2, with his reasons, then one row per card with how he set up those picks. Steps he added or removed are marked.
+  function setReport() {
+    const g = G(), Q = B.sum, M = B.msg, was = defSet(), isNew = x => !was.steps.some(s => s.id === x.id), lab = (opts, v) => (opts.find(o => o[0] === v) || [])[1];
+    const why = key => { const q = custQ(key); return [q.q, got(q.id).map(id => labelOf(q, id) + (!lone(id) && txt(`${q.id}.${id}.why`) ? U.colon + txt(`${q.id}.${id}.why`) : '')).filter(Boolean).join('\n')]; };
+    const said = (card, q, id) => (txt(`${W}.do.${card}.${id}`) ? labelOf(q, id) + U.colon + txt(`${W}.do.${card}.${id}`) : '');
+    const whoVal = () => pickedOf('who').map(id => { const grp = B.who.groups.find(x => x[0] === id);
+      return grp ? grp[1] + U.colon + (grp[2].filter(o => (id === 'age' ? [g.age] : g[id]).includes(o[0])).map(o => o[1]).join(U.sep) || Q.any) : id === 'pace' ? B.l.pace + U.colon + (g.pace === 'no' ? B.l.noLimit : g.pace || U.blank) : B.do.ctl.who[id] ? extSay(g, B.do.ctl.who[id]) : said('who', custQ('who'), id); }).concat(got(W + '.cust.lim').includes('other') ? said('lim', custQ('lim'), 'other') : '').filter(Boolean).join('\n');
+    const stepVal = x => { const q = custQ('act'), team = x.by === 'team', V = { when: () => '', how: () => '', steps: () => '',
+        offer: () => team || !x.off ? '' : x.off === 'none' ? Q.noOffer : x.good ? fill(Q.offer, { what: offerSay(x), good: lab(B.goods, x.good) }) : offerSay(x),
+        reply: () => team || !x.reply ? '' : B.l.reply + U.colon + [lab(B.replies, x.reply), ...(x.reply === 'follow' ? [x.rd === '' ? '' : fill(B.when.afterLow, { t: fill(B.unit.d[x.rd === 1 ? 0 : 1], { n: x.rd }) }), B.way[x.rby]] : [])].filter(Boolean).join(B.dot),
+        msg: () => x.say && !team ? Q.msg + U.colon + (x.say === 'own' ? x.msg || M.own : lab(M.styles, x.say)) : '',
+        missed: () => actCtl(x, 'missed') ? extSay(x, actCtl(x, 'missed')) : '' };
+      return [whenSay({ ...g, pace: '' }, x) || (x.side ? '' : startSay({ ...g, pace: '' })), ...pickedOf('act').map(id => V[id] ? V[id]() : B.do.ctl.act[id] ? (actCtl(x, id) ? extSay(x, actCtl(x, id)) : '') : said(x.id, q, id))].filter(Boolean).join('\n'); };
+    return [why('who'), why('lim'), why('act'), [B.who.type, whoVal()], ...[g.steps[0], ...lane(g, 's'), ...lane(g, 'r')].filter(x => live(g).includes(x)).map(x => [cardName(g, x) + (isNew(x) ? Q.added : ''), stepVal(x)]),
+      ...was.steps.filter(s => !g.steps.some(x => x.id === s.id)).map(s => [cardName(was, s) + Q.removed, Q.gone])];
+  }
 
   const ICON = {   // intro section icons
     flow: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
@@ -330,6 +845,10 @@ const CONTENT = {
   const rankName = id => (C.rank.items.find(x => x[0] === id) || S.rank.own.find(x => x[0] === id) || [])[1];
   const rankAll = () => [...C.rank.items, ...S.rank.own].map(x => x[0]);
 
+  const setView = n => { const g = G(); if (!paneOf(g)) ui.sel = 'who'; const x = paneOf(g);
+    const nav = `<ol class="bk-steps" aria-label="${esc(B.navLabel)}">${B.nav.map((s, i) => `<li><button type="button" class="${i + 1 === n ? 'now' : i + 1 < n ? 'done' : ''}" data-go="${W}Set${i ? i + 1 : ''}" ${i + 1 === n ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></button></li>`).join('')}</ol>`;
+    return `${head({ ...C.set.stages[n - 1], ...B.stages[n - 1] }, subOf(W))}${nav}<section class="bk" aria-label="${esc(C.settings[W].title)}"><div class="bk-head"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON.flow}</svg></span><b>${esc(C.settings[W].title)}</b><span class="tag ex">${esc(B.model)}</span></div>
+        <div class="bk-body"><div class="bk-col">${n < 3 ? skel(n) : flowHtml()}</div><div class="bk-pane">${n < 3 ? custPane(n === 1 ? 'who' : 'act') : doPane(g, x)}</div></div></section>${n === 3 ? `<section class="q">${area(`n.${W}.set`, B.moreNote)}</section>` : ''}`; };
   const VIEW = {
     intro: () => { const I = C.intro, ic = b => `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[b.ic]}</svg></span>`;
       return `${head(I)}<p class="status">${esc(I.status)}</p><nav class="glance">${I.boxes.map((b, i) => `<a href="#what${i}">${ic(b)}<span>${esc(b.k)}</span></a>`).join('')}</nav>${I.boxes.map((b, i) => `<section class="box what" id="what${i}"><div class="wh">${ic(b)}<h2>${esc(b.h)}</h2></div><ul class="rows">${b.li.map(l => `<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul>${b.chat ? `<div class="chat"><span class="tag ex">${esc(U.example)}</span>${b.chat.map(m => `<p class="${m[0]}">${esc(m[1])}</p>`).join('')}</div>` : ''}</section>`).join('')}<p class="lede">${esc(I.end)}</p>`; },
@@ -347,6 +866,7 @@ const CONTENT = {
     rules: () => head(C.rules, C.flows.subAll) + C.rules.qs.map(ask).join('') + `<section class="q">${area('teach', C.rules.teach)}</section>`,
     monitor: () => head(C.monitor) + ask(C.monitor.watch) + (topQ().opts.length > 1 ? ask(topQ()) : '') + C.monitor.qs.map(ask).join(''),
     short: () => insights('short'), long: () => insights('long'),
+    ai: () => head(C.ai) + C.ai.qs.map(ask).join(''),
     last: () => head(C.last) + `<section class="q">${C.last.qs.map(q => area(q[0], q[1])).join('')}</section>`,
     summary: () => `${head(C.summary)}<div class="acts"><button type="button" class="btn pri" data-x="copy">${esc(U.copy)}</button><button type="button" class="btn" data-x="save">${esc(U.download)}</button><span role="status">${esc(msg)}</span></div>
       ${report().map(s => `<section class="box sum"><div class="sumh"><h2>${esc(s.title)}</h2><button type="button" class="link" data-go="${s.at}" aria-label="${esc(U.change + U.colon + s.title)}">${esc(U.change)}</button></div><dl>${s.rows.map(r => `<dt>${esc(r[0])}</dt><dd class="${r[1] ? '' : 'no'}">${esc(r[1] || U.blank)}</dd>`).join('')}</dl></section>`).join('')}
@@ -363,7 +883,7 @@ const CONTENT = {
     // One line per channel: "Social media (Instagram, TikTok): Client name, Phone"
     const names = q => optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => o[0] === 'other' && txt(q.id + '.other') || o[1]);
     const line = (q, o) => { const s = subs(q, o[0]), kinds = s[1] ? names(s[0]).join(U.sep) : ''; return (o[0] === 'other' && txt(q.id + '.other') || o[1]) + (kinds && U.paren.replace('{x}', () => kinds)) + U.colon + (names(s.at(-1)).join(U.sep) || U.blank); };
-    const row = q => q.info ? [q.q, optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => line(q, o)).join('\n')] : [q.q, got(q.id).map(id => labelOf(q, id)).filter(Boolean).join('\n')];
+    const row = q => q.text ? [q.q, txt(q.id)] : q.why ? [q.q, got(q.id).map(id => labelOf(q, id) + (!lone(id) && txt(`${q.id}.${id}.why`) ? U.colon + txt(`${q.id}.${id}.why`) : '')).filter(Boolean).join('\n')] : q.info ? [q.q, optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => lone(o[0]) ? o[1] : line(q, o)).join('\n')] : [q.q, got(q.id).map((id, i) => (q.order && !lone(id) ? i + 1 + '. ' : '') + labelOf(q, id)).filter(Boolean).join('\n')];
     const R = S.rank, out = [];
     out.push({ at: 'goals', title: C.goals.title, rows: [...C.goals.qs.map(row), [C.goals.good, txt('good')]] });
     const left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id));
@@ -372,10 +892,12 @@ const CONTENT = {
       ...(R.order.length ? [[C.rank.tried.replace('{x}', rankName(R.order[0])), txt('tried')]] : [])] });
     out.push({ at: 'flows', title: C.flows.title, rows: [...(got('flows').length || !ownFilled().length ? [row(C.flows)] : []),
       ...ownFilled().flatMap(n => [[ownName(n), txt(`own.${n}.what`)], ...(txt(`own.${n}.when`) ? [[C.flows.own[1][1], txt(`own.${n}.when`)]] : [])])] });
-    picked().forEach(id => out.push({ at: id, title: C.settings[id].title, rows: [...C.settings[id].qs.flatMap(q => [row(q), ...(q.last ? [[C.now.last, txt(q.id + '.last')]] : [])]), [U.more, txt('n.' + id)]] }));
+    picked().forEach(id => { out.push({ at: id, title: C.settings[id].title, rows: [...C.settings[id].qs.flatMap(q => [row(q), ...(q.last ? [[C.now.last, txt(q.id + '.last')]] : [])]), [U.more, txt('n.' + id)]] });
+      if (SETS[id]) { const was = W; use(id); out.push({ at: id + 'Set', title: B.title, rows: [...setReport(), [B.moreNote, txt(`n.${id}.set`)]] }); use(was); } });
     if (steps().includes('rules')) out.push({ at: 'rules', title: C.rules.title, rows: [...C.rules.qs.map(row), [C.rules.teach, txt('teach')]] });
     out.push({ at: 'monitor', title: C.monitor.title, rows: [row(C.monitor.watch), ...(topQ().opts.length > 1 ? [row(topQ())] : []), ...C.monitor.qs.map(row)] });
     ['short', 'long'].forEach(k => out.push({ at: k, title: C[k].title, rows: [...C[k].items.map(x => [x.t, [(U.rates.find(r => got('i.' + x.id).includes(r[0])) || [])[1], txt('c.' + x.id) && U.note + U.colon + txt('c.' + x.id)].filter(Boolean).join('\n')]), [C[k].more, txt(k + 'More')]] }));
+    out.push({ at: 'ai', title: C.ai.title, rows: C.ai.qs.map(row) });
     out.push({ at: 'last', title: C.last.title, rows: C.last.qs.map(q => [q[1], txt(q[0])]) });
     return out;
   }
@@ -383,9 +905,10 @@ const CONTENT = {
 
   function draw() {
     if (!steps().includes(S.at)) S.at = 'flows';
-    const at = S.at, p = partOf(at), f = document.activeElement, sel = f && ['q', 'o', 'r', 'w', 'id', 'i', 'x'].filter(k => f.dataset && f.dataset[k]).map(k => `[data-${k}="${f.dataset[k]}"]`).join('');
+    const at = S.at, p = partOf(at), f = document.activeElement, sel = f && ['q', 'o', 'r', 'w', 'id', 'i', 'x', 'k'].filter(k => f.dataset && f.dataset[k]).map(k => `[data-${k}="${f.dataset[k]}"]`).join('');
     $('#parts').innerHTML = p < 0 ? '' : C.parts.map((n, i) => `<li class="${i < p ? 'done' : i === p ? 'now' : ''}" ${i === p ? 'aria-current="step"' : ''}>${esc(n)}</li>`).join('');
-    $('#main').innerHTML = VIEW[at] ? VIEW[at]() : settingsView(at);
+    const sw = setOf(at); if (sw) use(sw);
+    $('#main').innerHTML = sw ? setView(+at.slice(-1) || 1) : VIEW[at] ? VIEW[at]() : settingsView(at);
     const begun = Object.keys(S.a).length || S.rank.order.length || S.own.length;
     $('#foot').innerHTML = `<div>${at === 'intro' ? '' : `<button type="button" class="btn" data-x="back">${esc(U.back)}</button>`}<span class="note">${esc(!canSave ? U.noSave : at === 'intro' ? U.time : at === 'summary' ? U.notSent : U.saved)}</span>${at === 'summary' ? '' : `<button type="button" class="btn pri" data-x="next">${esc(at === 'intro' ? (begun ? U.resume : U.start) : at === 'last' ? U.finish : U.next)}</button>`}</div>`;
     if (sel) { const el = $(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
@@ -429,12 +952,13 @@ const CONTENT = {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.x) return ACT[d.x]();
     if (d.go) return go(d.go);
+    if (d.k) { setAct(d.k); save(); draw(); if (d.k.startsWith('say:') && d.k.endsWith(':own')) { const t = $('#bkSay textarea'); if (t) t.focus(); } return; }
     if (d.q) choose(QS[d.q], d.o); else if (d.i) S.a['i.' + d.i] = got('i.' + d.i).includes(d.o) ? [] : [d.o]; else if (d.r) rank(d.r, d.id); else if (d.w) own(d.w, d.id); else return;
     save(); draw();
     if (d.w) { const t = $(d.w === 'add' ? `[data-t="own.${S.own.at(-1)}.what"]` : '[data-w=add]'); t.focus({ preventScroll: true }); if (d.w === 'add') t.scrollIntoView({ block: 'center' }); }
     if (d.o === 'other' && got(d.q).includes('other')) { const t = $(`[data-t="${d.q}.other"]`); if (t) t.focus(); }
   });
-  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (k === 'watch.other') { const b = $('[data-q=top][data-o=other] b'); if (b) b.textContent = labelOf(C.monitor.watch, 'other'); } });
+  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (e.target.dataset.n) { setType(e.target.dataset.n, e.target.value); save(); } if (k === 'watch.other') { const b = $('[data-q=top][data-o=other] b'); if (b) b.textContent = labelOf(C.monitor.watch, 'other'); } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.t === 'rankNew') { rank('own'); save(); draw(); $('[data-t=rankNew]').focus(); } });
   let drag = null;
   document.addEventListener('dragstart', e => { const r = e.target.closest && e.target.closest('[data-d]'); if (r) { drag = r.dataset.d; e.dataTransfer.setData('text/plain', drag); } });
