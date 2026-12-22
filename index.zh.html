@@ -61,12 +61,10 @@ footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align
 .row .t{flex:1;font-weight:600;color:var(--n900)}.row .n{width:26px;height:26px;border-radius:50%;background:var(--brand-d);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
 .row[draggable=true]{cursor:grab;border-color:var(--brand-line)}.row.over{box-shadow:0 -3px 0 var(--brand)}.row.over.dn{box-shadow:0 3px 0 var(--brand)}
 .empty{border:1.5px dashed var(--n400);border-radius:10px;padding:16px;margin-top:8px;color:var(--n600);text-align:center}
-.btn.more{width:100%;margin-top:8px;border:1.5px dashed var(--n400);color:var(--brand-d)}.own{margin-top:8px}
+
 .add{display:flex;gap:8px;margin-top:8px}.add input{margin:0}.add .btn{flex:none}
-.ins h2{font-size:17px}.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:8px;background:var(--slate-50);color:var(--slate)}
+.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:8px;background:var(--slate-50);color:var(--slate)}
 .tag.ex{background:var(--violet-50);color:var(--violet)}
-.ins dl{margin:8px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.ins dt{color:var(--n600);font-size:13.5px}.ins dd{margin:0}
-.rate{display:flex;gap:8px}.rate .btn[aria-checked=true]{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand);color:var(--n900)}
 .sum dt{margin-top:13px;font-size:13.5px;color:var(--n600)}.sum dd{margin:1px 0 0;color:var(--n900);white-space:pre-line;overflow-wrap:anywhere}.sum dd.no{color:var(--n600);font-style:italic}
 .sumh{display:flex;justify-content:space-between;align-items:baseline}
 .acts{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
@@ -83,7 +81,7 @@ footer .note{flex:1;font-size:13px;line-height:18px;color:var(--n600);text-align
 .chat{padding:14px 190px 14px 250px;border-top:1px solid var(--n300);display:flex;flex-direction:column;align-items:flex-start;gap:6px}.chat .tag{margin:0}
 .chat p{max-width:85%;padding:7px 12px;border-radius:14px;background:var(--n200);color:var(--n900);font-size:14px;line-height:21px}
 .chat p.it{align-self:flex-end;background:var(--brand-50);border:1px solid var(--brand-line)}
-@media(max-width:640px){.glance{grid-template-columns:1fr 1fr}.box .rows li{grid-template-columns:1fr}.chat{padding:14px 0}.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}.rate{flex-wrap:wrap}}
+@media(max-width:640px){.glance{grid-template-columns:1fr 1fr}.box .rows li{grid-template-columns:1fr}.chat{padding:14px 0}.opts,.box .cols{grid-template-columns:1fr}.parts li{font-size:0}}
 /* The embedded settings screen of New lead follow-up: the flow of blocks on the left, the chosen block on the right */
 .bk{background:var(--n0);border:1px solid var(--n300);border-radius:14px;margin:26px -80px 0;overflow:hidden}
 @media(max-width:1030px){.bk{margin-inline:0}}
@@ -128,6 +126,10 @@ input[type=text].amt{width:180px;margin:0}
 .bk-foot{display:flex;gap:8px 14px;align-items:center;padding:12px 18px;border-top:1px solid var(--n300);flex-wrap:wrap}.bk-foot .hint{flex:1;margin:0}
 .bk-lim{font-weight:700;color:var(--n900)}
 .bk-pop{padding:4px 18px 8px;border-top:1px solid var(--n300)}
+/* The popup on the builder screen */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(29,33,36,.45);display:grid;place-items:center;padding:24px}
+.ov>div{background:var(--n0);border-radius:14px;padding:26px 28px;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.ov h2{font-size:21px;line-height:28px;font-weight:800;color:var(--n900)}.ov p{margin-top:10px;color:var(--n700)}.ov .btn{margin-top:20px}
 @media(max-width:760px){.bk-body{grid-template-columns:1fr}.bk-col{border-right:0;border-bottom:1px solid var(--n300)}}
 </style>
 </head>
@@ -141,13 +143,12 @@ const CONTENT = {
     other: '其他', otherPh: '写在这里', unsure: '还没想好', colon: '：', sep: '、', paren: '（{x}）', many: '可以多选。', upTo: '最多选 {n} 个。',
     up: '上移', down: '下移', add: '加入', remove: '移除', na: '不适用', putBack: '放回去', unranked: '没有排序',
     back: '返回', next: '下一步', start: '开始填写', resume: '继续填写', finish: '查看我的回答',
-    time: '大约 10 分钟，任何题都可以跳过。', saved: '已保存在这个浏览器里，任何题都可以跳过。', noSave: '这个浏览器无法保存进度，请一次填完。', notSent: '回答只存在这个浏览器里，没有发送给任何人。',
-    real: '来自你店里的数据，截至 2026 年 12 月 14 日', example: '虚构的例子', saw: '它发现', suggest: '它建议', comment: '备注（选填）', note: '备注', more: '关于这一项还有什么想说的？（选填）',
-    rates: [['need', '需要'], ['nice', '有更好'], ['no', '不需要']],
+    time: '大约 15 分钟，任何题都可以跳过。', saved: '已保存在这个浏览器里，任何题都可以跳过。', noSave: '这个浏览器无法保存进度，请一次填完。', notSent: '回答只存在这个浏览器里，没有发送给任何人。',
+    example: '虚构的例子', more: '关于这一项还有什么想说的？（选填）',
     copy: '复制回答', download: '下载', copied: '已复制。', copyFail: '复制没有成功，请用“下载”。', downloaded: '已开始下载。',
     change: '修改', blank: '未回答', restart: '清空并重新开始', sure: '这会删除你的所有回答。', yesWipe: '删除', keep: '保留'
   },
-  parts: ['目标', '困难', 'Workflow', '数据', '洞察', '完成'],
+  parts: ['目标', '困难', '新客跟进', '问 AI', '完成'],
 
   intro: {
     title: 'Nick，来看看你的 Growth Agent 能做什么',
@@ -200,39 +201,15 @@ const CONTENT = {
     items: [['found', '知道我们的新客不够多'], ['leads', '新客来问了，但没有预约'], ['slow', '回复客户消息不够及时'], ['calls', '店里忙的时候接不到电话'], ['hours', '下班后没人回复'], ['late', '常客两次到店之间隔得太久'], ['next', '客户离店时没有约好下一次'], ['stop', '客户不再来了，我们发现得太晚'], ['reach', '很多客户收不到短信或邮件'], ['time', '客户找不到合适的时间'], ['uneven', '有的日子排满，有的日子很空'], ['cancel', '临时取消和爽约留下空档'], ['staff', '美容师或场地不够'], ['desk', '前台没有时间跟进'], ['blind', '不清楚客户是在哪一步流失的'], ['plan', '我自己没时间考虑增长的事']]
   },
 
-  flows: {
-    id: 'flows', title: '哪些 workflow 对你最重要？', lede: 'Workflow 是 Agent 会持续替你做的一项工作，在 demo 里叫 Autopilot。你选中的每个 workflow，我们都会接着问一些细节。',
-    q: '选出目前对你最重要的 3 个。', multi: true, max: 3, wide: true, adds: true, none: '都不需要',
-    opts: [
-      ['lead', '新客跟进', '有新客联系了店里但还没预约。它会持续跟进，直到对方预约或拒绝。'],
-      ['rebook', '到期再预约', '有只狗该来了，但没有预约。它会带上空位邀请客户回来。'],
-      ['recurring', '固定排期邀请', '有位常客每次只约一次。它会邀请对方定下固定的预约时间。'],
-      ['winback', '流失客户召回', '有位客户比平时久得多没来了。它会单独联系对方。'],
-      ['cancel', '补上临时取消的空位', '有客户临时取消。它会把空位提供给可以提前来的客户。'],
-      ['quiet', '填满较空的日子', '接下来有一天空位很多。它会邀请那几天差不多该来的客户。'],
-      ['after', '到店后跟进和评价', '有位客户刚来过。它会问问这次感受如何，并邀请对方留下评价。'],
-      ['addon', '加项推荐', '有位客户快要到店了。它会推荐适合这只狗的加项。']],
-    ownAdd: '+ 新增一个 workflow', ownTitle: '你新增的 workflow {n}', ownKept: '你新增的 workflow 还保留着，取消勾选“都不需要”就会恢复。',
-    own: [['what', '你希望它替你做什么？', '例如：发节日问候、提醒疫苗快到期、祝狗狗生日快乐'], ['when', '它应该在什么时候启动？你现在是怎么处理的？（选填）', '']],
-    subOne: 'Workflow 设置，第 {i} 个，共 {n} 个', subAll: 'Workflow 设置'
-  },
-
-  // 每个 workflow 页面的第一题（新客跟进是第二题，见 nowAt）。各自的问法（和各自的选项列表）在 settings.*.now。
   now: {
-    opts: { auto: 'MoeGo 的自动消息会发出', desk: '客户到店时当面说', call: '打电话联系客户', text: '发短信或邮件联系客户', bulk: '群发短信或邮件', waitlist: '把空位给候补名单上的客户', social: '在社交媒体上发帖', later: '先记下来，有空时再联系', wait: '等客户自己再来联系' },
+    opts: { auto: 'MoeGo 的自动消息会发出', call: '打电话联系客户', text: '发短信或邮件联系客户', later: '先记下来，有空时再联系', wait: '等客户自己再来联系' },
     none: '通常什么都不做', unsure: '还不确定', hint: '可以多选。',
     last: '想想最近一次，你们做了什么？卡在哪里？（选填）'
   },
 
-  // 每个 workflow 页面的最后一题：哪些地方他需要能自己调整。各 workflow 的选项列表在 settings.*.adjust。
-  adjust: {
-    q: '这个 workflow 里，哪些地方你需要能自己调整？', hint: '可以多选。', none: '不需要调整，用默认的就行',
-    opts: { who: '联系哪些客户', due: '怎么判断狗该来了', lapsed: '多久没来算流失', when: '什么时候开始联系', pace: '联系几次、隔多久', channel: '用短信、电话还是邮件', words: '消息怎么说、用什么语气', slots: '提供哪些空位', gap: '建议的预约间隔', addons: '推荐哪些加项', review: '请客户去哪里写评价', offer: '要不要给优惠、给什么', book: '能不能直接帮客户约上', stop: '什么情况下停止' }
-  },
-
   settings: {
     lead: { title: '新客跟进', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。',
-      adjust: '', now: ['现在，有新客来问但没有预约时，店里会怎么做？', 'auto call text later wait'], nowAt: 2, qs: [
+      now: ['现在，有新客来问但没有预约时，店里会怎么做？', 'auto call text later wait'], nowAt: 2, qs: [
       { id: 'lead.from', q: '新客第一次联系店里并留下信息，目前是通过哪些渠道？', hint: '可以多选。选中后，再说说每个渠道一般能拿到哪些信息。', multi: true, wide: true,
         opts: [['form', '网站 intake form'], ['social', '社交媒体'], ['direct', '直接打电话、发短信或发邮件，系统里没有记录'], ['walkin', '直接到店']],
         kinds: { social: { q: '有哪些？', multi: true, opts: [['ig', 'Instagram'], ['fb', 'Facebook'], ['tt', 'TikTok']] }, direct: { q: '有哪些？', multi: true, opts: [['call', '电话'], ['text', '短信'], ['email', '邮件']] } },
@@ -241,22 +218,17 @@ const CONTENT = {
         opts: [['online', '他们自己在线预约'], ['call', '他们打电话，我们来约'], ['text', '他们发短信，我们来约'], ['email', '他们发邮件，我们来约'], ['social', '他们在社交媒体上发私信，我们来约'], ['walkin', '他们到店，我们在前台约'], ['form', '他们填网站 intake form，我们联系后约上']] },
       { id: 'lead.room', q: '如果每一位都能很快得到跟进，你觉得从哪里最有可能多争取到新客？', multi: true, max: 3, unsure: true,
         opts: [['form', '填了网站 intake form 的人'], ['online', '在线预约做到一半离开的人'], ['missed', '打来电话但我们没接到的人'], ['text', '给我们发短信或邮件的人'], ['social', '在社交媒体上给我们发私信的人'], ['walkin', '到店问了但没预约就走的人']] }] },
-    rebook: { title: '到期再预约', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。',
-      adjust: '', now: ['现在，狗该来美容了却没有预约时，店里会怎么做？', 'auto desk call text later wait'], qs: [] },
-    recurring: { title: '固定排期邀请', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。',
-      adjust: '', now: ['现在，遇到适合固定预约的常客时，店里会怎么做？', 'desk call text later wait'], qs: [] },
-    winback: { title: '流失客户召回', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。',
-      adjust: '', now: ['现在，常客不再来时，店里会怎么做？', 'call text bulk later wait'], qs: [] },
-    cancel: { title: '补上临时取消的空位', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。', adjust: '', now: ['现在，有人临时取消时，店里会怎么做？', 'waitlist call text social'], qs: [] },
-    quiet: { title: '填满较空的日子', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。', adjust: '', now: ['现在，接下来某天预约偏少时，店里会怎么做？', 'call text bulk social'], qs: [] },
-    after: { title: '到店后跟进和评价', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。', adjust: '', now: ['现在，客户到店之后，店里会怎么做？', 'auto desk call text'], qs: [] },
-    addon: { title: '加项推荐', lede: '先说说现在是怎么做的。后面三页会带你一步步把它设置好。', adjust: '', now: ['现在，某只狗适合做加项时，店里会怎么做？', 'desk call text'], qs: [] }
   },
 
   // 新客跟进多三页（`set`），都在 demo 设置页的一份副本上。1：只有新客卡片是亮的，他选关于新客想定制什么。2：对动作做同样的事。3：完整流程，他把选过的那些地方设置好。
   // 画这一页的代码在 CONTENT 之后。示例消息两种语言相同：它们是发给他的客户的，用英文。
   set: {
     title: '新客跟进：你的设置',
+    // 第一次到第 3 步（搭建屏）时出现一次的弹窗。
+    tip: { title: '现在来搭你的跟进 workflow', go: '开始搭建', p: [
+      '想象一下：你要给店里定一套跟进新客的做法。',
+      '可以是一套通用的，所有新客都用。也可以专门为某一类人设计，让这类人更容易约上：比如没接到电话的人，或者问过之后一直没人回的人。',
+      '接下来你会看到刚才你说想自己定制的所有内容。试着用它们搭一个 workflow 吧！'] },
     stages: [{ title: '新客跟进，第 1 步（共 3 步）：跟进哪些人', lede: '这是 demo 里的设置页，分三步搭起来。第一步是它要跟进的新客。请选出你希望能用来筛选他们的条件，并说说为什么。' },
       { title: '新客跟进，第 2 步（共 3 步）：它做什么', lede: '接下来是动作：它打的每一通电话、发的每一条短信或邮件。请选出你希望每个动作能自己定制的地方，并说说为什么。' },
       { title: '新客跟进，第 3 步（共 3 步）：搭出你的 workflow', lede: '这是完整的 workflow，带上了你说想定制的那些地方。点左边的方块，按你认为最适合你店的方式来设置。也可以增加或删除步骤。不会发出任何消息，你的回答保存在这个浏览器里。' }],
@@ -322,306 +294,32 @@ const CONTENT = {
     moreNote: '还有别的想改的吗？用你自己的话写。（选填）'
   },
 
-  // 另外四个 workflow 也有同样的三页。每一个都叠在 `set` 上，再叠在 `sets.base`（四个共用的部分）上：这里只写不同的地方。
-  // cust.opts 列的是 id，最常用的排前面；标签在 cust.lab 里。`start` = 第 1 步里的某个控件，它选中的值会显示在流程的第一条连线上。示例消息在两个文件里都是英文。
-  sets: {
-    base: {
-      nav: [['客户', '选出你想用来筛选客户的条件，以及它什么时候开始'], ['动作', '选出每条短信、每封邮件或每通电话里你想定制的地方'], ['你的 workflow', '用你选的这些，把整个流程设置好']],
-      act: { line: '短信、邮件、电话或交给团队' }, ways: ['text', 'email', 'call', 'team'], noFirstWhen: 1,
-      l: { pace: '每天联系的客户数', paceHint: '只算第一条消息，不算后续跟进。', paceNone: '轮到谁，谁就会收到我的消息', paceSome: '超出的人等到第二天' },
-      sum: { any: '不限' },
-      msg: { miss: '', offer: { usd: ' Book in the next {good} days and you get ${n} off Cooper’s groom.', pct: ' Book in the next {good} days and you get {n}% off Cooper’s groom.', add: ' Book in the next {good} days and you get a free {n}.' } },
-      cust: { lab: { how: '用什么方式联系：短信、邮件、电话，或交给我的团队', msg: '消息里说什么', when: '等多久再跟进', offer: '要不要带优惠，带哪一种', hours: '可以在哪些时段、哪些日子发出',
-        reply: '对方回复了但没预约时怎么办', desk: '对方回复之后由谁接着聊：AI 还是我的团队', steps: '增加、删除步骤，或调整顺序', book: '对方答应之后怎么办：它直接预约，还是由我的团队确认',
-        slots: '它提供哪些空位：哪位美容师、哪些日子、最远约到多久以后', dog: '狗的情况：体型、品种或毛的类型、年龄、性格、是否不止一只', out: '要排除的特定的人，按名字或按类型', groomer: '平时给他们做的美容师', service: '他们平时做的服务',
-        last: '距离我们上次联系过了多久', pace: '每天联系多少位客户' } },
-      do: { phs: { groomer: '哪几位美容师？', mine: '名字', time: '哪些日子或时段？' },
-        ctl: {
-          who: { service: [['service', '平时做的服务', 1, [['groom', '全套美容'], ['bath', '洗澡'], ['nails', '只剪指甲']]]],
-            last: [['lastc', '我们上次联系是多久以前', 1, [['never', '上次到店后就没联系过'], ['week', '一周以前'], ['month', '一个月以前']]]] },
-          act: { book: [['book', '对方答应之后', 0, [['ai', '它直接预约，并告诉我们'], ['hold', '它先留住时间，团队来确认'], ['team', '由我的团队预约']]]],
-            slots: [['sgroomer', '美容师', 0, [['usual', '只约平时那位'], ['any', '能做这只狗的都可以']]], ['sfirst', '先提供哪些时间', 1, [['usual', '他们平时来的日子和时段'], ['soon', '最近的空位'], ['quiet', '比较空的日子']]], ['sahead', '最远约到多久以后', 0, [['2w', '两周'], ['4w', '四周'], ['any', '不限']]]] } } }
-    },
-
-    rebook: {
-      title: '到期再预约：你的设置',
-      stages: [{ title: '到期再预约，第 1 步（共 3 步）：邀请谁，什么时候开始', lede: '这是 demo 里的设置页，分三步搭起来。第一步是它要邀请回来的客户，以及它什么时候开始。请选出你希望能用来筛选他们的条件和想自己设置的地方，并说说为什么。' },
-        { title: '到期再预约，第 2 步（共 3 步）：它做什么', lede: '接下来是动作：它发的每一条短信、每一封邮件或打的每一通电话。请选出你希望每个动作能自己定制的地方，并说说为什么。' },
-        { title: '到期再预约，第 3 步（共 3 步）：搭出你的 workflow' }],
-      who: { type: '到期的客户', groups: [
-        ['late', '过期多久', [['soon', '快到期'], ['now', '刚到期'], ['weeks', '晚了几周'], ['long', '过期很久']]],
-        ['kind', '来得多规律', [['reg', '稳定的常客'], ['some', '来过几次'], ['one', '只来过一次']]],
-        ['plan', '排除', [['standing', '已有固定预约的客户', '不含固定预约客户'], ['member', '会员', '不含会员']]]] },
-      start: 'early',
-      cust: { qs: { who: '你希望能按哪些条件筛选客户，来决定它邀请谁回来？', lim: '关于它什么时候开始，你希望能设置什么？' },
-        lab: { late: '他们过了该来的日子多久', kind: '他们来得多规律：稳定的常客，还是也包括只来过一两次的客户', plan: '他们是否已经有固定预约或会员',
-          due: '它怎么判断一只狗该来了：按这只狗自己的节奏、按美容师的建议，还是按固定间隔', early: '它在到期日之前或之后多久发第一条消息', holiday: '遇到节假日和休息日，要不要提前发', auto: '它是取代 MoeGo 的自动提醒，还是两个一起发' },
-        opts: { who: 'late kind service groomer plan last dog out', lim: 'due early pace holiday auto', act: 'how slots msg when offer book hours reply desk steps' } },
-      do: { ctl: { who: { due: [['due', '判断该来了的依据', 0, [['own', '这只狗自己的节奏'], ['advice', '美容师的建议'], ['fixed', '所有狗用同一个固定间隔']]]],
-        early: [['early', '第一条消息', 0, [['2w', '到期日前两周'], ['1w', '前一周'], ['on', '到期当天'], ['after', '过后一周']]]],
-        holiday: [['holiday', '节假日和休息日之前', 0, [['yes', '提前发'], ['no', '照常']]]],
-        auto: [['auto', 'MoeGo 的自动提醒', 0, [['replace', '由它取代'], ['both', '两个都发']]]] } } },
-      msg: { styles: [['times', '马上给出空位'], ['usual', '给出平时的美容师和日子'], ['ask', '问对方哪天方便']],
-        tpl: { first: { times: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming due for a groom. We have a couple of openings next week. Would a morning or an afternoon work better for you?', usual: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming due for a groom. Your usual groomer has Tuesday morning open, like last time. Shall we save it for Cooper?', ask: 'Hi Emma! It’s Liberty Dog Spa. It’s almost time for Cooper’s next groom. Which day would suit you? We’ll find a time.' },
-          s: { times: 'Hi Emma, it’s Liberty Dog Spa again. Just checking in about Cooper’s next groom. A couple of times are still open next week. Would one of them help?', usual: 'Hi Emma, it’s Liberty Dog Spa again. Cooper’s usual spot is still open this week. Want us to hold it?', ask: 'Hi Emma, it’s Liberty Dog Spa again. No rush at all! Whenever you’re ready for Cooper’s next groom, tell us a day and we’ll find a time.' } },
-        body: { first: ['Cooper is due for a groom', ''], s: ['A time for Cooper’s next groom', ''], last: ['A time for Cooper’s next groom', ''] },
-        why: { first: 'Due for a groom, nothing booked.', s: 'No reply to my invite.' } }
-    },
-
-    recurring: {
-      title: '固定排期邀请：你的设置',
-      stages: [{ title: '固定排期邀请，第 1 步（共 3 步）：邀请谁，什么时候问', lede: '这是 demo 里的设置页，分三步搭起来。第一步是它要邀请定下固定预约的常客，以及它什么时候问。请选出你希望能用来筛选他们的条件和想自己设置的地方，并说说为什么。' },
-        { title: '固定排期邀请，第 2 步（共 3 步）：它做什么', lede: '接下来是动作：它发的每一条短信、每一封邮件或打的每一通电话，以及它建议的排期。请选出你希望每个动作能自己定制的地方，并说说为什么。' },
-        { title: '固定排期邀请，第 3 步（共 3 步）：搭出你的 workflow' }],
-      who: { type: '常客', groups: [
-        ['steady', '来得多规律', [['very', '非常规律'], ['mostly', '比较规律'], ['few', '只来过几次']]],
-        ['since', '成为客户多久', [['year', '一年以上'], ['half', '半年以上'], ['new', '不到半年']]],
-        ['noshow', '取消或爽约', [['rare', '很少或从不'], ['some', '偶尔'], ['often', '经常']]]] },
-      start: 'moment',
-      cust: { qs: { who: '你希望能按哪些条件筛选客户，来决定邀请谁？', lim: '关于它什么时候问、怎么问，你希望能设置什么？' },
-        lab: { steady: '他们现在来得多规律：来过多少次，间隔稳不稳定', since: '他们成为客户多久了', noshow: '他们取消或爽约的频率', asked: '之前有没有问过他们并被拒绝',
-          moment: '它在什么时候问：刚到店之后、他们预约的时候，还是他们常来的日子快约满的时候', asker: '由谁先开口：AI 发消息，还是我的团队按它给的名单当面问', again: '被拒绝之后，等多久再问',
-          plan: '它建议的排期：多久一次、哪位美容师、往后约多远', keep: '哪些日子和时段可以变成固定预约', offer: '要不要提到福利或优惠，提哪一种', book: '对方答应之后怎么办：它直接把这些预约定下，还是由我的团队确认' },
-        opts: { who: 'steady since service groomer noshow asked dog out', lim: 'moment asker pace again', act: 'how plan msg keep offer when book hours reply desk steps' } },
-      do: { ctl: { who: { asked: [['asked', '之前问过吗', 1, [['never', '从没问过'], ['no', '问过，被拒绝了']]]],
-          moment: [['moment', '它什么时候问', 0, [['after', '刚到店之后'], ['book', '他们约下一次的时候'], ['full', '他们常来的日子快约满的时候']]]],
-          asker: [['asker', '由谁先开口', 0, [['ai', '它发消息问'], ['team', '我的团队按它的名单当面问']]]],
-          again: [['again', '被拒绝之后再问', 0, [['3m', '三个月后'], ['6m', '半年后'], ['year', '一年后'], ['never', '不再问']]]] },
-        act: { plan: [['gap', '多久一次', 0, [['habit', '按他们自己的习惯'], ['advice', '按美容师的建议'], ['shop', '按店里的标准']]], ['sameg', '美容师', 0, [['same', '始终同一位'], ['any', '换一位也可以']]], ['span', '往后约多远', 0, [['few', '接下来几次'], ['year', '到今年年底'], ['open', '不设结束日期']]]],
-          keep: [['keep', '固定预约可以用', 1, [['any', '任何空位'], ['quiet', '优先比较空的日子'], ['notbusy', '不占最忙的那天'], ['notprime', '不占最抢手的时段']]]] } } },
-      msg: { styles: [['same', '每次都留同一天、同一时段'], ['easy', '告诉对方以后不用再记着预约'], ['ask', '问对方想不想要']],
-        tpl: { first: { same: 'Hi Emma! It’s Liberty Dog Spa. Cooper comes in about every six weeks. Would you like us to save the same day and time for Cooper each visit? You can change any visit whenever you need.', easy: 'Hi Emma! It’s Liberty Dog Spa. Want to stop thinking about booking? We can put Cooper on a standing schedule with your usual groomer, and you’ll get a reminder before each visit.', ask: 'Hi Emma! It’s Liberty Dog Spa. Cooper is such a regular that we wondered: would a standing appointment make things easier for you? Happy to explain how it works.' },
-          s: { same: 'Hi Emma, it’s Liberty Dog Spa again. We can still save Cooper’s usual day and time for the coming visits. Shall we set it up?', easy: 'Hi Emma, it’s Liberty Dog Spa again. Just a quick note: a standing schedule for Cooper takes one reply to set up, and you can change it any time.', ask: 'Hi Emma, it’s Liberty Dog Spa again. No rush at all! If a standing appointment for Cooper sounds useful, just let us know.' } },
-        body: { first: ['A standing appointment for Cooper', ''], s: ['Cooper’s usual day and time', ''], last: ['Cooper’s usual day and time', ''] },
-        offer: { usd: ' Set it up in the next {good} days and you get ${n} off Cooper’s next groom.', pct: ' Set it up in the next {good} days and you get {n}% off Cooper’s next groom.', add: ' Set it up in the next {good} days and you get a free {n}.' },
-        why: { first: 'A regular with no standing appointment.', s: 'No reply to my invite.' } }
-    },
-
-    winback: {
-      title: '流失客户召回：你的设置',
-      stages: [{ title: '流失客户召回，第 1 步（共 3 步）：联系谁，什么时候开始', lede: '这是 demo 里的设置页，分三步搭起来。第一步是它要联系的流失客户，以及它什么时候开始。请选出你希望能用来筛选他们的条件和想自己设置的地方，并说说为什么。' },
-        { title: '流失客户召回，第 2 步（共 3 步）：它做什么', lede: '接下来是动作：它发的每一条短信、每一封邮件或打的每一通电话。请选出你希望每个动作能自己定制的地方，并说说为什么。' },
-        { title: '流失客户召回，第 3 步（共 3 步）：搭出你的 workflow' }],
-      who: { type: '流失客户', groups: [
-        ['away', '多久没来', [['bit', '比平时稍久一点'], ['twice', '大约是平时间隔的两倍'], ['half', '半年以上'], ['year', '一年以上']]],
-        ['kind', '以前是', [['reg', '稳定的常客'], ['some', '来过几次的客户'], ['one', '只来过一次的客户']]],
-        ['value', '以前的消费', [['top', '比多数人高'], ['mid', '差不多平均'], ['low', '比多数人低']]],
-        ['ended', '最后一次到店', [['fine', '没什么特别'], ['cancel', '取消或爽约'], ['complaint', '有过投诉']]]] },
-      start: 'lapsed',
-      cust: { qs: { who: '你希望能按哪些条件筛选客户，来决定它去召回谁？', lim: '关于它什么时候开始、按什么顺序联系这些人，你希望能设置什么？' },
-        lab: { away: '他们多久没来了', kind: '他们以前是哪类客户：稳定的常客，还是来过就算', value: '他们以前的消费水平', ended: '他们最后一次到店是怎么结束的：没什么特别、取消或爽约、有过投诉',
-          groomer: '平时给他们做的美容师，例如已经离职的那位', mine: '我想自己联系的客户', lapsed: '怎样算流失：按他们自己的节奏，还是超过一个固定时长', order: '先联系谁',
-          list: '每一轮发出之前，要不要先给我看名单', room: '日程约满时要不要暂停',
-          offerwho: '谁能拿到优惠：所有人、只给我最好的客户，还是只给没回复普通消息的人', ask: '要不要问他们为什么不来了，以及拿到回答后怎么办', from: '以谁的名义发：店铺、我本人、他们的美容师，还是 AI 助手' },
-        opts: { who: 'away kind value ended groomer last dog mine out', lim: 'lapsed pace order list room', act: 'how msg offer offerwho when ask from book hours reply desk steps' } },
-      do: { ctl: { who: { lapsed: [['lapsed', '怎样算流失', 0, [['own', '按他们自己的节奏'], ['fixed', '超过一个固定时长']]]],
-          order: [['order', '先联系谁', 0, [['recent', '最近才流失的'], ['best', '我最好的客户'], ['long', '最久没来的']]]],
-          list: [['list', '每一轮发出之前', 0, [['yes', '先给我看名单'], ['no', '直接发']]]],
-          room: [['room', '日程约满时', 0, [['pause', '它暂停'], ['go', '它继续']]]] },
-        act: { offerwho: [['offerwho', '谁能拿到优惠', 0, [['all', '所有人'], ['best', '只给我最好的客户'], ['quiet', '只给没回复普通消息的人']]]],
-          ask: [['askwhy', '为什么不来了', 0, [['yes', '它会问'], ['no', '它不问']]], ['whyto', '对方说了原因之后', 0, [['ai', '它来回复并记下来'], ['team', '它转给我的团队']]]],
-          from: [['sender', '以谁的名义', 0, [['shop', '店铺'], ['me', '我本人'], ['groomer', '他们的美容师'], ['ai', 'AI 助手']]]] } } },
-      msg: { styles: [['miss', '说我们想念他们'], ['times', '马上给出空位'], ['why', '问是不是哪里做得不好']],
-        tpl: { first: { miss: 'Hi Emma! It’s Liberty Dog Spa. It’s been a while since we saw Cooper, and we miss that face! Whenever you’d like to come back, we’d love to have you.', times: 'Hi Emma! It’s Liberty Dog Spa. It’s been a while since Cooper’s last groom. We have a couple of openings next week. Would a morning or an afternoon work better for you?', why: 'Hi Emma! It’s Liberty Dog Spa. We haven’t seen Cooper in a while and wanted to check in. Was there anything about the last visit we could have done better?' },
-          s: { miss: 'Hi Emma, it’s Liberty Dog Spa again. Just a quick hello to Cooper from all of us. If you ever need a groom or just a bath, we’re one message away.', times: 'Hi Emma, it’s Liberty Dog Spa again. A couple of new times opened up this week. Would one of them work for Cooper?', why: 'Hi Emma, it’s Liberty Dog Spa again. No pressure at all. If something kept you away, we’d be glad to hear it, and Cooper is welcome any time.' } },
-        body: { first: ['We miss Cooper', ''], s: ['Cooper is welcome any time', ''], last: ['Cooper is welcome any time', ''] },
-        offer: { usd: ' Come back in the next {good} days and you get ${n} off Cooper’s groom.', pct: ' Come back in the next {good} days and you get {n}% off Cooper’s groom.', add: ' Come back in the next {good} days and you get a free {n}.' },
-        why: { first: 'Away much longer than usual, nothing booked.', s: 'No reply to my message.' } }
-    },
-
-    // 取消的空位是由一件事触发的，一个动作就是向一组客户发出的一轮邀约：只有没人要这个空位时，才会发下一轮。
-    cancel: {
-      title: '补上临时取消的空位：你的设置',
-      stages: [{ title: '补上临时取消的空位，第 1 步（共 3 步）：补哪些空位，什么时候开始', lede: '这是 demo 里的设置页，分三步搭起来。这个 workflow 在有空位出现时开始。第一步是它要去补的空位。请选出你希望能用来筛选空位的条件和想自己设置的地方，并说说为什么。' },
-        { title: '补上临时取消的空位，第 2 步（共 3 步）：把空位给谁', lede: '接下来是邀约。它先把空位提供给第一组客户。如果没人要，就提供给下一组，直到有人答应或者来不及为止。请选出你希望每一轮邀约能自己定制的地方，并说说为什么。' },
-        { title: '补上临时取消的空位，第 3 步（共 3 步）：搭出你的 workflow' }],
-      nav: [['空位', '选出你想用来筛选空位的条件，以及它什么时候开始'], ['邀约', '选出每一轮邀约里你想定制的地方'], ['你的 workflow', '用你选的这些，把整个流程设置好']],
-      who: { type: '空位', ico: 'day', groups: [
-        ['cause', '空位怎么来的', [['cancel', '临时取消'], ['noshow', '爽约'], ['moved', '改期'], ['desk', '团队手动空出']]],
-        ['notice', '离到店还有多久', [['same', '当天'], ['next', '第二天'], ['days', '几天后']]],
-        ['length', '时长', [['full', '够做一次全套美容'], ['short', '更短的空位']]],
-        ['load', '那位美容师当天', [['light', '还排得下'], ['heavy', '已经很满']]]] },
-      act: { type: '邀约', line: '发给能来补这个空位的客户' }, lane: { s: '没人要' }, ways: ['text', 'call', 'email', 'team'], noFirstWhen: 0, goods: [],
-      cust: { qs: { who: '你希望能按哪些条件筛选空位，来决定它去补哪些？', lim: '关于它什么时候开始、什么时候放弃，你希望能设置什么？', act: '对每一轮邀约，你希望能自己定制哪些地方？' },
-        lab: { cause: '空位是怎么来的：临时取消、爽约、改期', notice: '离到店还有多久：当天、第二天、几天后', length: '空位有多长', load: '那位美容师当天已经排得多满',
-          groomer: '是谁的空位：哪位美容师', time: '空位在哪天、什么时段，例如不补当天最后一个空位',
-          late: '多晚取消才算临时取消', until: '最晚到什么时候它还去补', back: '要不要先问取消的那位客户改约别的时间', tell: '空位补上了或者放弃时，它通知谁',
-          to: '把空位给谁：说过想提前来的客户、该来了的狗、后面已有预约的客户、候补名单', many: '一次问一位，还是同时问几位', when: '什么时候发出：空位出现后多快发，以及等多久没人答应就换下一轮',
-          how: '用什么方式联系：短信、电话、邮件，或交给我的团队', fit: '哪些狗适合这个空位：美容师、服务时长、体型', offer: '接下这个空位要不要带优惠，带哪一种',
-          book: '有人答应之后怎么办：它直接预约，还是由我的团队确认', move: '这位客户后面原有的预约怎么办：改过来、保留，还是问我的团队', two: '两位客户都答应时怎么办',
-          hours: '可以在哪些时段、哪些日子发出，例如当天的空位可以更早或更晚发', steps: '增加、删除邀约轮次，或调整顺序' },
-        opts: { who: 'cause notice length groomer time load', lim: 'late until back tell', act: 'to many when how msg fit offer book move two hours steps' } },
-      do: { ctl: { who: { late: [['late', '多晚取消算临时取消', 0, [['same', '当天取消'], ['day', '到店前一天内'], ['two', '到店前两天内'], ['any', '任何取消都算']]]],
-          until: [['until', '它一直补到', 0, [['hours', '到店前几小时'], ['morning', '当天早上'], ['before', '前一天']]]],
-          back: [['back', '取消的那位客户', 0, [['yes', '先问对方改约别的时间'], ['no', '不问']]]],
-          tell: [['tell', '它通知', 1, [['desk', '前台'], ['groomer', '美容师'], ['me', '我']]]] },
-        act: { to: [['to', '把空位给谁', 1, [['asked', '说过想提前来的客户'], ['due', '该来了但没预约的狗'], ['later', '后面已有预约的客户'], ['waitlist', '候补名单']]]],
-          many: [['many', '怎么发', 0, [['one', '一次问一位'], ['few', '同时问几位，先答应的拿到'], ['list', '它把名单发给团队，我们来选']]]],
-          fit: [['fit', '只在这些情况下提供', 1, [['groomer', '是这只狗平时的美容师'], ['length', '服务时长放得进这个空位'], ['size', '这位美容师能做这个体型的狗']]]],
-          book: [['book', '有人答应之后', 0, [['ai', '它直接预约，并告诉我们'], ['hold', '它先留住空位，团队来确认'], ['team', '由我的团队预约']]]],
-          move: [['move', '后面原有的预约', 0, [['move', '它改到新的时间'], ['keep', '两个都保留'], ['team', '它问我的团队']]]],
-          two: [['two', '两位都答应时', 0, [['first', '先答应的拿到'], ['team', '由我的团队决定']]], ['others', '它告诉其他人', 0, [['list', '空位没了，并把他们留在名单上'], ['gone', '空位没了']]]] } } },
-      msg: { styles: [['spot', '说清楚哪天、几点'], ['sooner', '告诉对方可以提前来'], ['first', '说明先答应的人拿到']],
-        tpl: { first: { spot: 'Hi Emma! It’s Liberty Dog Spa. A spot just opened tomorrow at 10:00 AM with Cooper’s usual groomer. Would you like it? Reply YES and it’s yours.', sooner: 'Hi Emma! It’s Liberty Dog Spa. Good news: we can see Cooper sooner than planned. A time opened up tomorrow morning. Want us to move Cooper’s visit?', first: 'Hi Emma! It’s Liberty Dog Spa. A time just opened tomorrow at 10:00 AM. We’re letting a few clients know, and the first to reply YES gets it.' },
-          s: { spot: 'Hi Emma! It’s Liberty Dog Spa. We still have an opening tomorrow at 10:00 AM. Would it suit Cooper? Reply YES and it’s yours.', sooner: 'Hi Emma! It’s Liberty Dog Spa. Cooper is due for a groom, and a time just opened tomorrow morning. Want it?', first: 'Hi Emma! It’s Liberty Dog Spa. One spot is still open tomorrow at 10:00 AM. The first to reply YES gets it.' } },
-        body: { first: ['A spot just opened for Cooper', ''], s: ['A spot is still open for Cooper', ''], last: ['A spot is still open for Cooper', ''] },
-        offer: { usd: ' Take it and you get ${n} off this visit.', pct: ' Take it and you get {n}% off this visit.', add: ' Take it and you get a free {n}.' },
-        why: { first: 'A spot opened and this client could take it.', s: 'A spot is still open and this client could take it.' } }
-    },
-
-    // 较空的一天是从日历上的某一天开始的，一个动作就是向一组客户发出的一轮邀请：只有那天还空着，才会发下一轮。
-    quiet: {
-      title: '填满较空的日子：你的设置',
-      stages: [{ title: '填满较空的日子，第 1 步（共 3 步）：填哪些日子，什么时候开始', lede: '这是 demo 里的设置页，分三步搭起来。这个 workflow 从接下来某个看起来偏空的日子开始。第一步是它要去填的日子。请选出你希望能用来筛选这些日子的条件和想自己设置的地方，并说说为什么。' },
-        { title: '填满较空的日子，第 2 步（共 3 步）：邀请谁', lede: '接下来是邀请。它先邀请第一组客户在那天来。如果那天还是偏空，就邀请下一组，直到那天够满为止。请选出你希望每一轮邀请能自己定制的地方，并说说为什么。' },
-        { title: '填满较空的日子，第 3 步（共 3 步）：搭出你的 workflow' }],
-      nav: [['较空的日子', '选出你想用来筛选这些日子的条件，以及它什么时候开始'], ['邀请', '选出每一轮邀请里你想定制的地方'], ['你的 workflow', '用你选的这些，把整个流程设置好']],
-      who: { type: '较空的一天', ico: 'day', groups: [
-        ['level', '有多空', [['bit', '比平时稍空一点'], ['half', '大约只有平时的一半'], ['empty', '几乎没有预约']]],
-        ['scope', '看的范围', [['shop', '整个店'], ['groomer', '每位美容师']]],
-        ['staff', '当天上班的美容师', [['usual', '和平时一样多'], ['fewer', '比平时少']]]] },
-      act: { type: '邀请', line: '发给那天能来的客户' }, lane: { s: '还是偏空' }, start: 'ahead', goods: [],
-      cust: { qs: { who: '你希望能按哪些条件筛选较空的日子，来决定它去填哪些？', lim: '关于它什么时候开始、什么时候停，你希望能设置什么？', act: '对每一轮邀请，你希望能自己定制哪些地方？' },
-        lab: { level: '那天有多空', scope: '是看整个店，还是看每位美容师', staff: '那天上班的美容师是不是比平时少', never: '它永远不该去填的日子，例如我特意留得比较空的日子', groomer: '它不该去动的美容师',
-          quietdef: '怎样算较空的一天：比这个星期几平时的预约少，还是低于我定的一个水平', ahead: '它往后看多远，提前多久开始邀请', enough: '那天多满就算够了、不再邀请', plan: '发出之前，要不要先给我看每个较空日子的计划', tell: '加了预约或者那天还是偏空时，它通知谁',
-          to: '邀请谁：那几天差不多该来的狗、已经过期的狗、约在很满那天的客户、还没到期的狗', many: '每个空位同时邀请多少位客户', when: '等多久再邀请下一组', slots: '那天它提供哪些空位，约哪位美容师',
-          offer: '那天来要不要带优惠，带哪一种', often: '同一位客户多久可以收到一次这类邀请', social: '要不要同时准备一条社交媒体帖子，由谁来发', steps: '增加、删除邀请轮次，或调整顺序' },
-        opts: { who: 'level scope staff never groomer', lim: 'quietdef ahead enough plan tell', act: 'to many how msg slots when offer often book social hours steps' } },
-      do: { phs: { never: '哪些日子？' }, ctl: { who: { quietdef: [['quietdef', '怎样算较空', 0, [['usual', '比这个星期几平时的预约少'], ['level', '低于我定的一个水平']]]],
-          ahead: [['ahead', '它开始邀请的时间', 0, [['days', '提前几天'], ['1w', '提前一周'], ['2w', '提前两周'], ['4w', '提前四周']]]],
-          enough: [['enough', '什么时候不再邀请', 0, [['some', '多约上了几个'], ['usual', '那天和平时一样满'], ['full', '那天完全约满']]]],
-          plan: [['plan', '发出之前', 0, [['yes', '先给我看那天的计划'], ['no', '直接执行']]]],
-          tell: [['tell', '它通知', 1, [['desk', '前台'], ['groomer', '美容师'], ['me', '我']]]] },
-        act: { to: [['to', '邀请谁', 1, [['due', '那几天差不多该来的狗'], ['over', '已经过期的狗'], ['busy', '约在很满那天的客户'], ['early', '还没到期的狗']]]],
-          many: [['many', '每个空位', 0, [['one', '邀请一位客户'], ['few', '邀请几位'], ['all', '邀请整组客户']]]],
-          slots: [['qslots', '它提供的时间', 1, [['am', '优先上午'], ['next', '紧挨着已有的预约'], ['notlast', '不给当天最后一个空位']]], ['qgroomer', '美容师', 0, [['usual', '只约平时那位'], ['any', '换一位也可以']]]],
-          often: [['often', '同一位客户', 0, [['any', '每次有较空的日子都可以收到'], ['month', '最多一个月一次'], ['season', '最多一个季度一次']]]],
-          social: [['social', '社交媒体帖子', 0, [['no', '不发'], ['draft', '它起草，我来发'], ['post', '它直接发']]]] } } },
-      msg: { styles: [['day', '说清楚哪天、给几个时间'], ['due', '说这只狗那几天也该来了'], ['move', '问对方想不想把预约改过来']],
-        tpl: { first: { day: 'Hi Emma! It’s Liberty Dog Spa. We have some nice open times next Wednesday. Would 10:00 AM or 2:00 PM work for Cooper?', due: 'Hi Emma! It’s Liberty Dog Spa. Cooper is due for a groom around next week, and Wednesday has plenty of room. Want us to save a time?', move: 'Hi Emma! It’s Liberty Dog Spa. Cooper is booked for next Saturday, which is a very full day. Wednesday is much calmer. Would you like to move Cooper’s visit?' },
-          s: { day: 'Hi Emma! It’s Liberty Dog Spa. Next Wednesday still has a couple of open times. Would one of them suit Cooper?', due: 'Hi Emma! It’s Liberty Dog Spa. Cooper will be due for a groom soon, and next Wednesday still has room. Want a time?', move: 'Hi Emma! It’s Liberty Dog Spa. If a calmer day would suit Cooper better, next Wednesday still has open times. Want to move the visit?' } },
-        body: { first: ['Open times for Cooper next Wednesday', ''], s: ['Next Wednesday still has room for Cooper', ''], last: ['Next Wednesday still has room for Cooper', ''] },
-        offer: { usd: ' Come that day and you get ${n} off.', pct: ' Come that day and you get {n}% off.', add: ' Come that day and you get a free {n}.' },
-        why: { first: 'A quiet day is coming and this client could come then.', s: 'The day is still quiet and this client could come then.' } }
-    },
-
-    // 到店后跟进从一次完成的到店开始。客户怎么回答不单独分支：回答满意或不满意时它怎么做，是每个动作里的设置。
-    // 评价规则：对所有人用同样的方式邀请评价。没有任何选项只邀请满意的客户，或不让不满意的客户看到评价链接，也没有评价奖励。
-    after: {
-      title: '到店后跟进和评价：你的设置',
-      stages: [{ title: '到店后跟进和评价，第 1 步（共 3 步）：跟进哪些到店，什么时候开始', lede: '这是 demo 里的设置页，分三步搭起来。这个 workflow 在一次到店结束后开始。第一步是它要跟进的到店。请选出你希望能用来筛选的条件和想自己设置的地方，并说说为什么。' },
-        { title: '到店后跟进和评价，第 2 步（共 3 步）：它做什么', lede: '接下来是动作：它发的问候、评价邀请，以及拿到回答后怎么做。它对每位客户都用同样的方式邀请评价。回答不满意的客户还会另外得到一次私下的跟进。请选出你希望每个动作能自己定制的地方，并说说为什么。' },
-        { title: '到店后跟进和评价，第 3 步（共 3 步）：搭出你的 workflow' }],
-      nav: [['到店', '选出你想用来筛选到店的条件，以及它什么时候开始'], ['动作', '选出每条短信、每封邮件或每通电话里你想定制的地方'], ['你的 workflow', '用你选的这些，把整个流程设置好']],
-      who: { type: '刚结束的到店', ico: 'day', groups: [
-        ['visit', '到店', [['first', '第一次到店'], ['reg', '常客的到店']]],
-        ['asked', '上次被问到', [['never', '从没问过'], ['months', '几个月前'], ['last', '上一次到店之后']]],
-        ['reviewed', '评价', [['no', '还没留过评价'], ['yes', '已经留过']]]] },
-      start: 'delay',
-      cust: { qs: { who: '你希望能按哪些条件筛选到店，来决定它跟进哪些？', lim: '关于它什么时候开始，你希望能设置什么？' },
-        lab: { visit: '这是哪种到店：第一次到店，还是常客的到店', service: '这次做的服务：全套美容、洗澡、剪指甲', asked: '这位客户上次被问到是多久以前', reviewed: '他们是否已经留过评价', groomer: '这次做的美容师',
-          delay: '接走之后多久发出问候', often: '同一位客户多久可以被问一次', auto: '它是取代 MoeGo 的自动评价邀请，还是两个一起发',
-          review: '它什么时候邀请评价：和问候一起，还是在对方回答之后', site: '它把客户带到哪个评价网站', unhappy: '回答不满意时它怎么做：通知谁、多快、可以说什么', happy: '回答满意时它怎么做',
-          when: '等多久再提醒一次', from: '以谁的名义发：店铺、我本人、美容师，还是 AI 助手', extras: '消息里能不能带照片或美容师的备注', replies: '它能不能自己回复公开的评价' },
-        opts: { who: 'visit service asked reviewed groomer dog out', lim: 'delay often auto', act: 'how msg review site unhappy happy when from extras replies hours steps' } },
-      do: { ctl: { who: { service: [['service', '这次做的服务', 1, [['groom', '全套美容'], ['bath', '洗澡'], ['nails', '只剪指甲']]]],
-          delay: [['delay', '问候发出的时间', 0, [['hours', '接走几小时后'], ['evening', '当天晚上'], ['next', '第二天'], ['days', '几天后']]]],
-          often: [['often', '同一位客户', 0, [['every', '每次到店后都问'], ['few', '隔几次到店问一次'], ['year', '一年问一次']]]],
-          auto: [['auto', 'MoeGo 的自动评价邀请', 0, [['replace', '由它取代'], ['both', '两个都发']]]] },
-        act: { review: [['review', '它邀请评价', 0, [['with', '在同一条消息里，发给所有人'], ['answer', '在对方回答之后，不管回答什么'], ['none', '这一步不邀请']]]],
-          site: [['site', '评价网站', 1, [['google', 'Google'], ['fb', 'Facebook'], ['nextdoor', 'Nextdoor']]]],
-          unhappy: [['utell', '它通知', 1, [['me', '我'], ['mgr', '经理'], ['desk', '前台']]], ['ufast', '多快', 0, [['now', '马上'], ['day', '当天'], ['week', '放在每周总结里']]], ['usay', '它可以对客户说', 0, [['call', '只说会有人打电话联系'], ['sorry', '也以店铺的名义道歉']]]],
-          happy: [['happy', '对方满意时，它', 1, [['thank', '表示感谢'], ['groomer', '把夸奖转给美容师'], ['next', '提出帮忙约下一次']]]],
-          from: [['sender', '以谁的名义', 0, [['shop', '店铺'], ['me', '我本人'], ['groomer', '美容师'], ['ai', 'AI 助手']]]],
-          extras: [['extras', '消息里可以带', 1, [['photo', '狗的照片'], ['notes', '美容师的备注']]]],
-          replies: [['pubgood', '回复好评', 0, [['ai', '它直接发'], ['ok', '它起草，我来批准']]], ['pubbad', '回复差评', 0, [['ok', '它起草，我来批准'], ['me', '我自己写']]]] } } },
-      msg: { styles: [['ask', '问这次感觉怎么样'], ['both', '问感觉怎么样，并带上评价链接'], ['groomer', '以美容师的口吻留言']],
-        tpl: { first: { ask: 'Hi Emma! It’s Liberty Dog Spa. How is Cooper doing after today’s groom? We’d love to hear how it went.', both: 'Hi Emma! It’s Liberty Dog Spa. We hope Cooper is enjoying the fresh cut! If you have a minute, tell us how it went, or leave us a review here: moego.link/review', groomer: 'Hi Emma! It’s Liberty Dog Spa. Your groomer loved having Cooper in today. Is there anything we should do differently next time?' },
-          s: { ask: 'Hi Emma, it’s Liberty Dog Spa again. Just checking that Cooper’s groom went well. Any feedback helps us.', both: 'Hi Emma, it’s Liberty Dog Spa again. If you have a minute, we’d be grateful to hear how Cooper’s visit went. You can also leave a review here: moego.link/review', groomer: 'Hi Emma, it’s Liberty Dog Spa again. Anything we should remember for Cooper’s next visit? Just reply here.' } },
-        body: { first: ['How was Cooper’s groom?', ''], s: ['A quick question about Cooper’s visit', ''], last: ['A quick question about Cooper’s visit', ''] },
-        why: { first: 'Just had a visit, not asked how it went yet.', s: 'No reply to my check-in.' } }
-    },
-
-    // 加项推荐跟着一次即将到来的到店。一个动作可以是发给客户的消息，也可以是给团队的提示（“team”这种方式），由团队当面推荐。
-    addon: {
-      title: '加项推荐：你的设置',
-      stages: [{ title: '加项推荐，第 1 步（共 3 步）：哪些到店，什么时候推荐', lede: '这是 demo 里的设置页，分三步搭起来。这个 workflow 从一次即将到来的到店开始。第一步是它要推荐加项的到店。请选出你希望能用来筛选的条件和想自己设置的地方，并说说为什么。' },
-        { title: '加项推荐，第 2 步（共 3 步）：推荐什么，怎么推荐', lede: '接下来是推荐。一次推荐可以是发给客户的消息，也可以是给你团队的提示，由他们当面推荐。请选出你希望每次推荐能自己定制的地方，并说说为什么。' },
-        { title: '加项推荐，第 3 步（共 3 步）：搭出你的 workflow' }],
-      nav: [['到店', '选出你想用来筛选到店的条件，以及它什么时候开始'], ['推荐', '选出每次推荐里你想定制的地方'], ['你的 workflow', '用你选的这些，把整个流程设置好']],
-      who: { type: '即将到店', ico: 'day', groups: [
-        ['visit', '到店', [['first', '第一次到店'], ['reg', '常客的到店']]],
-        ['takes', '以前做加项的情况', [['never', '从没做过'], ['some', '偶尔做'], ['most', '大多数时候都做']]],
-        ['incl', '套餐或会员', [['no', '不含这个加项'], ['yes', '已经包含这个加项']]],
-        ['said', '之前的推荐', [['never', '从没收到过'], ['no', '拒绝过']]]] },
-      act: { type: '推荐', line: '发给客户的消息，或给团队的提示' }, ways: ['text', 'email', 'team', 'call'], way: { team: '提示我的团队' }, quiet: { first: '由我的团队当面推荐', then: '由我的团队当面推荐' }, start: 'moment', goods: [],
-      cust: { qs: { who: '你希望能按哪些条件筛选到店，来决定给哪些推荐加项？', lim: '关于它什么时候推荐、多久推荐一次，你希望能设置什么？', act: '对每次推荐，你希望能自己定制哪些地方？' },
-        lab: { visit: '这是哪种到店：第一次到店，还是常客的到店', takes: '他们以前做加项的频率', service: '这次预约的服务', incl: '这个加项是否已经包含在他们的套餐或会员里', said: '他们之前有没有拒绝过推荐', groomer: '这次做的美容师',
-          moment: '它在什么时候推荐：预约时、提醒消息里、前一天，还是送狗来的时候', latest: '到店前最晚到什么时候还能加项目', often: '同一位客户多久可以收到一次推荐', load: '它最多能给一位美容师的一天增加多少时间',
-          how: '用什么方式推荐：短信、邮件、提示我的团队，或电话', which: '它可以推荐哪些加项，哪些永远不推荐', pick: '由谁决定给一只狗推荐哪个加项：AI 根据以往到店、美容师，还是客户从一个短名单里选', price: '消息里要不要写价格和多出来的时间',
-          offer: '要不要带优惠，例如第一次做便宜一些', book: '对方答应之后怎么办：它直接加到这次到店里，还是由我的团队确认', join: '它是并进 MoeGo 的提醒里，还是单独发一条', steps: '增加、删除步骤，或调整顺序' },
-        opts: { who: 'visit takes service dog incl said groomer out', lim: 'moment latest often load', act: 'how which pick msg price offer book join when hours steps' } },
-      do: { phs: { which: '哪些可以，哪些永远不要？' }, ctl: { who: { service: [['service', '预约的服务', 1, [['groom', '全套美容'], ['bath', '洗澡'], ['nails', '只剪指甲']]]],
-          moment: [['moment', '它推荐的时间', 0, [['book', '预约时'], ['remind', '在提醒消息里'], ['day', '前一天'], ['drop', '送狗来的时候，由我的团队说']]]],
-          latest: [['latest', '最晚还能加项目', 0, [['day', '到前一天为止'], ['morning', '到当天早上为止'], ['drop', '到送狗来的时候为止']]]],
-          often: [['often', '同一位客户', 0, [['every', '每次到店都推荐'], ['few', '隔几次到店推荐一次'], ['change', '只在情况有变化时']]]],
-          load: [['load', '给美容师一天增加的时间', 0, [['fit', '只在那天排得下时'], ['ask', '先问美容师'], ['any', '不限']]]] },
-        act: { pick: [['pick', '由谁选加项', 0, [['ai', '它根据以往到店来选'], ['groomer', '美容师来选'], ['client', '客户从短名单里选']]]],
-          price: [['price', '消息里写', 1, [['price', '价格'], ['time', '多出来的时间']]]],
-          book: [['book', '对方答应之后', 0, [['ai', '它直接加上，并告诉美容师'], ['team', '先由我的团队或美容师确认']]]],
-          join: [['join', '发出的方式', 0, [['join', '并进 MoeGo 的提醒里'], ['own', '单独发一条']]]] } } },
-      msg: { styles: [['tip', '适合这只狗的小建议'], ['list', '给一个短名单让对方选'], ['last', '提醒对方上次做过什么']],
-        tpl: { first: { tip: 'Hi Emma! It’s Liberty Dog Spa. Cooper is coming in on Thursday. Cooper’s coat tends to shed this time of year. Would you like us to add a de-shedding treatment to the visit?', list: 'Hi Emma! It’s Liberty Dog Spa. We’re looking forward to seeing Cooper on Thursday. Want to add anything? A nail grind, a teeth brushing or a blueberry facial. Just reply with the one you’d like.', last: 'Hi Emma! It’s Liberty Dog Spa. Last time Cooper had a nail grind with the groom. Shall we add it again on Thursday?' },
-          s: { tip: 'Hi Emma, it’s Liberty Dog Spa again. Just checking: shall we add the de-shedding treatment for Cooper on Thursday? No worries if not.', list: 'Hi Emma, it’s Liberty Dog Spa again. If you’d like an add-on for Cooper on Thursday, just reply before the visit.', last: 'Hi Emma, it’s Liberty Dog Spa again. Shall we add the nail grind for Cooper on Thursday, like last time? No worries if not.' } },
-        body: { first: ['An add-on for Cooper’s visit on Thursday', ''], s: ['Cooper’s visit on Thursday', ''], last: ['Cooper’s visit on Thursday', ''] },
-        offer: { usd: ' Add it this visit and you get ${n} off.', pct: ' Add it this visit and you get {n}% off.', add: ' Add it this visit and you get a free {n}.' },
-        wrap: { team: 'Emma P. · Cooper. {why} Please suggest it at drop-off.' },
-        why: { first: 'Coming in soon, and an add-on could suit this dog.', s: 'No reply to my suggestion.' } }
-    }
-  },
+  // 三个设置屏之后的一屏：预约第一次到店前它必须知道的事。问题可以带 `note`：题目下面的一个文本框。
+  first: { title: '预约第一次到店', lede: '只问那些不问你就会做错的事。', qs: [
+    { id: 'c.ask', q: '给出可约的时间之前，它需要先了解狗的哪些情况？', multi: true, none: '不需要，可以直接给时间', opts: [
+      ['breed', '品种'], ['size', '体型或体重'], ['age', '年龄'], ['coat', '毛发状况，比如打结'], ['last', '上一次美容是什么时候'], ['vax', '疫苗'], ['temper', '行为：紧张、容易激动、咬过人'], ['health', '健康问题'], ['service', '想做的服务']] },
+    { id: 'c.no', q: '哪些狗你们不接，或者要先让团队看过？', multi: true, none: '没有，所有的狗都接', note: '你选的这些：是直接不接，还是团队先看过再定？（选填）', opts: [
+      ['big', '体型特别大的狗'], ['bite', '有攻击性或咬过人的狗'], ['matted', '毛发严重打结的狗'], ['old', '老年狗或有健康问题的狗'], ['pup', '疫苗还没打完的幼犬'], ['novax', '没有疫苗证明的狗'], ['breeds', '某些品种']] },
+    { id: 'c.who', q: '第一次到店，它可以约给谁？', unsure: true, note: '如果只能约给某些美容师：是谁？哪些狗约给他们？（选填）', opts: [
+      ['any', '任何有空的美容师'], ['some', '只能约给某些美容师'], ['team', '它不要自己选，由团队安排美容师']] },
+    { id: 'c.price', q: '它可以谈价格吗？', wide: true, unsure: true, note: '关于你们怎么定价，有什么它应该知道的？（选填）', opts: [
+      ['no', '不可以，价格问题交给团队'], ['range', '可以给一个大概范围，并说明最终价格要看狗的情况'], ['exact', '可以按价目表报具体价格']] }] },
 
   rules: {
     title: '所有 workflow 通用的规则', lede: '只需设置一次，Agent 每次联系客户时都适用。', teach: '和客户沟通时，有什么是它一定要说或绝对不能说的？（选填）',
     qs: [
       { id: 'r.review', q: '由谁来确认并开启 workflow？', unsure: true, opts: [['me', '我'], ['desk', '前台'], ['mgr', '经理']] },
-      { id: 'r.hand', q: '哪些对话应该转给前台？', hint: '遇到它处理不了的事，或客户想找真人时，它一定会转给前台。请选择其他情况。', multi: true, none: '没有其他情况', unsure: true, opts: [['complaint', '投诉'], ['health', '关于狗的健康或行为的问题'], ['price', '关于价格的问题'], ['change', '更改或取消预约'], ['first', '预约第一次到店']] },
-      { id: 'r.skip', q: '哪些人不要打扰？', hint: '已退订的客户，以及宠物已经去世的客户，始终不会联系。请选择其他不要联系的人。', multi: true, none: '没有其他人', opts: [['complaint', '有投诉还没处理完的客户'], ['noshow', '经常爽约的客户'], ['hard', '不好打理的狗'], ['mass', '刚收到群发短信的客户'], ['list', '我自己维护的一份名单']] }
-    ]
-  },
-
-  monitor: {
-    title: '你希望持续关注的数据', lede: '你希望 Agent 一直替你盯着什么？',
-    watch: { id: 'watch', q: '你希望它关注哪些？', multi: true, none: '都不需要', groups: [
-      ['收入', [['sales', '营业额'], ['avg', '平均每次到店的收入'], ['lost', '取消和爽约造成的收入损失']]],
-      ['日程', [['visits', '到店次数'], ['full', '接下来几天有多满'], ['cancel', '取消和爽约'], ['ahead', '离店时已约好下一次的比例']]],
-      ['客户', [['new', '新客数量，以及有多少预约了'], ['speed', '新客多久得到回复'], ['due', '该来没来的常客'], ['lapsed', '不再来的客户'], ['online', '进入线上预约但没约成的人'], ['reviews', '评分和评价']]],
-      ['Agent 的表现', [['result', 'Agent 带来的预约'], ['income', '这些预约带来的收入'], ['reach', '它联系了多少客户、多少人回复'], ['flow', '哪个 workflow 带来的预约最多'], ['hand', '转给前台的对话和原因'], ['bad', '客户的不满回复和投诉'], ['opt', '退订消息的客户'], ['unreach', '它联系不上的客户']]]] },
-    top: { id: 'top', q: '其中哪三个最重要？', multi: true, max: 3, other: false },
-    qs: [
-      { id: 'peers', q: '和同类店铺相比，你想看哪些数据？', hint: '同类店铺指你所在州、到店量和你相近的美容店。你只会看到汇总后的数字，不会看到某一家店的数据。可以多选。', multi: true, none: '不需要和别的店比较', unsure: true, opts: [['ahead', '离店前约好下一次的比例'], ['back', '客户回头的比例'], ['standing', '有固定预约的客户占比'], ['avg', '每次到店的平均收入'], ['visits', '到店次数'], ['new', '新客数量和转化'], ['cancel', '取消和爽约'], ['reviews', '评价数量和评分']] },
-      { id: 'often', q: '你希望多久收到一次报告？', hint: '可以多选。', multi: true, unsure: true, opts: [['day', '每天'], ['week', '每周一次'], ['month', '每月一次'], ['only', '有变化时才告诉我']] },
-      { id: 'where', q: '你希望在哪里收到？', multi: true, opts: [['text', '短信'], ['email', '邮件'], ['moego', '在 MoeGo 里'], ['desk', '由前台或经理转告']] },
-    ]
-  },
-
-  short: {
-    title: '短期洞察', lede: '未来几天到几周内可以采取行动的事。请为每一类洞察打分：你想收到这样的提醒吗？',
-    more: '还有什么短期提醒是你想要的？（选填）',
-    items: [
-      { id: 's1', real: true, t: '现在该来没来的常客', saw: '有 123 位常客超过了平时的到店间隔，而且没有预约。其中 56 位可以收到短信或邮件。', does: '这周联系这 56 位，并附上几个空位。其余的列成名单交给前台。' },
-      { id: 's2', real: true, t: '结账时询问短信许可', saw: '1,161 位常客里有 559 位收不到营销短信或邮件，所以 Agent 无法用这些方式邀请他们回来。', does: '每天早上给前台一份简短名单，列出当天到店、但还收不到消息的客户。由前台询问，由客户决定。' },
-      { id: 's3', real: false, t: '补上临时取消的空档', saw: '有位客户取消了明天上午 10 点的预约。有两只这周该来的狗适合这个时间。', does: '现在就把这个时间同时发给两位客户，谁先答应就给谁。' },
-      { id: 's4', real: true, t: '节日前后提早联系客户', saw: '有 61 位常客在 12 月 22 日至 28 日到期，但没有预约。日程显示 12 月 24 日和 25 日不营业。', does: '比平时早几天联系他们，并提供节日前后营业日的空位。' }
-    ]
-  },
-  long: {
-    title: '长期洞察', lede: '几个月到一年的规律。请为每一类洞察打分：你想收到这样的分析吗？',
-    more: '还有什么长期问题是你想弄清楚的？（选填）',
-    items: [
-      { id: 'l1', real: true, t: '留住了谁，流失了谁', saw: '去年的常客里有 260 位不再来了。同时新增了 335 位常客，所以总数从 1,174 变为 1,161。', does: '看看离开的客户有什么共同点，并每月检查流失是否在减少。' },
-      { id: 'l2', real: true, t: '离店前约好下一次', saw: '你店里有 6.8% 的到店在离开时已约好下一次。在伊利诺伊州 32 家年到店 3,000 次以上的店铺里，处于中间的那家是 9.7%。', does: '试三个月在结账时主动约下一次，然后再比较。' },
-      { id: 'l3', real: false, t: '找出新客变少的原因', saw: '首次到店的人数连续六个月下降，减少的主要是通过线上搜索找到店里的人。', does: '检查线上商家信息有什么变化，下个季度再比较各个来源。' },
-      { id: 'l4', real: false, t: '什么时候快接待不下了', saw: '周六已经连续三个月几乎排满，而有两个工作日仍有空位。', does: '先把工作日提供给时间灵活的客户。如果你在考虑延长营业时间或增加美容师，它会把数据给你，由你决定。' }
+      { id: 'r.hand', q: '哪些对话应该转给前台？', hint: '遇到它处理不了的事，或客户想找真人时，它一定会转给前台。请选择其他情况。', multi: true, none: '没有其他情况', unsure: true, opts: [['complaint', '投诉'], ['health', '关于狗的健康或行为的问题'], ['upset', '客户听起来不高兴'], ['deal', '客户要求打折'], ['change', '更改或取消预约'], ['first', '预约第一次到店']] },
+      { id: 'w.fast', q: '它把对话转过来后，营业时间内一般多快能有人回复？', unsure: true, opts: [['min', '几分钟内'], ['hour', '一小时内'], ['day', '当天'], ['next', '第二天']] },
+      { id: 'w.how', q: '有事需要你处理时，你希望怎么收到通知？', hint: '包括它转过来的对话。可以多选。', multi: true, unsure: true, opts: [['text', '短信'], ['email', '邮件'], ['moego', '电脑上的 MoeGo'], ['app', '手机上的 MoeGo app'], ['call', '紧急的时候打电话']] },
+      { id: 'r.skip', q: '哪些人不要打扰？', hint: '已退订的客户，以及宠物已经去世的客户，始终不会联系。请选择其他不要联系的人。', multi: true, none: '没有其他人', opts: [['turned', '我们以前拒绝过的人'], ['former', '我们不再接待的老客户'], ['complaint', '有投诉还没处理完的客户'], ['noshow', '经常爽约的客户'], ['hard', '不好打理的狗'], ['mass', '刚收到群发短信的客户'], ['list', '我自己维护的一份名单']] },
+      { id: 'st.stop', q: '什么时候它就不要再联系一位新客了？', multi: true, unsure: true, opts: [
+        ['no', '对方说不感兴趣的时候'], ['else', '对方说已经去了别家的时候'], ['tries', '联系两三次都没有回音之后'], ['weeks', '几周都没有回音之后'], ['never', '其实不用停，隔一段时间再问问']] },
+      { id: 'c.tone', q: '下面哪一条最像你店里说话的方式？', hint: '这些是虚构的例子：发给新客的第一条短信。Emma 和 Cooper 不是真实的人和狗。短信会用英文发给你的客户，所以例子是英文。', wide: true, otherLabel: '都不像，我来写我们会怎么说', long: true, opts: [
+        ['warm', '亲切、爱聊', 'Hi Emma! It’s Liberty Dog Spa. Thank you so much for calling about Cooper! We would love to meet him. Would a morning or an afternoon suit you better this week?'],
+        ['short', '简短、直接', 'Hi Emma, Liberty Dog Spa here. We have openings for Cooper this week. Want one?'],
+        ['pro', '正式、专业', 'Hello Emma, this is Liberty Dog Spa. Thank you for your interest in grooming for Cooper. We have appointments available this week and would be glad to reserve one for you.'],
+        ['fun', '活泼、俏皮', 'Hi Emma! Liberty Dog Spa here 🐾 We think Cooper deserves a spa day. Want us to save him a spot this week?']] }
     ]
   },
 
@@ -640,56 +338,45 @@ const CONTENT = {
     ]
   },
 
-  last: { title: '最后两个问题', lede: '写几个字就够了。', qs: [['one', '如果下个月 Agent 只能替你做一件事，应该是什么？'], ['worry', '什么情况会让你把它关掉？']] },
+  last: { title: '最后几个问题', lede: '写几个字就够了。',
+    cq: [{ id: 's.good', q: '看到什么，你会觉得它有用？', multi: true, unsure: true, note: '有没有更具体的、你会看的东西？（选填）', opts: [
+      ['fast', '新客更快收到回复'], ['firsts', '更多新客约了第一次到店'], ['desk', '前台花在追人上的时间更少'], ['all', '没有新客被忘掉'], ['see', '我能看到它对每个人说了什么'], ['fit', '它发的消息像我们自己说的话'], ['quiet', '没有客户抱怨它发的消息']] }],
+    qs: [['one', '如果下个月 Agent 只能替你做一件事，应该是什么？'], ['worry', '什么情况会让你把它关掉？']] },
   summary: { title: '你的回答', lede: '谢谢你，Nick。请在这里检查，想改哪里都可以。这些回答没有发送给我们。可以用“复制回答”或“下载”来保存或分享。', file: 'Growth Agent 问卷：Liberty Dog Spa', fileName: 'growth-agent-survey-answers.zh.txt' }
 };
 </script>
 <script>
 (() => {
-  const C = CONTENT, U = C.ui, KEY = 'nick-growth-survey-v1-' + document.documentElement.lang;
+  const C = CONTENT, U = C.ui, KEY = 'nick-growth-survey-lead-only-v1-' + document.documentElement.lang;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, own: [], set: null, sets: {} });   // a = choices · t = typed text · own = ids of the workflows he added
+  const blank = () => ({ at: 'intro', a: {}, t: {}, rank: { order: [], na: [], own: [], n: 0 }, set: null, tip: false });   // a = choices · t = typed text · set = his new lead follow-up setup
   let S = blank(), canSave = true, msg = '', asking = false;
   try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.a && x.rank) S = { ...blank(), ...x }; } catch (e) {}
-  // Older drafts had one "other" workflow. It becomes the first added one.
-  if ((S.a.flows || []).includes('other')) {
-    S.a.flows = S.a.flows.filter(x => x !== 'other'); S.own = [1];
-    ['what', 'when'].forEach(k => { S.t['own.1.' + k] = S.t['own.' + k] || ''; delete S.t['own.' + k]; });
-  }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
   const got = id => S.a[id] || [];
   const txt = id => (S.t[id] || '').trim();
 
-  // Screens. Settings screens exist only for the workflows he picked.
-  const picked = () => C.flows.opts.map(o => o[0]).filter(id => got('flows').includes(id) && C.settings[id]);
-  // Workflows he added. "None of these" hides them but keeps the text; empty ones don't count.
-  const ownOn = () => got('flows').includes('none') ? [] : S.own;
-  const ownHas = n => txt(`own.${n}.what`) || txt(`own.${n}.when`);
-  const ownFilled = () => ownOn().filter(ownHas);
-  const ownName = n => C.flows.ownTitle.replace('{n}', S.own.indexOf(n) + 1);
-  const steps = () => ['intro', 'goals', 'rank', 'flows', ...picked().flatMap(id => SETS[id] ? [id, id + 'Set', id + 'Set2', id + 'Set3'] : [id]), ...(got('flows').some(id => !lone(id)) || ownFilled().length ? ['rules'] : []), 'monitor', 'short', 'long', 'ai', 'last', 'summary'];
-  const partOf = id => ({ intro: -1, goals: 0, rank: 1, flows: 2, rules: 2, monitor: 3, short: 4, long: 4, ai: 4, last: 5, summary: 5 }[id] ?? 2);
+  // Screens. This survey covers one workflow: new lead follow-up (its questions, then the three setup screens).
+  const picked = () => ['lead'];
+  const steps = () => ['intro', 'goals', 'rank', 'lead', 'leadSet', 'leadSet2', 'leadSet3', 'first', 'rules', 'ai', 'last', 'summary'];
+  const partOf = id => ({ intro: -1, goals: 0, rank: 1, rules: 2, ai: 3, last: 4, summary: 4 }[id] ?? 2);
   const go = id => { S.at = id; asking = false; msg = ''; save(); draw(); scrollTo(0, 0); $('#main').focus({ preventScroll: true }); };
   const move = d => { const s = steps(); go(s[Math.max(0, Math.min(s.length - 1, s.indexOf(S.at) + d))]); };
 
   // Every choice question offers "Other" with a text box, unless it says other: false or has its own add button.
-  const hasOther = q => q.other !== false && !q.adds;
+  const hasOther = q => q.other !== false;
   const optsOf = q => [...(q.opts || q.groups.flatMap(g => g[1])), ...(q.none ? [['none', q.none]] : []), ...(q.unsure ? [['unsure', q.unsure === true ? U.unsure : q.unsure]] : []), ...(hasOther(q) ? [['other', q.otherLabel || U.other]] : [])];
   // In a group marked `true`, only one option can be picked at a time.
   const solo = (q, id) => ((q.groups || []).find(g => g[2] && g[1].some(o => o[0] === id)) || [])[1];
   const lone = id => id === 'none' || id === 'unsure';
-  const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${U.other}${U.colon}${txt(q.id + '.other')}` : U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
-  // The "top three" question lists only what he ticked.
-  const topQ = () => ({ ...C.monitor.top, opts: got('watch').filter(id => !lone(id)).map(id => [id, labelOf(C.monitor.watch, id)]).filter(o => o[1]) });
+  const labelOf = (q, id) => id === 'other' && hasOther(q) ? (txt(q.id + '.other') ? `${q.otherLabel || U.other}${U.colon}${txt(q.id + '.other')}` : q.otherLabel || U.other) : (optsOf(q).find(o => o[0] === id) || [])[1];
 
   const area = (id, label, ph) => `<label class="f">${esc(label)}<textarea data-t="${id}" placeholder="${esc(ph || '')}">${esc(S.t[id])}</textarea></label>`;
   const optBtn = (q, o) => {
     const on = got(q.id).includes(o[0]), full = q.max && !on && !lone(o[0]) && got(q.id).length >= q.max;
     return `<button type="button" class="opt" role="${q.multi && !solo(q, o[0]) ? 'checkbox' : 'radio'}" aria-checked="${on}" data-q="${q.id}" data-o="${o[0]}" ${full ? 'disabled' : ''}><span class="mark"></span><span><b>${q.order && on && !lone(o[0]) && o[0] !== 'other' ? got(q.id).indexOf(o[0]) + 1 + '. ' : ''}${esc(o[1])}</b>${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`;
   };
-  const ownView = () => ownOn().map(n => `<div class="box own" role="group" aria-label="${esc(ownName(n))}"><div class="sumh"><b>${esc(ownName(n))}</b><button type="button" class="link" data-w="out" data-id="${n}" aria-label="${esc(U.remove + U.colon + ownName(n))}">${esc(U.remove)}</button></div>${C.flows.own.map(o => area(`own.${n}.${o[0]}`, o[1], o[2])).join('')}</div>`).join('')
-    + `<button type="button" class="btn more" data-w="add">${esc(C.flows.ownAdd)}</button>` + (!ownOn().length && S.own.some(ownHas) ? `<p class="hint">${esc(C.flows.ownKept)}</p>` : '');
   // A question with `info` opens follow-ups under each channel he picks. Unpicking hides them but keeps the answers.
   const subs = (q, ch) => [...(q.kinds[ch] ? [{ ...q.kinds[ch], id: `${q.id}.${ch}.kind` }] : []), { ...q.info, id: `${q.id}.${ch}.info` }];
   const otherBox = q => got(q.id).includes('other') ? q.long ? area(q.id + '.other', '', U.otherPh) : `<input type="text" data-t="${q.id}.other" aria-label="${esc(U.otherPh)}" placeholder="${esc(U.otherPh)}" value="${esc(S.t[q.id + '.other'])}">` : '';
@@ -702,29 +389,26 @@ const CONTENT = {
     const all = optsOf(q), tail = all.slice((q.opts || q.groups.flatMap(g => g[1])).length);
     const hint = q.hint || (q.max ? U.upTo.replace('{n}', q.max) : q.multi ? U.many : '');
     return `<section class="q"><h2>${esc(q.q)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
-      ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : q.adds ? wrap(q.opts) + ownView() + wrap(tail) : wrap(all)}
-      ${hasOther(q) && !q.info && !q.why ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}</section>`;
+      ${q.groups ? q.groups.map(g => `<p class="group">${esc(g[0])}</p>${wrap(g[1])}`).join('') + wrap(tail) : wrap(all)}
+      ${hasOther(q) && !q.info && !q.why ? otherBox(q) : ''}${q.last ? area(q.id + '.last', C.now.last) : ''}${q.note ? area(q.id + '.note', q.note) : ''}</section>`;
   };
   Object.entries(C.settings).forEach(([id, s]) => s.qs.splice(s.nowAt || 0, 0, { id: id + '.now', q: s.now[0], hint: C.now.hint, multi: true, none: C.now.none, unsure: C.now.unsure, last: true,
     opts: s.now[1].split(' ').map(o => [o, C.now.opts[o]]) }));
-  Object.entries(C.settings).filter(([, s]) => s.adjust).forEach(([id, s]) => s.qs.push({ id: id + '.adjust', q: C.adjust.q, hint: C.adjust.hint, multi: true, none: C.adjust.none, unsure: C.now.unsure,
-    opts: s.adjust.split(' ').map(o => [o, C.adjust.opts[o]]) }));
   const QS = {}; const reg = q => { QS[q.id] = q; if (q.info) optsOf(q).forEach(o => subs(q, o[0]).forEach(reg)); };
-  [...C.goals.qs, C.flows, ...Object.values(C.settings).flatMap(s => s.qs), ...C.rules.qs, C.monitor.watch, C.monitor.top, ...C.monitor.qs, ...C.ai.qs.filter(q => !q.text)].forEach(reg);
+  [...C.goals.qs, ...Object.values(C.settings).flatMap(s => s.qs), ...C.first.qs, ...C.rules.qs, ...C.last.cq, ...C.ai.qs.filter(q => !q.text)].forEach(reg);
   // New lead follow-up has one more screen (C.set): a working copy of the demo's settings screen, then one question on what is missing.
   // S.set = what he set there (made on first use, from the demo's starting values). A step: side '' = the first contact, 's' = on the "No reply" lane, 'r' = on "Replied, not booked".
-  // The same three screens serve every workflow in SETS: lead = C.set, the others = C.set with C.sets.base and their own content laid over it. W = the workflow on screen, B = its content.
-  const mix = (a, b) => [a, b].every(x => x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, k in b ? mix(a[k], b[k]) : a[k]])) : b;
-  const SETS = { lead: C.set, ...Object.fromEntries(Object.entries(C.sets).filter(([w]) => w !== 'base').map(([w, o]) => [w, mix(mix(C.set, C.sets.base), o)])) };
+  const SETS = { lead: C.set };   // W = the workflow on screen, B = its content
   let B = C.set, W = 'lead';
   const use = w => { if (w !== W) { ui.sel = 'who'; ui.edit = null; } W = w; B = SETS[w]; };
-  const setOf = at => (/^(\w+?)Set\d?$/.exec(at) || [])[1];   // 'rebookSet2' -> 'rebook'
-  const subOf = id => C.flows.subOne.replace('{i}', picked().indexOf(id) + 1).replace('{n}', picked().length);
+  const setOf = at => (/^(\w+?)Set\d?$/.exec(at) || [])[1];   // 'leadSet2' -> 'lead'
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? m);
   const stepDef = (id, side) => ({ id, side, by: '', d: '', h: '', m: '', off: '', usd: '', pct: '', add: '', good: '', reply: '', rd: '', rby: '', say: '', msg: '' });   // nothing starts set: he picks everything himself.   // reply, rd, rby: what it does when they reply but don't book (follow up after rd days by rby, pass to the team, or stop)
   const defSet = () => ({ age: '', talked: [], last: [], from: [], pace: '', book: 'book', nid: 20, v: 4,   // pace: '' = not set, 'no' = no limit, or a number
     steps: [stepDef(1, ''), stepDef(13, 's')] });   // one follow-up step: he adds the rest. "Replied, not booked" is no lane any more: it is a setting of each step. v: a saved setup from an older starting flow is dropped
-  const G = () => { let g = W === 'lead' ? S.set : S.sets[W]; if (!g || g.v !== 4) { g = defSet(); if (W === 'lead') S.set = g; else S.sets[W] = g; } ['from', 'last', ...B.who.groups.map(x => x[0])].forEach(k => { if (g[k] == null) g[k] = k === 'age' ? '' : []; }); return g; };   // `from` and `last` were added later: older saved drafts get it here
+  const G = () => { let g = S.set; if (!g || g.v !== 4) g = S.set = defSet(); ['from', 'last', ...B.who.groups.map(x => x[0])].forEach(k => { if (g[k] == null) g[k] = k === 'age' ? '' : []; }); if (!lastOn(g)) g.last = []; return g; };   // `from` and `last` were added later: older saved drafts get it here
+  // "Last contacted by us" only makes sense for people we talked to: it shows once "Yes, didn't book" is picked under "Talked before", and is cleared when that is unpicked. If he did not ask to filter by "Talked before", it always shows.
+  const lastOn = g => !pickedOf('who').includes('talked') || g.talked.includes('yes');
   const ui = { sel: 'who', edit: null };
   const lane = (g, side) => g.steps.filter(x => x.side === side);
   const live = g => g.steps.filter(x => !x.side || g.steps[0].by !== 'team');      // passed to the team first: nothing follows
@@ -739,8 +423,6 @@ const CONTENT = {
   const ICO = { who: '<circle cx="8" cy="5.2" r="2.5"/><path d="M3.2 13.4c.5-2.7 2.4-4.2 4.8-4.2s4.3 1.5 4.8 4.2"/>', call: '<path d="M4 2.5h2l1 2.8-1.3 1a6.5 6.5 0 0 0 4 4l1-1.3 2.8 1v2c0 .8-.7 1.5-1.5 1.4A10.5 10.5 0 0 1 2.6 4c-.1-.8.6-1.5 1.4-1.5z"/>', text: '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>', email: '<path d="M2 4h12v8.5H2zM2 4.5l6 4.5 6-4.5"/>',
     team: '<circle cx="6" cy="5.4" r="2.1"/><path d="M2 12.8c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5M10.4 3.5a2.1 2.1 0 0 1 0 3.9M11.6 9.6c1.3.5 2.1 1.6 2.4 3.2"/>', act: '<path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/>' };
   ICO.day = '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3"/>';
-  // The first link of the flow, for workflows that start from a date or an event: what he chose for `B.start` in step 3, and the daily limit.
-  const startSay = g => { const r = B.start && Object.values(B.do.ctl.who).flat().find(y => y[0] === B.start); return r ? [(r[3].find(c => c[0] === extVal(g, r)) || [])[1], +g.pace ? fill(B.paceSay, { n: g.pace }) : ''].filter(Boolean).join(B.dot) : ''; };
   const ico = k => `<svg viewBox="0 0 16 16" aria-hidden="true">${ICO[k]}</svg>`;
   // The flow on the left
   const card = (key, k, title, line, trg) => `<button type="button" class="bk-b ${trg ? 'trg' : ''} ${ui.sel == key ? 'sel' : ''}" data-k="sel:${key}" aria-pressed="${ui.sel == key}"><span class="bk-ico">${ico(k)}</span><span><b>${esc(title)}</b>${line ? `<small>${esc(line)}</small>` : ''}</span></button>`;
@@ -750,7 +432,7 @@ const CONTENT = {
       // One line down: only "no reply" leads on to the next step, so each link says "No reply" and, once he set it, after how long.
       const link = x => [B.lane[side], [x.d, x.h, x.m].some(v => v !== '') ? (waitOf(x) ? fill(B.when.afterLow, { t: waitSay(x) }) : B.when.nowLow) : ''].filter(Boolean).join(B.dot);
       return `<div>${l.map(x => `<p class="bk-w">${esc(link(x))}</p>${act(x)}`).join('')}<div class="bk-fin">${last && last.by === 'team' ? '' : `<button type="button" class="bk-plus" data-k="add:${side}" aria-label="${esc(B.lane[side] + U.colon + B.next)}">${esc(B.next)}</button>`}<span class="bk-end">${esc(B.end)}</span></div></div>`; };
-    return card('who', B.who.ico || 'who', B.who.type, whoSay(g), 1) + `<p class="bk-w">${esc(whenSay(g, root) || startSay(g))}</p>` + act(root) + (root.by === 'team' ? `<div class="bk-fin"><span class="bk-end">${esc(B.end)}</span></div>` : road('s')); };
+    return card('who', B.who.ico || 'who', B.who.type, whoSay(g), 1) + `<p class="bk-w">${esc(whenSay(g, root))}</p>` + act(root) + (root.by === 'team' ? `<div class="bk-fin"><span class="bk-end">${esc(B.end)}</span></div>` : road('s')); };
   const kindOf = (g, x) => !x.side ? 'first' : x.side === 'r' ? 'r' : lane(g, 's').indexOf(x) ? 'last' : 's';
   const offerText = x => !x.off || x.off === 'none' ? '' : fill(B.msg.offer[x.off], { n: x[x.off], good: x.good });
   const egText = (g, x) => { const M = B.msg, kind = kindOf(g, x);
@@ -788,11 +470,11 @@ const CONTENT = {
   const extSay = (o, rows) => rows.map(r => r[1] + U.colon + (r[3].filter(c => [].concat(extVal(o, r)).includes(c[0])).map(c => c[1]).join(U.sep) || U.blank)).join('\n');
   const actCtl = (x, id) => (id === 'missed' && x.by !== 'call' ? null : B.do.ctl.act[id]);   // missed: calls only
   const whoDo = g => { const q = custQ('who'), l = B.l;
-    return pickedOf('who').map(id => { const grp = B.who.groups.find(x => x[0] === id);
+    return pickedOf('who').filter(id => id !== 'last' || lastOn(g)).map(id => { const grp = B.who.groups.find(x => x[0] === id);
       return grp ? row(grp[1], `<span class="tags">${grp[2].map(o => { const on = (id === 'age' ? [g.age] : g[id]).includes(o[0]); return `<button type="button" class="${on ? 'on' : ''}" data-k="tag:${id}:${o[0]}" aria-pressed="${on}">${esc(o[1])}</button>`; }).join('')}</span>`)
         : id === 'pace' ? row(l.pace, `<span class="bk-when"><input type="number" class="amt" min="1" step="1" data-n="pace" value="${esc(+g.pace ? g.pace : '')}" aria-label="${esc(l.pace)}">${seg([['0', l.noLimit]], g.pace === 'no' ? '0' : '', 'pace')}</span>`, `${l.paceHint} ${+g.pace ? l.paceSome : g.pace === 'no' ? l.paceNone : ''}`) : B.do.ctl.who[id] ? extRows(g, 'who', B.do.ctl.who[id]) : say1('who', q, id); }).join('') + (got(W + '.cust.lim').includes('other') ? say1('lim', custQ('lim'), 'other') : ''); };
-  const stepDo = (g, x) => { const q = custQ('act'), l = B.l, first = !x.side, team = x.by === 'team', ways = (B.ways || (first ? ['call', 'text', 'email', 'team'] : ['text', 'call', 'email', 'team'])).map(w => [w, B.way[w]]);
-    const R = { when: () => first && B.noFirstWhen ? '' : row(l.when, `<span class="bk-when">${['d', 'h', 'm'].map(k => num(`${x.id}:${k}`, x[k], l[k], 0)).join('')}</span>`),
+  const stepDo = (g, x) => { const q = custQ('act'), l = B.l, first = !x.side, team = x.by === 'team', ways = (first ? ['call', 'text', 'email', 'team'] : ['text', 'call', 'email', 'team']).map(w => [w, B.way[w]]);
+    const R = { when: () => row(l.when, `<span class="bk-when">${['d', 'h', 'm'].map(k => num(`${x.id}:${k}`, x[k], l[k], 0)).join('')}</span>`),
       how: () => row(l.how, seg(ways, x.by, 'how:' + x.id)),
       offer: () => team ? '' : row(l.offer, seg(B.offers, x.off, 'off:' + x.id)) + (!x.off || x.off === 'none' ? '' : row(x.off === 'add' ? l.which : l.amount, x.off === 'add' ? `<input type="text" class="amt" maxlength="40" data-n="${x.id}:add" value="${esc(x.add)}" aria-label="${esc(l.which)}">` : `<span class="bk-when">${x.off === 'usd' ? '$' : ''}<input type="number" class="amt" min="1" step="1" data-n="${x.id}:${x.off}" value="${esc(x[x.off])}" aria-label="${esc(l.amount)}">${x.off === 'pct' ? '%' : ''}</span>`, '', 1) + (B.goods.length ? row(l.good, seg(B.goods, x.good, 'good:' + x.id), '', 1) : '')),
       reply: () => team ? '' : row(l.reply, seg(B.replies, x.reply, 'reply:' + x.id)) + (x.reply === 'follow' ? row(l.replyAfter, `<span class="bk-when">${num(`${x.id}:rd`, x.rd, l.d, 0)}</span>`, '', 1) + row(l.how, seg(['text', 'call', 'email'].map(w => [w, B.way[w]]), x.rby, 'rby:' + x.id), '', 1) : ''),
@@ -804,7 +486,7 @@ const CONTENT = {
   function setAct(k) {
     const g = G(), [a, p, q, r] = k.split(':'), x = g.steps.find(s => s.id == p);
     ({ sel: () => { ui.sel = p; ui.edit = null; },
-      tag: () => { if (p === 'age') g.age = q; else g[p] = g[p].includes(q) ? g[p].filter(y => y !== q) : [...g[p], q]; },
+      tag: () => { if (p === 'age') g.age = q; else g[p] = g[p].includes(q) ? g[p].filter(y => y !== q) : [...g[p], q]; if (!lastOn(g)) g.last = []; },
       ext: () => { const o = x || g, d = Object.values(B.do.ctl[x ? 'act' : 'who']).flat().find(y => y[0] === q), v = extVal(o, d); o.ext = { ...o.ext, [q]: d[2] ? (v.includes(r) ? v.filter(y => y !== r) : [...v, r]) : r }; },
       pace: () => { g.pace = g.pace === 'no' ? '' : 'no'; }, how: () => { x.by = q; }, off: () => { x.off = q; }, good: () => { x.good = q; }, reply: () => { x.reply = q; }, rby: () => { x.rby = q; },
       say: () => { x.say = x.say === q ? '' : q; },
@@ -824,14 +506,14 @@ const CONTENT = {
     const g = G(), Q = B.sum, M = B.msg, was = defSet(), isNew = x => !was.steps.some(s => s.id === x.id), lab = (opts, v) => (opts.find(o => o[0] === v) || [])[1];
     const why = key => { const q = custQ(key); return [q.q, got(q.id).map(id => labelOf(q, id) + (!lone(id) && txt(`${q.id}.${id}.why`) ? U.colon + txt(`${q.id}.${id}.why`) : '')).filter(Boolean).join('\n')]; };
     const said = (card, q, id) => (txt(`${W}.do.${card}.${id}`) ? labelOf(q, id) + U.colon + txt(`${W}.do.${card}.${id}`) : '');
-    const whoVal = () => pickedOf('who').map(id => { const grp = B.who.groups.find(x => x[0] === id);
+    const whoVal = () => pickedOf('who').filter(id => id !== 'last' || lastOn(g)).map(id => { const grp = B.who.groups.find(x => x[0] === id);
       return grp ? grp[1] + U.colon + (grp[2].filter(o => (id === 'age' ? [g.age] : g[id]).includes(o[0])).map(o => o[1]).join(U.sep) || Q.any) : id === 'pace' ? B.l.pace + U.colon + (g.pace === 'no' ? B.l.noLimit : g.pace || U.blank) : B.do.ctl.who[id] ? extSay(g, B.do.ctl.who[id]) : said('who', custQ('who'), id); }).concat(got(W + '.cust.lim').includes('other') ? said('lim', custQ('lim'), 'other') : '').filter(Boolean).join('\n');
     const stepVal = x => { const q = custQ('act'), team = x.by === 'team', V = { when: () => '', how: () => '', steps: () => '',
         offer: () => team || !x.off ? '' : x.off === 'none' ? Q.noOffer : x.good ? fill(Q.offer, { what: offerSay(x), good: lab(B.goods, x.good) }) : offerSay(x),
         reply: () => team || !x.reply ? '' : B.l.reply + U.colon + [lab(B.replies, x.reply), ...(x.reply === 'follow' ? [x.rd === '' ? '' : fill(B.when.afterLow, { t: fill(B.unit.d[x.rd === 1 ? 0 : 1], { n: x.rd }) }), B.way[x.rby]] : [])].filter(Boolean).join(B.dot),
         msg: () => x.say && !team ? Q.msg + U.colon + (x.say === 'own' ? x.msg || M.own : lab(M.styles, x.say)) : '',
         missed: () => actCtl(x, 'missed') ? extSay(x, actCtl(x, 'missed')) : '' };
-      return [whenSay({ ...g, pace: '' }, x) || (x.side ? '' : startSay({ ...g, pace: '' })), ...pickedOf('act').map(id => V[id] ? V[id]() : B.do.ctl.act[id] ? (actCtl(x, id) ? extSay(x, actCtl(x, id)) : '') : said(x.id, q, id))].filter(Boolean).join('\n'); };
+      return [whenSay({ ...g, pace: '' }, x), ...pickedOf('act').map(id => V[id] ? V[id]() : B.do.ctl.act[id] ? (actCtl(x, id) ? extSay(x, actCtl(x, id)) : '') : said(x.id, q, id))].filter(Boolean).join('\n'); };
     return [why('who'), why('lim'), why('act'), [B.who.type, whoVal()], ...[g.steps[0], ...lane(g, 's'), ...lane(g, 'r')].filter(x => live(g).includes(x)).map(x => [cardName(g, x) + (isNew(x) ? Q.added : ''), stepVal(x)]),
       ...was.steps.filter(s => !g.steps.some(x => x.id === s.id)).map(s => [cardName(was, s) + Q.removed, Q.gone])];
   }
@@ -847,7 +529,7 @@ const CONTENT = {
 
   const setView = n => { const g = G(); if (!paneOf(g)) ui.sel = 'who'; const x = paneOf(g);
     const nav = `<ol class="bk-steps" aria-label="${esc(B.navLabel)}">${B.nav.map((s, i) => `<li><button type="button" class="${i + 1 === n ? 'now' : i + 1 < n ? 'done' : ''}" data-go="${W}Set${i ? i + 1 : ''}" ${i + 1 === n ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></button></li>`).join('')}</ol>`;
-    return `${head({ ...C.set.stages[n - 1], ...B.stages[n - 1] }, subOf(W))}${nav}<section class="bk" aria-label="${esc(C.settings[W].title)}"><div class="bk-head"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON.flow}</svg></span><b>${esc(C.settings[W].title)}</b><span class="tag ex">${esc(B.model)}</span></div>
+    return `${head({ ...C.set.stages[n - 1], ...B.stages[n - 1] })}${nav}<section class="bk" aria-label="${esc(C.settings[W].title)}"><div class="bk-head"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON.flow}</svg></span><b>${esc(C.settings[W].title)}</b><span class="tag ex">${esc(B.model)}</span></div>
         <div class="bk-body"><div class="bk-col">${n < 3 ? skel(n) : flowHtml()}</div><div class="bk-pane">${n < 3 ? custPane(n === 1 ? 'who' : 'act') : doPane(g, x)}</div></div></section>${n === 3 ? `<section class="q">${area(`n.${W}.set`, B.moreNote)}</section>` : ''}`; };
   const VIEW = {
     intro: () => { const I = C.intro, ic = b => `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[b.ic]}</svg></span>`;
@@ -862,21 +544,15 @@ const CONTENT = {
         ${R.na.length ? `<section class="q"><h2>${esc(U.na)}</h2><ul>${R.na.map(id => `<li class="row"><span class="t">${esc(rankName(id))}</span>${b('back', id, U.putBack)}</li>`).join('')}</ul></section>` : ''}
         ${R.order.length ? `<section class="q">${area('tried', C.rank.tried.replace('{x}', rankName(R.order[0])))}</section>` : ''}`;
     },
-    flows: () => head(C.flows) + ask(C.flows),
-    rules: () => head(C.rules, C.flows.subAll) + C.rules.qs.map(ask).join('') + `<section class="q">${area('teach', C.rules.teach)}</section>`,
-    monitor: () => head(C.monitor) + ask(C.monitor.watch) + (topQ().opts.length > 1 ? ask(topQ()) : '') + C.monitor.qs.map(ask).join(''),
-    short: () => insights('short'), long: () => insights('long'),
+    first: () => head(C.first) + C.first.qs.map(ask).join(''),
+    rules: () => head(C.rules) + C.rules.qs.map(ask).join('') + `<section class="q">${area('teach', C.rules.teach)}</section>`,
     ai: () => head(C.ai) + C.ai.qs.map(ask).join(''),
-    last: () => head(C.last) + `<section class="q">${C.last.qs.map(q => area(q[0], q[1])).join('')}</section>`,
+    last: () => head(C.last) + C.last.cq.map(ask).join('') + `<section class="q">${C.last.qs.map(q => area(q[0], q[1])).join('')}</section>`,
     summary: () => `${head(C.summary)}<div class="acts"><button type="button" class="btn pri" data-x="copy">${esc(U.copy)}</button><button type="button" class="btn" data-x="save">${esc(U.download)}</button><span role="status">${esc(msg)}</span></div>
       ${report().map(s => `<section class="box sum"><div class="sumh"><h2>${esc(s.title)}</h2><button type="button" class="link" data-go="${s.at}" aria-label="${esc(U.change + U.colon + s.title)}">${esc(U.change)}</button></div><dl>${s.rows.map(r => `<dt>${esc(r[0])}</dt><dd class="${r[1] ? '' : 'no'}">${esc(r[1] || U.blank)}</dd>`).join('')}</dl></section>`).join('')}
       <div class="acts">${asking ? `<span>${esc(U.sure)}</span><button type="button" class="btn sm" data-x="wipe">${esc(U.yesWipe)}</button><button type="button" class="btn sm" data-x="keep">${esc(U.keep)}</button>` : `<button type="button" class="link" data-x="ask">${esc(U.restart)}</button>`}</div>`
   };
-  const insights = k => `${head(C[k])}${C[k].items.map(x => `<section class="box ins"><span class="tag ${x.real ? '' : 'ex'}">${esc(x.real ? U.real : U.example)}</span><h2>${esc(x.t)}</h2>
-      <dl><dt>${esc(U.saw)}</dt><dd>${esc(x.saw)}</dd><dt>${esc(U.suggest)}</dt><dd>${esc(x.does)}</dd></dl>
-      <div class="rate" role="radiogroup" aria-label="${esc(x.t)}">${U.rates.map(r => `<button type="button" class="btn sm" role="radio" aria-checked="${got('i.' + x.id).includes(r[0])}" data-i="${x.id}" data-o="${r[0]}">${esc(r[1])}</button>`).join('')}</div>
-      <input type="text" data-t="c.${x.id}" aria-label="${esc(U.comment)}" placeholder="${esc(U.comment)}" value="${esc(S.t['c.' + x.id])}"></section>`).join('')}<section class="q">${area(k + 'More', C[k].more)}</section>`;
-  const settingsView = id => head(C.settings[id], C.flows.subOne.replace('{i}', picked().indexOf(id) + 1).replace('{n}', picked().length)) + C.settings[id].qs.map(ask).join('') + `<section class="q">${area('n.' + id, U.more)}</section>`;
+  const settingsView = id => head(C.settings[id]) + C.settings[id].qs.map(ask).join('') + `<section class="q">${area('n.' + id, U.more)}</section>`;
 
   // One source for the summary on screen, the copied text and the file.
   function report() {
@@ -884,34 +560,34 @@ const CONTENT = {
     const names = q => optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => o[0] === 'other' && txt(q.id + '.other') || o[1]);
     const line = (q, o) => { const s = subs(q, o[0]), kinds = s[1] ? names(s[0]).join(U.sep) : ''; return (o[0] === 'other' && txt(q.id + '.other') || o[1]) + (kinds && U.paren.replace('{x}', () => kinds)) + U.colon + (names(s.at(-1)).join(U.sep) || U.blank); };
     const row = q => q.text ? [q.q, txt(q.id)] : q.why ? [q.q, got(q.id).map(id => labelOf(q, id) + (!lone(id) && txt(`${q.id}.${id}.why`) ? U.colon + txt(`${q.id}.${id}.why`) : '')).filter(Boolean).join('\n')] : q.info ? [q.q, optsOf(q).filter(o => got(q.id).includes(o[0])).map(o => lone(o[0]) ? o[1] : line(q, o)).join('\n')] : [q.q, got(q.id).map((id, i) => (q.order && !lone(id) ? i + 1 + '. ' : '') + labelOf(q, id)).filter(Boolean).join('\n')];
+    const rows = q => [row(q), ...(q.note ? [[q.note, txt(q.id + '.note')]] : [])];   // a question, then its note box
     const R = S.rank, out = [];
     out.push({ at: 'goals', title: C.goals.title, rows: [...C.goals.qs.map(row), [C.goals.good, txt('good')]] });
     const left = rankAll().filter(id => !R.order.includes(id) && !R.na.includes(id));
     out.push({ at: 'rank', title: C.rank.title, rows: [[C.rank.yours, R.order.map((id, i) => `${i + 1}. ${rankName(id)}`).join('\n')],
       ...(R.na.length ? [[U.na, R.na.map(rankName).join('\n')]] : []), ...(left.length && R.order.length ? [[U.unranked, left.map(rankName).join('\n')]] : []),
       ...(R.order.length ? [[C.rank.tried.replace('{x}', rankName(R.order[0])), txt('tried')]] : [])] });
-    out.push({ at: 'flows', title: C.flows.title, rows: [...(got('flows').length || !ownFilled().length ? [row(C.flows)] : []),
-      ...ownFilled().flatMap(n => [[ownName(n), txt(`own.${n}.what`)], ...(txt(`own.${n}.when`) ? [[C.flows.own[1][1], txt(`own.${n}.when`)]] : [])])] });
     picked().forEach(id => { out.push({ at: id, title: C.settings[id].title, rows: [...C.settings[id].qs.flatMap(q => [row(q), ...(q.last ? [[C.now.last, txt(q.id + '.last')]] : [])]), [U.more, txt('n.' + id)]] });
       if (SETS[id]) { const was = W; use(id); out.push({ at: id + 'Set', title: B.title, rows: [...setReport(), [B.moreNote, txt(`n.${id}.set`)]] }); use(was); } });
-    if (steps().includes('rules')) out.push({ at: 'rules', title: C.rules.title, rows: [...C.rules.qs.map(row), [C.rules.teach, txt('teach')]] });
-    out.push({ at: 'monitor', title: C.monitor.title, rows: [row(C.monitor.watch), ...(topQ().opts.length > 1 ? [row(topQ())] : []), ...C.monitor.qs.map(row)] });
-    ['short', 'long'].forEach(k => out.push({ at: k, title: C[k].title, rows: [...C[k].items.map(x => [x.t, [(U.rates.find(r => got('i.' + x.id).includes(r[0])) || [])[1], txt('c.' + x.id) && U.note + U.colon + txt('c.' + x.id)].filter(Boolean).join('\n')]), [C[k].more, txt(k + 'More')]] }));
+    out.push({ at: 'first', title: C.first.title, rows: C.first.qs.flatMap(rows) });
+    if (steps().includes('rules')) out.push({ at: 'rules', title: C.rules.title, rows: [...C.rules.qs.flatMap(rows), [C.rules.teach, txt('teach')]] });
     out.push({ at: 'ai', title: C.ai.title, rows: C.ai.qs.map(row) });
-    out.push({ at: 'last', title: C.last.title, rows: C.last.qs.map(q => [q[1], txt(q[0])]) });
+    out.push({ at: 'last', title: C.last.title, rows: [...C.last.cq.flatMap(rows), ...C.last.qs.map(q => [q[1], txt(q[0])])] });
     return out;
   }
   const asText = () => `${C.summary.file}\n${new Date().toLocaleDateString(document.documentElement.lang)}\n\n` + report().map(s => `== ${s.title} ==\n\n` + s.rows.map(r => `${r[0]}\n${(r[1] || U.blank).split('\n').map(l => '  ' + l).join('\n')}`).join('\n\n')).join('\n\n\n') + '\n';
 
   function draw() {
-    if (!steps().includes(S.at)) S.at = 'flows';
+    if (!steps().includes(S.at)) S.at = 'lead';
     const at = S.at, p = partOf(at), f = document.activeElement, sel = f && ['q', 'o', 'r', 'w', 'id', 'i', 'x', 'k'].filter(k => f.dataset && f.dataset[k]).map(k => `[data-${k}="${f.dataset[k]}"]`).join('');
     $('#parts').innerHTML = p < 0 ? '' : C.parts.map((n, i) => `<li class="${i < p ? 'done' : i === p ? 'now' : ''}" ${i === p ? 'aria-current="step"' : ''}>${esc(n)}</li>`).join('');
     const sw = setOf(at); if (sw) use(sw);
-    $('#main').innerHTML = sw ? setView(+at.slice(-1) || 1) : VIEW[at] ? VIEW[at]() : settingsView(at);
-    const begun = Object.keys(S.a).length || S.rank.order.length || S.own.length;
+    const tip = at === 'leadSet3' && !S.tip && C.set.tip;   // the builder's popup: once, until he closes it
+    $('#main').innerHTML = (sw ? setView(+at.slice(-1) || 1) : VIEW[at] ? VIEW[at]() : settingsView(at)) + (tip ? `<div class="ov"><div role="dialog" aria-modal="true" aria-labelledby="tipH"><h2 id="tipH">${esc(tip.title)}</h2>${tip.p.map(t => `<p>${esc(t)}</p>`).join('')}<button type="button" class="btn pri" data-x="tip">${esc(tip.go)}</button></div></div>` : '');
+    const begun = Object.keys(S.a).length || S.rank.order.length;
     $('#foot').innerHTML = `<div>${at === 'intro' ? '' : `<button type="button" class="btn" data-x="back">${esc(U.back)}</button>`}<span class="note">${esc(!canSave ? U.noSave : at === 'intro' ? U.time : at === 'summary' ? U.notSent : U.saved)}</span>${at === 'summary' ? '' : `<button type="button" class="btn pri" data-x="next">${esc(at === 'intro' ? (begun ? U.resume : U.start) : at === 'last' ? U.finish : U.next)}</button>`}</div>`;
     if (sel) { const el = $(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+    if (tip) $('.ov .btn').focus({ preventScroll: true });
   }
 
   function choose(q, id) {
@@ -920,11 +596,6 @@ const CONTENT = {
     else if (v.includes(id)) v = v.filter(x => x !== id);
     else v = lone(id) ? [id] : [...v.filter(x => !lone(x) && !(solo(q, id) || []).some(o => o[0] === x)), id];
     S.a[q.id] = v;
-    if (q.id === 'watch') S.a.top = got('top').filter(x => v.includes(x));
-  }
-  function own(act, id) {
-    if (act === 'out') { S.own = S.own.filter(n => n !== +id); ['what', 'when'].forEach(k => delete S.t[`own.${id}.${k}`]); }
-    else { S.a.flows = got('flows').filter(x => x !== 'none'); S.own.push(Math.max(0, ...S.own) + 1); }
   }
   function rank(act, id) {
     const R = S.rank, i = R.order.indexOf(id), swap = j => { [R.order[i], R.order[j]] = [R.order[j], R.order[i]]; };
@@ -946,20 +617,21 @@ const CONTENT = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg = U.downloaded; draw();
   }
   const ACT = { next: () => { const s = steps(); go(s[s.indexOf(S.at) + 1]); }, back: () => move(-1), copy, save: download,
-    ask: () => { asking = true; draw(); }, keep: () => { asking = false; draw(); }, wipe: () => { S = blank(); go('intro'); } };
+    tip: () => { S.tip = true; save(); draw(); }, ask: () => { asking = true; draw(); }, keep: () => { asking = false; draw(); }, wipe: () => { S = blank(); go('intro'); } };
 
   document.addEventListener('click', e => {
+    if (e.target.classList.contains('ov')) return ACT.tip();
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.x) return ACT[d.x]();
     if (d.go) return go(d.go);
     if (d.k) { setAct(d.k); save(); draw(); if (d.k.startsWith('say:') && d.k.endsWith(':own')) { const t = $('#bkSay textarea'); if (t) t.focus(); } return; }
-    if (d.q) choose(QS[d.q], d.o); else if (d.i) S.a['i.' + d.i] = got('i.' + d.i).includes(d.o) ? [] : [d.o]; else if (d.r) rank(d.r, d.id); else if (d.w) own(d.w, d.id); else return;
+    if (d.q) choose(QS[d.q], d.o); else if (d.r) rank(d.r, d.id); else return;
     save(); draw();
-    if (d.w) { const t = $(d.w === 'add' ? `[data-t="own.${S.own.at(-1)}.what"]` : '[data-w=add]'); t.focus({ preventScroll: true }); if (d.w === 'add') t.scrollIntoView({ block: 'center' }); }
     if (d.o === 'other' && got(d.q).includes('other')) { const t = $(`[data-t="${d.q}.other"]`); if (t) t.focus(); }
   });
-  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (e.target.dataset.n) { setType(e.target.dataset.n, e.target.value); save(); } if (k === 'watch.other') { const b = $('[data-q=top][data-o=other] b'); if (b) b.textContent = labelOf(C.monitor.watch, 'other'); } });
+  document.addEventListener('input', e => { const k = e.target.dataset.t; if (k) { S.t[k] = e.target.value; save(); } if (e.target.dataset.n) { setType(e.target.dataset.n, e.target.value); save(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.t === 'rankNew') { rank('own'); save(); draw(); $('[data-t=rankNew]').focus(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.ov')) ACT.tip(); });
   let drag = null;
   document.addEventListener('dragstart', e => { const r = e.target.closest && e.target.closest('[data-d]'); if (r) { drag = r.dataset.d; e.dataTransfer.setData('text/plain', drag); } });
   document.addEventListener('dragover', e => { const r = drag && e.target.closest('[data-d]'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (r) { e.preventDefault(); r.classList.add('over'); r.classList.toggle('dn', S.rank.order.indexOf(drag) < S.rank.order.indexOf(r.dataset.d)); } });
